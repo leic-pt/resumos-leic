@@ -58,11 +58,14 @@ $$
 ## Valores Próprios de uma Matriz
 
 :::tip[Definição]
-Um escalar $\lambda \in \R$ é um **valor próprio** de $A$ se existir um vetor **não nulo** $v$ tal que
+Um escalar $\lambda$ é um **valor próprio** de $A$ se existir um vetor **não nulo** $v$ tal que
 
 $$
 Av = \lambda v
 $$
+
+Em geral, trabalhamos com $\lambda \in \R$ e $v \in \R^n$; se admitirmos [valores próprios complexos](#valores-próprios-complexos),
+então $\lambda \in \C$ e $v \in \C^n$.
 
 :::
 
@@ -88,7 +91,7 @@ $$
 ## Vetores Próprios de uma Matriz
 
 :::tip[Definição]
-Um vetor não nulo $v$ é um **vetor próprio** de $A$ se existir um escalar $\lambda \in \R$ tal que
+Um vetor não nulo $v$ é um **vetor próprio** de $A$ se existir um escalar $\lambda$ tal que
 
 $$
 Av = \lambda v
@@ -96,7 +99,7 @@ $$
 
 :::
 
-Outra forma de calcular o vetores próprios de uma matriz é através do [espaço nulo](/al/nucleo-caracteristica-matriz#espaço-nulo-de-uma-matriz) de $A - \lambda I$.
+Outra forma de calcular os vetores próprios de uma matriz é através do [espaço nulo](/al/nucleo-caracteristica-matriz#espaço-nulo-de-uma-matriz) de $A - \lambda I$.
 
 Continuando então com o exemplo acima, fazemos o seguinte para cada um dos valores próprios:
 
@@ -390,8 +393,8 @@ $x'(t) = \lambda e^{\lambda t} v = e^{\lambda t} A v = A x(t)$.
 
 :::info[Solução Geral]
 
-Se $A$ é diagonalizável, com valores próprios $\lambda_1, \cdots, \lambda_n$ e vetores próprios (linearmente
-independentes) $v_1, \cdots, v_n$, a solução geral do sistema é
+Se $A$ é diagonalizável em $\R$, com valores próprios (reais) $\lambda_1, \cdots, \lambda_n$ e vetores próprios
+(reais e linearmente independentes) $v_1, \cdots, v_n$, a solução geral do sistema é
 
 $$
 x(t) = c_1 e^{\lambda_1 t} v_1 + c_2 e^{\lambda_2 t} v_2 + \cdots + c_n e^{\lambda_n t} v_n, \qquad c_1, \cdots, c_n \in \R

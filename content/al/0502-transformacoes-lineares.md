@@ -52,7 +52,8 @@ Atenção que o recíproco não é verdade: $T(0) = 0$ não chega para garantir 
 - $T(x, y) = (xy, x)$ **não** é linear: $T(0, 0) = (0, 0)$, mas $T(2 \cdot (1, 1)) = (4, 2) \neq 2 T(1, 1) = (2, 2)$.
 - $T: \mathbb{P}_2 \to \mathbb{P}_1$, $T(p) = p'$ (a derivada) é linear, já que $(p + q)' = p' + q'$ e $(\alpha p)' = \alpha p'$.
 - $T: \mathbb{M}_{n \times n}(\R) \to \mathbb{M}_{n \times n}(\R)$, $T(A) = A^T$ é linear;
-  já $T(A) = \det(A)$ **não** é ($\det(2A) = 2^n \det(A)$).
+  já $T: \mathbb{M}_{n \times n}(\R) \to \R$, $T(A) = \det(A)$ **não** é, para $n \geq 2$
+  ($\det(2I) = 2^n \neq 2 = 2 \det(I)$).
 - Para qualquer matriz $A$, $m \times n$, $T(x) = Ax$ é uma transformação linear $\R^n \to \R^m$.
 
 :::

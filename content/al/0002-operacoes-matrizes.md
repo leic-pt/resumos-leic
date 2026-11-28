@@ -294,8 +294,8 @@ e à esquerda $L$, a matriz equivalente a $A$ sob a forma de escada de linhas.
 
 :::
 
-Por fim, resta realçar que, dada uma matriz $L$ em escada de linhas, existe uma sequência
-de matrizes elementares $E_k \cdots E_1$ tal que $E_k \cdots E_1 L = I$.
+Por fim, resta realçar que, dada uma matriz $L$, $n \times n$, em escada de linhas **com $n$ pivôs**, existe uma sequência
+de matrizes elementares $E_k \cdots E_1$ tal que $E_k \cdots E_1 L = I$ (se $L$ tiver menos de $n$ pivôs, tal não é possível).
 
 ## Matrizes Invertíveis
 
@@ -379,7 +379,7 @@ O algoritmo de Gauss-Jordan assenta em duas proposições fundamentais:
 :::info[Proposições]
 
 Dada uma matriz $A$, $m \times m$, caso exista uma sequência de matrizes elementares
-$E_1, \cdots, E_k$ e uma matriz $L$ em escada de linhas com menos de $k$ pivôs tal que
+$E_1, \cdots, E_k$ e uma matriz $L$ em escada de linhas com menos de $m$ pivôs tal que
 
 $$
 E_k \cdots E_2 E_1 A = L,

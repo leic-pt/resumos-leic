@@ -22,7 +22,7 @@ type: content
 :::info[Espaço Vetorial]
 
 Dizemos que um conjunto não vazio $V$ é um [**espaço vetorial**](color:orange) (ou [**linear**](color:orange))
-sobre um conjunto $\mathbb{K}$ (com $\mathbb{K} \in \{ \mathbb{R}, \mathbb{C}, \cdots \}$) se e apenas se
+sobre um corpo $\mathbb{K}$ (com $\mathbb{K} \in \{ \mathbb{R}, \mathbb{C}, \cdots \}$) se e apenas se
 lhe estiverem associadas duas principais operações (sendo que cada uma verifica um dado conjunto
 de propriedades):
 
@@ -58,7 +58,7 @@ tendo $V$ um espaço vetorial sobre $\mathbb{K}$, dizemos que um subconjunto $W 
 de $V$ - verificando todos os axiomas e propriedades que $V$ verifica, podemos então
 dizer que $W$ é também um espaço vetorial sobre $\mathbb{K}$.
 
-Podemos, por exemplo, procurar mostrar que $S = \{x_1, x_2 \in \mathbb{R}^2: x_1 + x_2 = 0\}$,
+Podemos, por exemplo, procurar mostrar que $S = \{(x_1, x_2) \in \mathbb{R}^2: x_1 + x_2 = 0\}$,
 o conjunto de todos os pares de reais que somados dão zero (i.e simétricos), é um subespaço de
 $\mathbb{R}^2$: para tal, basta verificar que $S$ satisfaz todas as propriedades de um espaço vetorial:
 
@@ -69,13 +69,13 @@ $\mathbb{R}^2$: para tal, basta verificar que $S$ satisfaz todas as propriedades
   $x \in S$ e $\alpha \in \mathbb{R}$, $\alpha x_1 + \alpha x_2 = \alpha (x_1 + x_2) = \alpha 0 = 0$,
   pelo que $\alpha x = (\alpha x_1, \alpha x_2) \in S$.
 
-Note-se que subespaços de $\mathbb{R}^2$ são o vetor nulo, retas que passem pela origem,
+Note-se que os subespaços de $\mathbb{R}^2$ são $\{\overset{\rightarrow}{0}\}$, retas que passem pela origem,
 e o próprio $\mathbb{R}^2$, claro.
 
 É igualmente possível provar, através de um contra-exemplo ou por contradição,
 que um conjunto $W \subseteq V$ não é um subespaço vetorial de $V$. Tomemos como
-exemplo o conjunto $W = \{x_1, x_2 \in \mathbb{R}^2: x_1 x_2 = 0\}$, o conjunto de todos os pares
-de reais que multiplicados dão zero (i.e. ortogonais). Não podemos afirmar que $W$ é um subespaço
+exemplo o conjunto $W = \{(x_1, x_2) \in \mathbb{R}^2: x_1 x_2 = 0\}$, o conjunto de todos os pares
+de reais que multiplicados dão zero (i.e. os pontos dos dois eixos coordenados). Não podemos afirmar que $W$ é um subespaço
 vetorial de $\mathbb{R}^2$, pois, por exemplo, $x = (1, 0)$ e $y = (0, 1)$ são elementos de $W$,
 mas $x + y = (1, 1) \notin W$.
 
@@ -242,7 +242,7 @@ como uma combinação linear dos vetores $\{v_1, v_2, \cdots, v_n\}$ corresponde
 aos vetores $\{v_1, v_2, \cdots, v_n\}$:
 
 $$
-L\{v_1, v_2, \cdots, v_n\} = \{w \in V: w = c_1 v_1 + c_2 v_2 + \cdots + c_n v_n, \forall c_1, c_2, \cdots, c_n \in \mathbb{K}\}
+L\{v_1, v_2, \cdots, v_n\} = \{c_1 v_1 + c_2 v_2 + \cdots + c_n v_n : c_1, c_2, \cdots, c_n \in \mathbb{K}\}
 $$
 
 Um conjunto de vetores $\{v_1, v_2, \cdots, v_n\}$ diz-se [**gerador**](color:orange)
@@ -276,11 +276,11 @@ se e só se pode ser escrito como uma combinação linear dos vetores em questã
 se e só se pode ser escrito como:
 
 $$
-(y_1, y_2, y_3, y_4) = c_1 \cdot (1, 2, 1) + c_2 \cdot (0, 0, 1) + c_3 \cdot (2, 4, 5) + c_4 \cdot (3, 6, 0)
+(y_1, y_2, y_3) = c_1 \cdot (1, 2, 1) + c_2 \cdot (0, 0, 1) + c_3 \cdot (2, 4, 5) + c_4 \cdot (3, 6, 0)
 $$
 
-Ora, isto é equivalente a dizer que tal só acontece caso o vetor $(y_1, y_2, y_3, y_4)$
-seja solução do seguinte sistema de equações lineares:
+Ora, isto é equivalente a dizer que tal só acontece caso o sistema seguinte (nas incógnitas $c_1, c_2, c_3, c_4$)
+seja possível:
 
 $$
 \begin{bmatrix}
@@ -320,7 +320,7 @@ lineares que define a expansão linear de $\{v_1, v_2, v_3, v_4\}$ tem alguma
 linha nula (ou seja, se após transformar o SEL em escada de linhas existe
 alguma linha sem pivô) - caso tenha, podemos afirmar que não é gerador.
 Por consequência, todo o conjunto gerador de $\mathbb{R}^n$ terá obrigatoriamente
-dimensão $\geq n$.
+pelo menos $n$ vetores.
 
 ## Dependência e Independência Linear
 
@@ -351,10 +351,10 @@ $$
 \sum_{i=1}^n c_i v_i = \overrightarrow{0}
 $$
 
-Mais ainda, isto corresponderá precisamente a:
+Reciprocamente, se $\sum_{j=1}^n c_j v_j = \overrightarrow{0}$ com algum $c_i \neq 0$, podemos isolar $v_i$:
 
 $$
-v_i = \left(-\frac{c_1}{c_i}\right) v_1 + \cdots + \left(-\frac{c_n}{c_i}\right) v_n
+v_i = \sum_{j=1, j \neq i}^n \left(-\frac{c_j}{c_i}\right) v_j
 $$
 
 Ou seja, o vetor $v_i$ é uma combinação linear dos restantes vetores, pelo que
@@ -364,7 +364,7 @@ o conjunto de vetores é linearmente dependente.
 
 Note-se, claro, que qualquer conjunto de vetores $\{v_1, v_2, \cdots, v_n\}$
 que contenha pelo menos um vetor nulo é linearmente dependente: basta, para tal,
-notar que o coeficiente associado ao vetor nulo pode ser qualquer número, e que
+notar que o coeficiente associado ao vetor nulo pode ser qualquer número (em particular, não nulo), e que
 mantendo todos os outros coeficientes iguais a zero, $\sum_{i=1}^n c_i v_i = \overrightarrow{0}$ obrigatoriamente.
 
 Mais ainda, podemos rapidamente notar que a noção de [**colinearidade**](color:yellow) de vetores
@@ -443,11 +443,10 @@ através da nulidade do determinante da mesma.
 Como consequência do supra-definido, temos o seguinte:
 
 - Todo o subconjunto gerador de $\mathbb{R}^m$ tem pelo menos $m$ vetores;
-- Todo o subconjunto de vetores de $\mathbb{R}^m$ com dimensão superior a $m$ é linearmente dependente (terá
-  mais linhas que colunas, pelo que pelo menos uma coluna terá um pivô nulo);
-- Todo o subconjunto de $\mathbb{R}^m$ com dimensão $m$ diz-se gerador de $\mathbb{R}^m$
+- Todo o subconjunto de $\mathbb{R}^m$ com mais de $m$ vetores é linearmente dependente (a matriz terá
+  mais colunas que linhas, pelo que pelo menos uma coluna não terá pivô);
+- Todo o subconjunto de $\mathbb{R}^m$ com exatamente $m$ vetores é gerador de $\mathbb{R}^m$
   se e só se for linearmente independente.
-- Todo o subconjunto de dimensão $m$ gerador de $\mathbb{R}^m$ é linearmente independente.
 
 :::
 

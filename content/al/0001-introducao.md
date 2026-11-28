@@ -141,9 +141,9 @@ resolver um SEL quando apresentado sob a forma de matriz caso esta esteja em [**
 Dizemos que uma matriz se encontra em escada de linhas quando:
 
 - Não existem linhas nulas acima de linhas não nulas;
-- Toda a linha abaixo de uma linha arbitrária $L$ tem o seu **pivô** à **direita** do de $L$.
+- Toda a linha não nula abaixo de uma linha arbitrária $L$ tem o seu **pivô** à **direita** do de $L$.
 
-Dizemos ainda que este "pivô" corresponde ao [**primeiro coeficiente**](color:green) da linha em questão.
+Dizemos ainda que este "pivô" corresponde ao [**primeiro coeficiente não nulo**](color:green) da linha em questão.
 
 :::
 
@@ -198,8 +198,8 @@ Podemos daqui retirar algumas noções-chave sobre sistemas de equações linear
   Ora, a justificação é relativamente simples: se existe um pivô na última coluna, quer dizer
   que os coeficientes para todas as incógnitas serão, nessa linha, $0$, e portanto
   teremos uma equação tal que $0 = b_i, b_i \neq 0$ - uma contradição, portanto.
-- Um SEL diz-se possível e determinado caso todas as colunas (exceto a última) tenham pivô.
-- Um SEL diz-se possível e indeterminado caso pelo menos uma coluna não tenha pivô (descontando a última).
+- Um SEL diz-se possível e determinado caso não haja pivô na última coluna e todas as outras colunas tenham pivô.
+- Um SEL diz-se possível e indeterminado caso não haja pivô na última coluna e pelo menos uma das outras colunas não tenha pivô.
 
 :::
 
@@ -213,10 +213,11 @@ que podemos aplicar às linhas de uma matriz.
 - Podemos **trocar as linhas de uma matriz**, sem que tal altere o conjunto-solução do sistema:
   estamos, no fundo, apenas a trocar a ordem pela qual as equações aparecem, pelo que
   o resultado final será o mesmo. Podemos denotar esta operação através de $L_i \leftrightarrow L_j$.
-- Podemos **multiplicar uma linha por um número**, sem que tal altere o conjunto-solução do sistema:
+- Podemos **multiplicar uma linha por um número não nulo**, sem que tal altere o conjunto-solução do sistema:
   estamos apenas a multiplicar todos os coeficientes (e $b_i$) da linha pelo mesmo número, pelo que
   a solução será a mesma, já que ter $2x + y = 1$ é equivalente a ter $4x + 2y = 2$ (por exemplo).
-  Podemos denotar esta operação através de $\alpha L_i$, onde $\alpha = 2$ é o tal número pelo qual estamos a multiplicar a linha.
+  Podemos denotar esta operação através de $\alpha L_i$, onde $\alpha \neq 0$ é o tal número pelo qual estamos a multiplicar a linha
+  (no exemplo, $\alpha = 2$). Multiplicar por $0$ apagaria a equação, alterando o conjunto-solução.
 - Podemos **substituir uma linha pela sua soma com o múltiplo de outra linha**, sem que tal altere o conjunto-solução do sistema:
   colocando a questão de forma mais simples, se $A = B$ e $C = D$, então podemos afirmar que $A + C = B + D$.
   Podemos denotar esta operação através de $L_i + \alpha L_j$.

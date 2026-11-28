@@ -105,7 +105,7 @@ $ \langle x,x \rang \geqslant 0 $ e $ \langle x,x \rang = 0 $ apenas quando $ x=
 A partir destas características fundamentais pode-se definir o conceito de espaço Euclidiano.
 
 :::info[Espaço Euclidiano]
-Espaço linear munido de munido de produto interno
+Espaço linear real munido de um produto interno (no caso complexo, diz-se _espaço unitário_)
 :::
 
 Num espaço euclidiano definem-se os seguintes conceitos:
@@ -136,14 +136,14 @@ relativa a essa mesma base.
 A matriz $G$ verifica:
 
 1. $G$ é simétrica (respetivamente Hermitiana);
-2. $G$ é definida positiva, isto é, $x^T_BGx_b>0$ para todo $x \not = 0$
-   (resp. $ x^H_BGy_B>0$, para todo $x \not = 0$), ou seja, os valores próprios
+2. $G$ é definida positiva, isto é, $x^T_BGx_B>0$ para todo $x \not = 0$
+   (resp. $x^H_BGx_B>0$, para todo $x \not = 0$, onde $x^H = \bar{x}^T$), ou seja, os valores próprios
    da matriz $G$ têm de ser todos positivos.
 
 Em relação à base $B$, o produto interno em $W$ escreve-se na forma
 
 $$
-\langle x,y \rang = x^T_BGy_B
+\langle x,y \rang = x^T_BGy_B \qquad (\text{resp. } \langle x,y \rang = x^H_BGy_B)
 $$
 
 onde $x_B$ e $y_B$ são respetivamente, os vetores de coordenadas de $x$ e $y$ na base $B$.
@@ -157,7 +157,7 @@ $$
 \large{\dfrac{| \langle u,v\rang |}{\| u \| \|v \|}} \leqslant 1
 $$
 
-Esta desigualdade permite diretamente chegar à noção de ângulo entre vetores.
+Esta desigualdade permite diretamente chegar à noção de ângulo entre vetores (num espaço **real**, onde $\langle u,v\rang \in \R$).
 
 :::info[Ângulo entre vetores]
 
@@ -180,7 +180,7 @@ $$
 :::
 
 Com a definição de ortogonalidade, pode-se concluir que o **Teorema de Pitágoras**
-é válido, tal que, se $u \perp v$ então $\|u-v\|^2=\|u\|^2+\|v\|^2$.
+é válido, tal que, se $u \perp v$ então $\|u+v\|^2=\|u\|^2+\|v\|^2$ (e também $\|u-v\|^2=\|u\|^2+\|v\|^2$).
 
 Com a ortogonalidade entre vetores definida sai a definição de conjunto ortogonal.
 
@@ -214,7 +214,7 @@ Num espaço linear $W$ munido de um produto interno, a _projeção ortogonal_ do
 $u \isin W$ sobre o vetor não nulo $v \isin W$ é definida por
 
 $$
-\op{proj}_v u =\dfrac{ \langle u,v\rang }{\| v \|^2} v
+\op{proj}_v u =\dfrac{ \langle v,u\rang }{\| v \|^2} v
 $$
 
 :::
@@ -287,7 +287,7 @@ para qualquer $u \in S$
 :::
 
 :::info[Distância a um subespaço]
-Seja $W$ um espaço linear, $S$ um subespaço de $W$ e $x$ um vetor de $W$. A distância de $x$ a $S$ é:
+Seja $W$ um espaço euclidiano, $S$ um subespaço de $W$ e $x$ um vetor de $W$. A distância de $x$ a $S$ é:
 
 $$
 dist(x,S)= \|\op{proj}_{S^\perp}x\|
@@ -296,6 +296,8 @@ $$
 :::
 
 :::info[Ortogonalidade dos subespaços fundamentais de uma Matriz]
+
+Para uma matriz real $A$ (com o produto interno usual de $\R^n$):
 
 $$
 (EL(A))^\perp=N(A) \quad \text{e} \quad (EC(A))^\perp=N(A^T)
@@ -340,7 +342,7 @@ Consideremos $S = L\{v_1, v_2\}$, com $v_1 = (1, 1, 0)$ e $v_2 = (0, 1, 1)$.
 $$
 \begin{aligned}
 u_1 &= v_1 = (1, 1, 0) \\
-u_2 &= v_2 - \frac{\langle v_2, u_1 \rang}{\|u_1\|^2} u_1 = (0, 1, 1) - \frac{1}{2}(1, 1, 0) = \left(-\frac{1}{2}, \frac{1}{2}, 1\right)
+u_2 &= v_2 - \frac{\langle u_1, v_2 \rang}{\|u_1\|^2} u_1 = (0, 1, 1) - \frac{1}{2}(1, 1, 0) = \left(-\frac{1}{2}, \frac{1}{2}, 1\right)
 \end{aligned}
 $$
 
@@ -360,7 +362,7 @@ $$
 Se $\{u_1, \cdots, u_k\}$ é uma base **ortogonal** de $S$, então
 
 $$
-\op{proj}_S x = \frac{\langle x, u_1 \rang}{\|u_1\|^2} u_1 + \cdots + \frac{\langle x, u_k \rang}{\|u_k\|^2} u_k
+\op{proj}_S x = \frac{\langle u_1, x \rang}{\|u_1\|^2} u_1 + \cdots + \frac{\langle u_k, x \rang}{\|u_k\|^2} u_k
 $$
 
 (se a base for ortonormada, os denominadores são todos $1$). Atenção: esta fórmula **só** funciona com bases
@@ -396,7 +398,7 @@ pelo que $S = \{(x, y, z) \in \R^3 : x - y + z = 0\}$.
 **Projeções:** como $S^\perp$ é gerado por um só vetor, $w = (1, -1, 1)$,
 
 $$
-\op{proj}_{S^\perp} x = \frac{\langle x, w \rang}{\|w\|^2} w = \frac{1 - 2 + 3}{3} (1, -1, 1) = \left(\frac{2}{3}, -\frac{2}{3}, \frac{2}{3}\right)
+\op{proj}_{S^\perp} x = \frac{\langle w, x \rang}{\|w\|^2} w = \frac{1 - 2 + 3}{3} (1, -1, 1) = \left(\frac{2}{3}, -\frac{2}{3}, \frac{2}{3}\right)
 $$
 
 $$
@@ -416,7 +418,8 @@ $\frac{3}{2}(1, 1, 0) + \frac{7}{6}(-1, 1, 2) = \left(\frac{1}{3}, \frac{8}{3}, 
 
 ## Equações Cartesianas de Retas e Planos
 
-Os subespaços que não passam pela origem (retas e planos "deslocados") escrevem-se como $p + S$,
+As retas e os planos que não passam pela origem **não** são subespaços (não contêm o vetor nulo), mas sim
+_subespaços afins_ (translações de subespaços): escrevem-se como $p + S$,
 onde $p$ é um ponto e $S$ um subespaço (das direções). O complemento ortogonal dá-nos as suas equações:
 
 :::info[Equações Cartesianas]
