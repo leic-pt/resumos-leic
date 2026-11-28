@@ -178,7 +178,7 @@ Sendo o elemento neutro do produto de matrizes, temos, claro, que $I_m \times A 
 
 ## Matriz Elementar
 
-Foi referida anteriormente a noção de [transformação elementar](./introducao#matriz-em-escada-de-linhas),
+Foi referida anteriormente a noção de [transformação elementar](/al/introducao#matriz-em-escada-de-linhas),
 que nos permitia obter matrizes equivalentes através de pequenas operações intermédias.
 O nome "elementar" advém das [**matrizes elementares**](color:green), matrizes obtidas
 através de uma única operação, as tais **transformações elementares**. São exemplos as seguintes matrizes:
@@ -442,6 +442,59 @@ que $A^{-1} = E_4 E_3 E_2 E_1$!
 
 Podemos ainda, partindo daqui (existe uma prova adicional), afirmar
 que toda a matriz invertível corresponde ao produto de matrizes elementares.
+De facto, se $E_k \cdots E_2 E_1 A = I$, multiplicando à esquerda pelas inversas (também elementares) obtemos
+
+$$
+A = E_1^{-1} E_2^{-1} \cdots E_k^{-1}
+\qquad \text{e} \qquad
+A^{-1} = E_k \cdots E_2 E_1
+$$
+
+:::details[Exemplo]
+
+No exemplo acima, as matrizes elementares usadas foram as correspondentes a
+$L_3 + L_1$, $L_3 + L_2$, $\frac{1}{2}L_3$ e $L_1 - L_2$, por esta ordem:
+
+$$
+E_1 = \begin{bmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 1 & 0 & 1 \end{bmatrix}, \quad
+E_2 = \begin{bmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 1 & 1 \end{bmatrix}, \quad
+E_3 = \begin{bmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & \frac{1}{2} \end{bmatrix}, \quad
+E_4 = \begin{bmatrix} 1 & -1 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{bmatrix}
+$$
+
+e portanto $E_4 E_3 E_2 E_1 A = I$. Para escrever $A$ como produto de elementares, basta inverter
+cada uma (fazendo a operação "oposta"):
+
+$$
+A = E_1^{-1} E_2^{-1} E_3^{-1} E_4^{-1} =
+\begin{bmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ -1 & 0 & 1 \end{bmatrix}
+\begin{bmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & -1 & 1 \end{bmatrix}
+\begin{bmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 2 \end{bmatrix}
+\begin{bmatrix} 1 & 1 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{bmatrix}
+$$
+
+:::
+
+### Equivalências da Invertibilidade
+
+Juntando o que foi visto até aqui (e algumas noções das páginas seguintes), temos um dos
+resultados mais usados da cadeira, sobretudo em perguntas de escolha múltipla:
+
+:::info[Teorema]
+
+Seja $A$ uma matriz $n \times n$. As afirmações seguintes são equivalentes:
+
+- $A$ é invertível;
+- $\car(A) = n$ (a forma reduzida de $A$ é $I_n$);
+- o sistema $Ax = 0$ só tem a solução trivial (grau de indeterminação $0$, $N(A) = \{0\}$);
+- o sistema $Ax = b$ é possível e determinado para todo o $b \in \R^n$;
+- $A$ é um produto de matrizes elementares;
+- $A^T$ é invertível;
+- [$\det(A) \neq 0$](/al/determinantes#determinante-de-uma-matriz);
+- as colunas (e as linhas) de $A$ são linearmente independentes, formando uma [base](/al/bases) de $\R^n$;
+- $0$ não é [valor próprio](/al/valores-vetores-proprios) de $A$.
+
+:::
 
 ## Equações Matriciais
 
@@ -502,6 +555,46 @@ $$
     \frac{-1}{2} & \frac{17}{2}
   \end{bmatrix}
 \end{aligned}
+$$
+
+:::
+
+Nas equações mais elaboradas, a estratégia é **isolar a incógnita passo a passo**, usando as
+propriedades da inversa e da [transposta](/al/determinantes#matriz-transposta):
+$(A^{-1})^{-1} = A$, $(AB)^{-1} = B^{-1}A^{-1}$, $(A^T)^T = A$ e $(A + B)^T = A^T + B^T$.
+Atenção: o produto de matrizes **não é comutativo**, pelo que temos de multiplicar sempre
+do mesmo lado em ambos os membros.
+
+:::details[Exemplo]
+
+Sabendo que
+
+$$
+B = \begin{bmatrix}
+  1 & 2 \\
+  0 & 1
+\end{bmatrix},
+$$
+
+determine a matriz $A$ tal que $(A^T - 2I)^{-1} = B$.
+
+Invertendo ambos os membros, e depois transpondo:
+
+$$
+\begin{aligned}
+(A^T - 2I)^{-1} = B
+&\iff A^T - 2I = B^{-1} \\
+&\iff A^T = B^{-1} + 2I \\
+&\iff A = (B^{-1} + 2I)^T
+\end{aligned}
+$$
+
+Como $B^{-1} = \begin{bmatrix} 1 & -2 \\ 0 & 1 \end{bmatrix}$, temos
+
+$$
+A = \left(\begin{bmatrix} 1 & -2 \\ 0 & 1 \end{bmatrix} + \begin{bmatrix} 2 & 0 \\ 0 & 2 \end{bmatrix}\right)^T
+= \begin{bmatrix} 3 & -2 \\ 0 & 3 \end{bmatrix}^T
+= \begin{bmatrix} 3 & 0 \\ -2 & 3 \end{bmatrix}
 $$
 
 :::

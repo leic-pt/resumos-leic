@@ -8,6 +8,7 @@ description: >-
   Expansão Linear.
   Conjuntos Geradores.
   (In)dependência Linear.
+  Soma direta e fórmula das dimensões.
 path: /al/espacos-vetoriais
 type: content
 ---
@@ -78,6 +79,34 @@ de reais que multiplicados dão zero (i.e. ortogonais). Não podemos afirmar que
 vetorial de $\mathbb{R}^2$, pois, por exemplo, $x = (1, 0)$ e $y = (0, 1)$ são elementos de $W$,
 mas $x + y = (1, 1) \notin W$.
 
+:::tip[Como verificar se $W$ é subespaço]
+
+Na prática, basta verificar três condições:
+
+1. $\overset{\rightarrow}{0} \in W$ (se falhar, $W$ não é subespaço - é a forma mais rápida de excluir candidatos);
+2. $u, v \in W \implies u + v \in W$;
+3. $u \in W, \alpha \in \mathbb{K} \implies \alpha u \in W$.
+
+Regras práticas: conjuntos definidos por **equações lineares homogéneas** (sem termo independente)
+são sempre subespaços; equações com termo independente não nulo, produtos ou potências de
+coordenadas, módulos ou desigualdades costumam falhar uma das condições.
+
+:::
+
+:::details[Exemplos em $\mathbb{P}_n$ e em matrizes]
+
+- $W_1 = \{p \in \mathbb{P}_2 : p(1) = 0\}$ é um subespaço de $\mathbb{P}_2$: o polinómio nulo anula-se em $1$;
+  se $p(1) = q(1) = 0$ então $(p + q)(1) = 0 + 0 = 0$; e $(\alpha p)(1) = \alpha \cdot 0 = 0$.
+- $W_2 = \{p \in \mathbb{P}_2 : p(0) = 1\}$ **não** é subespaço: o polinómio nulo não pertence a $W_2$.
+- O conjunto das matrizes simétricas $n \times n$ é um subespaço de $\mathbb{M}_{n \times n}(\R)$:
+  $0^T = 0$, $(A + B)^T = A^T + B^T = A + B$ e $(\alpha A)^T = \alpha A^T = \alpha A$.
+- O conjunto das matrizes invertíveis $n \times n$ **não** é subespaço: a matriz nula não é invertível
+  (e $I + (-I) = 0$ também não é).
+- O conjunto das soluções de $Ax = 0$ é sempre um subespaço (o [núcleo](/al/nucleo-caracteristica-matriz) de $A$);
+  o de $Ax = b$, com $b \neq 0$, nunca é, já que $A \cdot 0 = 0 \neq b$.
+
+:::
+
 ## Interseção, Soma e União de Subespaços Vetoriais
 
 Dado um conjunto de espaços vetoriais $\{V_1, V_2, \cdots, V_n\}$, todos eles subespaços
@@ -106,18 +135,95 @@ pois $(3, 3)$ não pertence a nenhum dos dois subespaços vetoriais. Assim sendo
 a soma não se diz **fechada** para esta operação, pelo que a união de subespaços não é,
 de forma generalizada, um subespaço vetorial.
 
-Note-se, contudo, que a [**soma**](color:orange) de dois espaços vetoriais é
-também um subespaço vetorial! A prova é relativamente simples: consideremos
-os espaços vetoriais $S_1$ e $S_2$, tal que ambos são subespaços de um espaço $S$.
-Como já vimos anteriormente, o nosso conjunto $S_1 + S_2$ terá, por forma a ser um subespaço de $S$,
-de satisfazer três principais propriedades:
+Note-se, contudo, que a [**soma**](color:orange) de dois subespaços,
 
-- $\overset{\rightarrow}{0} \in S_1 + S_2$, já que $\overset{\rightarrow}{0} \in S_1$ e $\overset{\rightarrow}{0} \in S_2$
-  obrigatoriamente, sendo ambos subespaços de $S$;
-- a adição está definida para este conjunto: considerando $x = (x_1, x_2)$ e $y = (y_1, y_2)$,
-  $x, y \in S_1 + S_2: x \in S_1 \wedge y \in S_2 \Rightarrow x + y \in S_1 \wedge x + y \in S_2 \Rightarrow x + y \in S_1 + S_2$;
-- por fim, a multiplicação por escalar está definida para $S_1 + S_2$: considerando $x = (x_1, x_2)$,
-  $x \in S_1 + S_2$ e $\alpha \in \mathbb{K}$, $x \in S_1 \wedge x \in S_2 \Rightarrow \alpha x \in S_1 \wedge \alpha x \in S_2 \Rightarrow \alpha x \in S_1 + S_2$.
+$$
+S_1 + S_2 = \{u + v : u \in S_1, v \in S_2\},
+$$
+
+é também um subespaço vetorial (sendo, aliás, o menor subespaço que contém $S_1 \cup S_2$)!
+A prova é relativamente simples: consideremos os subespaços $S_1$ e $S_2$ de um espaço $S$.
+O conjunto $S_1 + S_2$ terá, por forma a ser um subespaço de $S$, de satisfazer três principais propriedades:
+
+- $\overset{\rightarrow}{0} \in S_1 + S_2$, já que $\overset{\rightarrow}{0} = \overset{\rightarrow}{0} + \overset{\rightarrow}{0}$,
+  com $\overset{\rightarrow}{0} \in S_1$ e $\overset{\rightarrow}{0} \in S_2$;
+- a adição está definida para este conjunto: se $x = u_1 + v_1$ e $y = u_2 + v_2$, com $u_1, u_2 \in S_1$
+  e $v_1, v_2 \in S_2$, então $x + y = \underbrace{(u_1 + u_2)}_{\in S_1} + \underbrace{(v_1 + v_2)}_{\in S_2} \in S_1 + S_2$;
+- por fim, a multiplicação por escalar está definida para $S_1 + S_2$: se $x = u + v$, com $u \in S_1$ e $v \in S_2$,
+  e $\alpha \in \mathbb{K}$, então $\alpha x = \underbrace{\alpha u}_{\in S_1} + \underbrace{\alpha v}_{\in S_2} \in S_1 + S_2$.
+
+Se $S_1 = L\{u_1, \cdots, u_k\}$ e $S_2 = L\{v_1, \cdots, v_m\}$, então
+$S_1 + S_2 = L\{u_1, \cdots, u_k, v_1, \cdots, v_m\}$: basta juntar os geradores.
+
+:::info[Soma Direta]
+
+Dizemos que a soma $S_1 + S_2$ é [**direta**](color:orange), e escrevemos $S_1 \oplus S_2$,
+caso $S_1 \cap S_2 = \{\overset{\rightarrow}{0}\}$.
+Isto é equivalente a dizer que cada vetor de $S_1 + S_2$ se escreve de forma **única** como $u + v$,
+com $u \in S_1$ e $v \in S_2$.
+
+:::
+
+Em espaços de dimensão finita (ver [bases e dimensão](/al/bases)), temos ainda a seguinte relação, muito usada:
+
+$$
+\dim(S_1 + S_2) = \dim S_1 + \dim S_2 - \dim(S_1 \cap S_2)
+$$
+
+Em particular, a soma é direta se e só se $\dim(S_1 + S_2) = \dim S_1 + \dim S_2$.
+
+::::details[Exemplo - Interseção e soma de subespaços]
+
+Consideremos os seguintes subespaços de $\R^4$:
+
+$$
+U = L\{(1, 0, 1, 0), (0, 1, 0, 1)\}, \qquad
+V = \{(x, y, z, w) \in \R^4 : x - y = 0, z - w = 0\}
+$$
+
+**Base e dimensão de $V$:** resolvendo as equações, $x = y$ e $z = w$, pelo que
+
+$$
+V = \{(y, y, w, w) : y, w \in \R\} = L\{(1, 1, 0, 0), (0, 0, 1, 1)\}, \qquad \dim V = 2
+$$
+
+(Num subespaço de $\R^n$ definido por $k$ equações independentes, a dimensão é $n - k$.)
+Os dois vetores que geram $U$ não são colineares, pelo que $\dim U = 2$.
+
+**Interseção:** um vetor genérico de $U$ é $a(1, 0, 1, 0) + b(0, 1, 0, 1) = (a, b, a, b)$.
+Para pertencer a $V$, tem de satisfazer as equações de $V$:
+
+$$
+\begin{cases}
+a - b = 0 \\
+a - b = 0
+\end{cases}
+\iff a = b
+$$
+
+Logo $U \cap V = \{(a, a, a, a) : a \in \R\} = L\{(1, 1, 1, 1)\}$, com $\dim(U \cap V) = 1$.
+
+:::tip[]
+
+Esta é a estratégia mais eficiente para a interseção: escrever o vetor genérico do subespaço
+dado por geradores e substituí-lo nas equações do outro. Se ambos forem dados por equações,
+a interseção é simplesmente o conjunto de soluções de **todas** as equações juntas.
+
+:::
+
+**Soma:** pela fórmula das dimensões, $\dim(U + V) = 2 + 2 - 1 = 3$, pelo que $U + V \neq \R^4$
+e a soma **não** é direta. Uma base de $U + V$ obtém-se juntando os geradores e retirando os que são
+dependentes:
+
+$$
+U + V = L\{(1, 0, 1, 0), (0, 1, 0, 1), (1, 1, 0, 0), (0, 0, 1, 1)\} = L\{(1, 0, 1, 0), (0, 1, 0, 1), (1, 1, 0, 0)\}
+$$
+
+(de facto, $(0, 0, 1, 1) = (1, 0, 1, 0) + (0, 1, 0, 1) - (1, 1, 0, 0)$).
+Usando o método de [eliminação de parâmetros](/al/introducao#escrever-um-sistema-a-partir-do-conjunto-de-soluções),
+podemos ainda descrevê-lo por uma equação: $U + V = \{(x, y, z, w) \in \R^4 : x - y - z + w = 0\}$.
+
+::::
 
 ## Expansão Linear e Conjunto Gerador
 
