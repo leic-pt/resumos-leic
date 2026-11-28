@@ -232,16 +232,16 @@ $$
 
 :::info[Teorema - Critério de Diagonalização]
 
-São equivalentes:
+Para uma matriz real $A$, são equivalentes:
 
-- $A$ é diagonalizável;
+- $A$ é diagonalizável em $\R$;
 - existe uma base de $\R^n$ formada por vetores próprios de $A$ ($A$ tem $n$ vetores próprios linearmente independentes);
-- o polinómio característico tem $n$ raízes (contadas com multiplicidade) **e** $m_g(\lambda) = m_a(\lambda)$ para todo o valor próprio $\lambda$;
-- a soma das multiplicidades geométricas é $n$.
+- o polinómio característico tem $n$ raízes **reais** (contadas com multiplicidade) **e** $m_g(\lambda) = m_a(\lambda)$ para todo o valor próprio $\lambda$;
+- a soma das multiplicidades geométricas dos valores próprios **reais** é $n$.
 
 Em particular:
 
-- se $A$ tem $n$ valores próprios **distintos**, é diagonalizável (vetores próprios associados a valores
+- se $A$ tem $n$ valores próprios **reais e distintos**, é diagonalizável em $\R$ (vetores próprios associados a valores
   próprios distintos são sempre linearmente independentes);
 - toda a matriz **simétrica** real é diagonalizável (ver [diagonalização ortogonal](/al/produto-interno-ortogonalidade#matrizes-ortogonais)).
 
