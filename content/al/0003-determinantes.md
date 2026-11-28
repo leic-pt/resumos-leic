@@ -4,12 +4,13 @@ description: >-
   Determinante de uma Matriz.
   Traço de uma Matriz.
   Matriz Transposta.
-  Matriz Simétrica.
+  Matriz Simétrica e Antissimétrica.
   Matriz de Markov.
   Propriedades e Cálculo de Determinantes.
   Regra de Laplace.
   Matriz dos Cofatores.
-  Regra de Cramer
+  Regra de Cramer.
+  Áreas e Volumes.
 path: /al/determinantes
 type: content
 ---
@@ -93,6 +94,33 @@ $$
 
 Uma matriz dir-se-á simétrica, claro, caso $A = A^T$. As matrizes identidade e nula são exemplos
 de matrizes simétricas!
+
+Por outro lado, uma matriz diz-se [**antissimétrica**](color:orange) caso $A^T = -A$, isto é,
+$a_{ij} = -a_{ji}$ para todos os $i, j$. Em particular, $a_{ii} = -a_{ii}$, pelo que
+**a diagonal de uma matriz antissimétrica é nula**:
+
+$$
+\begin{bmatrix}
+1 & 2 & 3 \\
+2 & 4 & 5 \\
+3 & 5 & 6
+\end{bmatrix}_{\text{simétrica}}
+\quad
+\begin{bmatrix}
+0 & 2 & -3 \\
+-2 & 0 & 5 \\
+3 & -5 & 0
+\end{bmatrix}_{\text{antissimétrica}}
+$$
+
+Qualquer matriz quadrada se escreve (de forma única) como soma de uma matriz simétrica com uma antissimétrica:
+
+$$
+A = \underbrace{\frac{A + A^T}{2}}_{\text{simétrica}} + \underbrace{\frac{A - A^T}{2}}_{\text{antissimétrica}}
+$$
+
+Para qualquer matriz $B$ (não necessariamente quadrada), $B^T B$ e $B B^T$ são simétricas,
+já que $(B^T B)^T = B^T (B^T)^T = B^T B$.
 
 Voltando à questão do traço, temos que para toda a matriz quadrada $A$, $\op{tr}(A) = \op{tr}(A^T)$.
 Esta definição é relativamente simples de compreender: a diagonal principal fica sempre intacta,
@@ -185,7 +213,7 @@ $$
 \end{vmatrix}
 \overset{L_2 \leftrightarrow L_3}{=} \smartcolor{orange}{-}\begin{vmatrix}
   3 & 9 & 3 \\
-  0 & -4 & 1 \\
+  0 & -4 & -1 \\
   0 & 0 & 2
 \end{vmatrix}
 = -(3 \cdot -4 \cdot 2) = 24
@@ -200,6 +228,46 @@ Note-se que:
 
 Posteriormente, já com $A$ transformada em $L$, em escada de linhas, podemos calcular o determinante
 diretamente.
+
+:::details[Exemplo - Determinante com parâmetro]
+
+É muito comum pedirem os valores de um parâmetro para os quais uma matriz é invertível.
+Consideremos
+
+$$
+A_k = \begin{bmatrix}
+  1 & 1 & 1 \\
+  1 & k & 1 \\
+  1 & 1 & k
+\end{bmatrix}, \quad k \in \R
+$$
+
+Usando apenas operações do tipo $L_i + \alpha L_j$ (que não alteram o determinante):
+
+$$
+|A_k| \overset{L_2 - L_1, \ L_3 - L_1}{=} \begin{vmatrix}
+  1 & 1 & 1 \\
+  0 & k - 1 & 0 \\
+  0 & 0 & k - 1
+\end{vmatrix} = (k - 1)^2
+$$
+
+Assim, $A_k$ é invertível se e só se $k \neq 1$.
+
+:::
+
+:::details[Exemplo - Usar as propriedades]
+
+Seja $A$ uma matriz $3 \times 3$ com $\det(A) = 5$. Então
+
+$$
+\det(2 A^{-1} A^T) = 2^3 \det(A^{-1}) \det(A^T) = 8 \cdot \frac{1}{5} \cdot 5 = 8
+$$
+
+Note-se que o fator $2$ sai com expoente $3$, já que multiplica as **três** linhas da matriz.
+Do mesmo modo, $\det(A^k) = \det(A)^k$, pelo que $\det(A^2) = 25$.
+
+:::
 
 ### Determinante - Matrix $2 \times 2$
 
@@ -261,7 +329,7 @@ C_{12} &= (-1)^{1+2} \op{det}(A_{12})\\
 &= (-1)^{3} \op{det}(A_{12})\\
 &= - \begin{vmatrix} 4 & 6 \\ 7 & 9 \end{vmatrix}\\
 &= - (4 \cdot 9 - 6 \cdot 7)\\
-&= 12
+&= 6
 \end{aligned}
 $$
 
@@ -329,8 +397,9 @@ por forma a minimizar o trabalho que temos pela frente.
 
 Pegando no conceito de cofator abordado mais acima, podemos introduzir a noção de **matriz dos cofatores**:
 dada uma matriz $A$, $n \times n$, a respetiva matriz dos cofatores é uma matriz de dimensões iguais, tal que
-a respetiva entrada $ij$ é dada por $C_{ij}$. Note-se, claro, que a soma de qualquer linha/coluna desta matriz
-é igual ao determinante da matriz $A$.
+a respetiva entrada $ij$ é dada por $C_{ij}$. Note-se, claro, que (pela regra de Laplace) somando os produtos
+das entradas de uma qualquer linha/coluna de $A$ pelos respetivos cofatores obtemos o determinante de $A$.
+À transposta da matriz dos cofatores, $\op{cof}(A)^T$, chama-se [**matriz adjunta**](color:orange) de $A$, $\op{adj}(A)$.
 
 Dada a matriz dos cofatores, podemos calcular a inversa de uma matriz $A$ da seguinte forma:
 
@@ -451,5 +520,76 @@ x = \begin{bmatrix}
 1
 \end{bmatrix}
 $$
+
+:::
+
+Note-se que a regra de Cramer é particularmente útil quando só nos pedem **uma** das incógnitas:
+basta calcular dois determinantes, sem resolver o sistema todo. Recorde-se, contudo, que **só se aplica
+a sistemas quadrados com $\det(A) \neq 0$** (isto é, possíveis e determinados).
+
+:::details[Exemplo - Uma só incógnita]
+
+Consideremos o sistema
+
+$$
+\begin{cases}
+x_1 + x_3 = 2 \\
+x_2 + x_3 = 3 \\
+x_1 + x_2 = 1
+\end{cases}
+\qquad
+A = \begin{bmatrix}
+1 & 0 & 1 \\
+0 & 1 & 1 \\
+1 & 1 & 0
+\end{bmatrix}
+$$
+
+Temos $\det(A) = -2 \neq 0$, pelo que podemos aplicar a regra de Cramer. Para obter apenas $x_2$,
+substituímos a segunda coluna de $A$ por $b$:
+
+$$
+x_2 = \frac{\begin{vmatrix}
+1 & \smartcolor{orange}{2} & 1 \\
+0 & \smartcolor{orange}{3} & 1 \\
+1 & \smartcolor{orange}{1} & 0
+\end{vmatrix}}{\det(A)} = \frac{-2}{-2} = 1
+$$
+
+:::
+
+## Áreas e Volumes
+
+O determinante tem uma interpretação geométrica bastante útil:
+
+:::info[Áreas e Volumes]
+
+- A [**área do paralelogramo**](color:orange) definido por dois vetores $u, v \in \R^2$ é
+  $\left|\det\begin{bmatrix} u & v \end{bmatrix}\right|$;
+- O [**volume do paralelepípedo**](color:orange) definido por três vetores $u, v, w \in \R^3$ é
+  $\left|\det\begin{bmatrix} u & v & w \end{bmatrix}\right|$;
+- A área de um triângulo é metade da do paralelogramo correspondente
+  (e o volume de um tetraedro é $\frac{1}{6}$ do do paralelepípedo).
+
+Aqui, $\begin{bmatrix} u & v \end{bmatrix}$ representa a matriz cujas colunas são os vetores $u$ e $v$
+(também podem ser as linhas, já que $|A| = |A^T|$).
+
+Mais ainda, se aplicarmos uma matriz $A$ a uma região $R$, a área (ou volume) é multiplicada por $|\det(A)|$:
+$\op{área}(A(R)) = |\det(A)| \cdot \op{área}(R)$.
+
+:::
+
+Em particular, os vetores são linearmente dependentes (o paralelogramo "achata") se e só se o determinante é $0$.
+
+:::details[Exemplo]
+
+A área do triângulo de vértices $(0, 0)$, $(3, 1)$ e $(1, 2)$ é dada por
+
+$$
+\frac{1}{2} \left|\det\begin{bmatrix} 3 & 1 \\ 1 & 2 \end{bmatrix}\right| = \frac{1}{2} |6 - 1| = \frac{5}{2}
+$$
+
+Se o triângulo não tiver um vértice na origem, basta usar como vetores as diferenças entre
+os outros dois vértices e o primeiro.
 
 :::
