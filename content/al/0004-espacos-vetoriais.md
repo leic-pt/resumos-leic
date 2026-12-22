@@ -57,6 +57,18 @@ tendo $V$ um espaço vetorial sobre $\mathbb{K}$, dizemos que um subconjunto $W 
 de $V$ - verificando todos os axiomas e propriedades que $V$ verifica, podemos então
 dizer que $W$ é também um espaço vetorial sobre $\mathbb{K}$.
 
+:::info[Critério de subespaço]
+
+$W \subseteq V$ é um subespaço de $V$ se e só se:
+
+1. $0 \in W$;
+2. $u, v \in W \Rightarrow u + v \in W$;
+3. $u \in W, \alpha \in \mathbb{K} \Rightarrow \alpha u \in W$.
+
+Para quaisquer $v_1, \dots, v_n \in V$, a expansão linear $L\{v_1, \dots, v_n\}$ é sempre um subespaço de $V$.
+
+:::
+
 Podemos, por exemplo, procurar mostrar que $S = \{x_1, x_2 \in \mathbb{R}^2: x_1 + x_2 = 0\}$,
 o conjunto de todos os pares de reais que somados dão zero (i.e simétricos), é um subespaço de
 $\mathbb{R}^2$: para tal, basta verificar que $S$ satisfaz todas as propriedades de um espaço vetorial:
@@ -350,3 +362,4 @@ diz-se uma [**base**](color:orange) de $\mathbb{R}^m$. Correspondendo a uma matr
 e tendo em conta o que já referimos sobre a nulidade do seu determinante anteriormente,
 podemos afirmar que um conjunto de vetores é uma base de $\mathbb{R}^m$ se e só se
 a matriz correspondente for invertível!
+
