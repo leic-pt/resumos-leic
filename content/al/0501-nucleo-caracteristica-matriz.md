@@ -87,7 +87,7 @@ $$
 
 Abaixo estão mais alguns exemplos desta passagem para ser fácil de perceber.
 
-Finalmente, se colocar-mos $c$ em "evidência", obtemos a forma de um espaço linear
+Finalmente, se colocarmos $c$ em "evidência", obtemos a forma de um espaço linear
 
 $$
 \operatorname{Nul} A = \left\{c\left(\frac{1}{2}; -\frac{1}{2}; 1 \right) : c \in \R \right\}
@@ -108,10 +108,10 @@ $$
 1 & 0 & 0\\
 0 & 1 & 0\\
 0 & 0 & 1
-\end{bmatrix} = \mathcal{L} \{\empty \}
+\end{bmatrix} = \{(0,0,0)\}
 $$
 
-pois não existe nenhuma linha nula
+pois não há variáveis livres
 
 ---
 
@@ -147,3 +147,43 @@ $$
 Após prática, é possível fazer estes passos em simultâneo, saltando os passos intermédios.
 
 Para ainda mais exemplos, ver [estes exercícios da ficha 4 de AL de 2020/2021](https://drive.google.com/file/d/1GbMeQA7Zvs5hHsfzR8wERHx2dGI3601B/view).
+
+## Núcleo: $\mathrm{Nul}(A)$
+
+Considera $A$ uma matriz $m \times n$.
+
+- É um subespaço de $\mathbb{R}^n$ ($n$ = número de colunas).
+- **Testar se** $\mathbf{w} \in \mathrm{Nul}(A)$: calcula $A\mathbf{w}$ e verifica se obténs $\mathbf{0}$.
+- **Base:** reduz $A$ à forma escalonada reduzida e escreve $\mathbf{x}$ em função das variáveis livres. Os vetores que multiplicam as variáveis livres formam a base.
+- Um conjunto descrito por equações lineares homogéneas é um $\mathrm{Nul}(A)$.
+
+## Espaço das colunas: $\mathrm{Col}(A)$
+
+- $\mathrm{Col}(A)$ é o $\mathrm{span}$ das colunas de $A$.
+- É um subespaço de $\mathbb{R}^m$ ($m$ = número de linhas).
+- **Testar se** $\mathbf{w} \in \mathrm{Col}(A)$: reduz $[\,A \mid \mathbf{w}\,]$ e verifica se o sistema é consistente (tem soluções).
+- **Base:** as colunas pivô da matriz **original** $A$.
+- Um conjunto descrito linearmente por parâmetros, por exemplo $(2s+t,\ r-s+2t,\ \dots)$, é um $\mathrm{Col}(A)$: cada parâmetro dá uma coluna de $A$.
+
+## Espaço das linhas: $\mathrm{Row}(A)$
+
+- $\mathrm{Row}(A)$ é o $\mathrm{span}$ das linhas de $A$, e identifica-se com $\mathrm{Col}(A^T)$.
+- **Base:** as linhas não nulas de $B$, a forma escalonada de $A$ (**não** as linhas de $A$).
+
+## Característica e dimensão
+
+- $\dim$ = número de vetores de uma base.
+- $\dim \mathrm{Col}(A) = \mathrm{car}(A) = \dim \mathrm{Row}(A)$ = número de colunas pivô.
+- $\dim \mathrm{Nul}(A)$ = número de variáveis livres.
+
+**Teorema da característica:**
+
+$$
+\mathrm{car}(A) + \dim \mathrm{Nul}(A) = n
+$$
+
+**Transposta:**
+
+$$
+\mathrm{car}(A) = \mathrm{car}(A^T), \qquad \dim \mathrm{Nul}(A^T) = m - \mathrm{car}(A)
+$$
