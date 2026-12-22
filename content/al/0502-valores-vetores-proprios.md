@@ -65,7 +65,7 @@ $$
 Um escalar $\lambda \in \R$ é um **valor próprio** de $A$ se existir um vetor **não nulo** $v$ tal que
 
 $$
-Av = \lambda V
+Av = \lambda v
 $$
 
 :::
@@ -95,7 +95,7 @@ $$
 Um vetor não nulo $v$ é um **vetor próprio** de $A$ se existir um escalar $\lambda \in \R$ tal que
 
 $$
-Av = \lambda V
+Av = \lambda v
 $$
 
 :::
@@ -148,4 +148,71 @@ Continuando então com o exemplo acima, fazemos o seguinte para cada um dos valo
 
   Assim, o vetor próprio do valor próprio $\lambda = 4$ é $(1,1)$.
 
-Assim temos que os vetores próprios de $A$ são $(1,3)$ ($\lambda = 2$) e $(1,1)$ ($\lambda = 4$).
+Assim temos que os vetores próprios de $A$ são $(1,3)$ ($\lambda = 2$) e $(1,1)$ ($\lambda = 4$). Qualquer múltiplo não nulo de cada um também é vetor próprio.
+
+## Propriedades
+
+**Abreviaturas:** vap (valor próprio), vep (vetor próprio), LI (linearmente independente), TL (transformação linear).
+
+- O espaço próprio de $\lambda$ é $\mathrm{Nul}(A - \lambda I)$, ou seja, as soluções de $(A - \lambda I)\mathbf{v} = \mathbf{0}$.
+- Numa matriz triangular, os vaps são os elementos da diagonal.
+- $\lambda = 0$ é **vap** $\iff A$ não é invertível.
+- Veps associados a vaps diferentes são LI.
+
+## Equação característica
+
+Os vaps são as raízes de:
+
+$$
+\det(A - \lambda I) = 0
+$$
+
+Para matrizes $2 \times 2$:
+
+$$
+\lambda^2 - \mathrm{tr}(A)\,\lambda + \det(A) = 0
+$$
+
+- $\mathrm{tr}(A)$ = soma dos elementos da diagonal principal = soma dos vaps (contando multiplicidades).
+- **Multiplicidade algébrica** de $\lambda$: número de vezes que $\lambda$ aparece como raiz do polinómio característico.
+- **Matrizes semelhantes:** se $B = P^{-1}AP$, então $A$ e $B$ têm os mesmos vaps.
+
+## Determinante 3×3: regra de Sarrus
+
+$$
+A = \begin{bmatrix} a_{11} & a_{12} & a_{13} \\ a_{21} & a_{22} & a_{23} \\ a_{31} & a_{32} & a_{33} \end{bmatrix}
+$$
+
+$$
+\begin{aligned}
+\det(A) = {} & (a_{11}a_{22}a_{33} + a_{12}a_{23}a_{31} + a_{13}a_{21}a_{32}) \\
+& - (a_{31}a_{22}a_{13} + a_{32}a_{23}a_{11} + a_{33}a_{21}a_{12})
+\end{aligned}
+$$
+
+## Diagonalização
+
+$$
+A = PDP^{-1}
+$$
+
+$P$ tem os veps nas colunas e $D$ tem os vaps na diagonal, **pela mesma ordem**.
+
+- $A$ ($n \times n$) é diagonalizável $\iff$ tem $n$ veps LI.
+- $n$ vaps distintos $\Rightarrow A$ é diagonalizável.
+- Potências: $A^k = PD^kP^{-1}$.
+
+## Matriz de uma transformação linear
+
+Dada uma TL $T: V \to V$ e uma base $\mathcal{B} = \lbrace \mathbf{b}_1, \dots, \mathbf{b}_n \rbrace$:
+
+$$
+[T]_{\mathcal{B}} = \big[\, [T(\mathbf{b}_1)]_{\mathcal{B}} \ \cdots \ [T(\mathbf{b}_n)]_{\mathcal{B}} \,\big]
+$$
+
+$$
+[T(\mathbf{x})]_{\mathcal{B}} = [T]_{\mathcal{B}} \, [\mathbf{x}]_{\mathcal{B}}
+$$
+
+- Se $T(\mathbf{x}) = A\mathbf{x}$ e $P$ tem os vetores de $\mathcal{B}$ nas colunas, então $[T]_{\mathcal{B}} = P^{-1}AP$.
+- Se $\mathcal{B}$ é uma base de veps, então $[T]_{\mathcal{B}}$ é diagonal.
