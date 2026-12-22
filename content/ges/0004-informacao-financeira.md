@@ -1,12 +1,13 @@
 ---
 title: A Informação Financeira
 description: >-
-  Contabilidade.
-  O Balanço e a Demonstração de Resultados.
-  Análise de Rácios Financeiros: Principais Orientadores de Solidez Financeira.
-  Tipos de Rácios Financeiros: Limitações dos Rácios Financeiros.
-  Noções Básicas de Custeio: Custeio de Produto e Custeios de Período, Empresa Comercial, Empresa Industrial - Custeio Total, Empresa Industrial - Custeio Variável.
-  Análise Custo-Volume-Resultado.
+  Contabilidade: Geral e Analítica.
+  Contabilidade Empresarial e Dupla Entrada.
+  O Balanço, a Demonstração de Resultados e a Demonstração de Fluxos de Caixa.
+  EBITDA, EBIT, EBT e Resultado Líquido.
+  Análise de Rácios Financeiros: Rentabilidade, Atividade, Solvabilidade e Liquidez.
+  Análise Custo-Volume-Resultado: Ponto Crítico.
+  Noções Básicas de Custeio (matéria não lecionada).
 path: /ges/informacao-financeira
 type: content
 ---
@@ -19,18 +20,20 @@ type: content
 
 ## Contabilidade
 
-Processo formal de identificar, medir e comunicar a informação sobre o património e resultados da empresa para os decisores e outros agentes.
+Sistema de informação que identifica, regista, mede e comunica informação sobre o património,
+a situação financeira, a situação económica e os resultados da empresa, apoiando a tomada de decisão.
 
 - **Contabilidade Geral** $\rightsquigarrow$ Financeira/Externa
 
-  - Gera informação para os elementos externos à empresa
-  - Segue as normas internacionais de contabilidade
+  - Regista os factos patrimoniais e elabora as demonstrações financeiras
+  - Gera informação sobre a situação patrimonial, financeira e os resultados da empresa para os utilizadores externos
+  - Em Portugal segue o **SNC** (Sistema de Normalização Contabilística), com as normas do **IASB** adotadas pela UE
 
 - **Contabilidade Analítica** $\rightsquigarrow$ Gestão/Interna
 
-  - Gera informação específica e desagregada para apoiar a gestão
-  - Apura resultados por produtos, regiões, etc
-  - É a base para orçamentação e análise de custos
+  - Gera informação detalhada e desagregada para apoiar a gestão
+  - Apura custos e resultados por produtos, departamentos, regiões ou mercados
+  - É a base para a orçamentação, o controlo/avaliação de desempenho, a análise de custos e a tomada de decisão
 
 - **Contabilidade Pessoal**
 
@@ -58,26 +61,58 @@ Processo formal de identificar, medir e comunicar a informação sobre o patrim�
 
 **Património Líquido**: Diferença entre Bens/Direitos e Obrigações.
 
-- **Contabilidade Empresarial**
+$$
+\text{Património Líquido} = \text{Património Ativo} - \text{Património Passivo}
+$$
+
+- **Contabilidade Empresarial**: Regista as transações em **dupla entrada**.
   - 5 sócios criam uma empresa de consultadoria, investindo nela 50.000€
   - A empresa compra, a pronto, portáteis no valor de 3.000€
   - A empresa presta serviço de consultadoria e recebe um pagamento de um cliente: 5.000€
   - A empresa pede financiamento ao banco no valor de 3.000€
   - A empresa paga renda de aluguer de escritório no valor de 1.000€
 
+| | Ativo | Valor | Capital Próprio + Passivo | Valor |
+|---|---|---:|---|---:|
+| a) Entrada dos sócios | Depósitos bancários | +50.000€ | Capital | +50.000€ |
+| b) Compra de portáteis | Depósitos bancários | -3.000€ | | |
+| | Ativo fixo (portáteis) | +3.000€ | | |
+| c) Serviço prestado | Depósitos bancários | +5.000€ | Resultado (rendimento) | +5.000€ |
+| d) Empréstimo | Depósitos bancários | +3.000€ | Passivo: dívidas a bancos | +3.000€ |
+| e) Renda do escritório | Depósitos bancários | -1.000€ | Resultado (gasto) | -1.000€ |
+| **Total** | | **57.000€** | | **57.000€** |
+
 :::info[Exemplo de Contabilidade Empresarial]
 
-**Património Ativo**: ${\text{Depósitos bancários} + \text{Bens Investidos}} = 58.000€$
+Depósitos bancários: $50.000 - 3.000 + 5.000 + 3.000 - 1.000 = 54.000€$
+
+**Património Ativo**: ${\text{Depósitos bancários} + \text{Ativo fixo (portáteis)}} = 54.000 + 3.000 = 57.000€$
 
 **Património Passivo**: ${\text{Dívidas ao banco}} = 3.000€$
 
-**Património Líquido ou Capital Próprio**: ${\text{Ativo} - \text{Passivo}} = 55.000€$
+**Património Líquido ou Capital Próprio**: ${\text{Ativo} - \text{Passivo}} = 54.000€$
+
+Confirmação: $\text{Capital Próprio} + \text{Passivo} = 54.000 + 3.000 = 57.000€ = \text{Ativo}$
 
 :::
 
+Na contabilidade empresarial, o **Património Líquido** é o mesmo que o **Capital Próprio**:
+
+$$
+\text{Capital Próprio} = \text{Ativo} - \text{Passivo}
+$$
+
+Os **Mapas Contabilísticos Principais** são:
+
+- **Balanço**
+- **Demonstração de Fluxos de Caixa**
+- **Demonstração de Resultados**
+
 ## O Balanço e a Demonstração de Resultados
 
-O balanço é uma fotografia num dado momento da situação patrimonial da empresa. Conta com 3 grandes rubricas, que depois podem ser distinguidos em subpartes:
+### O Balanço
+
+O balanço é uma fotografia num dado momento da situação patrimonial da empresa. Conta com 3 grandes rubricas, que depois podem ser distinguidas em subpartes:
 
 - **Ativo**: Bens e direitos que a empresa possui ou tem direito a receber:
 
@@ -90,7 +125,11 @@ O balanço é uma fotografia num dado momento da situação patrimonial da empre
 - **Passivo**: Responsabilidades da empresa perante terceiros
 
 - **Capital próprio**: Capital realizado e lucros do período ou de períodos anteriores retidos na empresa. (não distribuído aos sócios ou acionistas)
-  - **Capital Subscrito**: Dinheiro investido formalmente pelos sócios para suportar as necessidades financeiras da empresa
+
+  - **Capital**: Dinheiro dos acionistas/sócios, investido formalmente (capital subscrito) para suportar as necessidades financeiras da empresa
+  - **Reservas**: Parte dos rendimentos que fica retida na empresa
+  - **Resultados Transitados**: Resultados dos períodos anteriores (o que se ganhou menos o que se pagou)
+  - **Resultado Líquido do Período**
 
 :::tip
 
@@ -105,15 +144,44 @@ O balanço é feito segundo o diagrama seguinte:
 ![Ativo, Passivo e Capital Próprio](./assets/0004-ativo-passivo-capital-proprio.png#dark=3)
 
 Uma vez que isto é um balanço, a soma do dinheiro do lado esquerdo deve ser igual à soma do dinheiro no lado direito.
+
+- **Liquidez**: Rapidez e facilidade em converter um ativo em dinheiro sem perder valor.
+  No Ativo, as rubricas ordenam-se por liquidez crescente: dos ativos não correntes até à caixa e depósitos bancários.
+- **Exigibilidade**: Rapidez com que a empresa tem de pagar uma dívida.
+  No Capital Próprio e Passivo, as rubricas ordenam-se por exigibilidade crescente: do capital próprio até ao passivo corrente.
+- **Corrente** vs **Não Corrente**: Um ativo (ou passivo) é **corrente** se se espera converter em dinheiro (ou pagar) em **menos de 1 ano** e **não corrente** se for em **mais de 1 ano**.
+  Num ativo, depende do tempo durante o qual vai ser usado.
+
+:::info[Exemplo]
+
+Compro um carro para uso da empresa. Dado que o vou usar durante 2 anos, é um **ativo não corrente**.
+
+:::
+
 Cada alteração em elementos do **Balanço** é causada por uma transação.
-Cada transação implica sempre no mínimo, dois registos, ou seja, qualquer variação no ativo deverá ser equilibrada
+Cada transação implica sempre no mínimo, dois registos (**Dupla Entrada**), ou seja, qualquer variação no ativo deverá ser equilibrada
 por uma variação no capital próprio ou no passivo ou, então, com um balanço simétrico no próprio ativo e vice-versa.
 
-Isto leva-nos à equação fundamental da contabilidade:
+Isto leva-nos à **equação fundamental da contabilidade**:
+
+$$
+\text{Ativo} = \text{Passivo} + \text{Capital Próprio}
+$$
+
+E, para a variação de cada transação:
 
 $$
 \Delta\text{ativo} = \Delta\text{passivo} + \Delta\text{capital próprio}
 $$
+
+Contabilização das transações:
+
+- Alterações em 2 **Ativos**: um aumenta e o outro diminui
+- **Ativo** vs. **Capital Próprio**: mesmo sinal
+- **Ativo** vs. **Passivo**: mesmo sinal
+- 2 **Capitais Próprios**: um aumenta e o outro diminui
+- **Capital Próprio** vs. **Passivo**: sinais opostos
+- 2 **Passivos**: um aumenta e o outro diminui
 
 O capital próprio traduz o valor contabilístico da empresa num determinado momento:  
 o valor que os proprietários receberiam se cessassem a atividade, liquidando todo o ativo e passivo,
@@ -125,14 +193,12 @@ Normalmente, os balanços são feitos ano a ano, por exemplo:
 
 Dia 31/12: Lucro de 1000€ (resultado líquido)
 
-Dia 01/01: Passo para o resultado transitado:
+Dia 01/01: Passo para o resultado transitado (o Resultado Líquido do Período passa a Resultados Transitados):
 
 - Se for prejuízo ficam parados;
 - Se for lucro, é distribuído pelos sócios como dividendos ou vai para a reserva da empresa.
 
 :::
-
-Cada alteração em elementos de Balanço é causada por uma transação. Cada transação implica sempre pelo menos 2 registos: o sistema de transações chama-se **Dupla Entrada**.
 
 - **Início da Atividade** $\rightsquigarrow$ Capital (subscrito): Dinheiro investido formalmente pelos sócios para suportar as necessidades financeiras da empresa.
 
@@ -148,8 +214,39 @@ O balanço contabilístico e a demonstração de resultados pode ser feita segun
 
 ![Balanço contabilístico segundo duas óticas](./assets/0004-oticas-balanco.png#dark=3)
 
-A demonstração de resultados é o resultado líquido do período que encontramos no lado direito do Balanço,
-no capital próprio, é, essencialmente, um mapa que exprime para um dado período diferença entre os fluxos de rendimentos.
+#### Modelo de Balanço
+
+Esquema para preencher o balanço de uma empresa, com o significado de cada rubrica:
+
+- **ATIVO** $\rightsquigarrow$ o que a empresa tem de bom
+
+  - **Ativo não corrente**
+    - Ativo Fixo Tangível
+  - **Ativo corrente**
+    - Inventário
+    - Clientes $\rightsquigarrow$ o que os clientes devem à empresa
+    - Caixa
+  - **TOTAL ATIVO**
+
+- **CAPITAL PRÓPRIO**
+
+  - Capital Subscrito $\rightsquigarrow$ capital inicial
+  - Resultados Transitados
+  - Resultado Líquido do Período
+
+- **PASSIVO**
+
+  - Financiamentos Obtidos (> 1 ano) $\rightsquigarrow$ passivo não corrente
+  - Financiamentos Obtidos (< 1 ano) $\rightsquigarrow$ passivo corrente
+  - Fornecedores $\rightsquigarrow$ passivo corrente
+  - Estado $\rightsquigarrow$ passivo corrente
+
+- **CP + P** $\rightsquigarrow$ Capital Próprio + Passivo, que tem de ser igual ao **TOTAL ATIVO**
+
+### A Demonstração de Resultados
+
+A demonstração de resultados (ou Mapa de Resultados) é o resultado líquido do período que encontramos no lado direito do Balanço,
+no capital próprio, é, essencialmente, um mapa que exprime para um dado período diferença entre os fluxos de rendimentos e gastos.
 
 Existem diversos tipos de resultados na demonstração dos mesmos:
 
@@ -162,6 +259,64 @@ Existem diversos tipos de resultados na demonstração dos mesmos:
   RAI $=$ RO $-$ Gastos de Financiamento líquidos
 
 - **Resultado Líquido do Período (RL)**: Resulta da dedução do imposto sobre o resultado antes de impostos ao RAI.
+
+$$
+\text{Resultado Líquido} = \text{Rendimentos} - \text{Gastos (incluindo impostos)}
+$$
+
+#### Modelo de Demonstração de Resultados
+
+- **Vendas** $\rightsquigarrow$ valor pelo qual o cliente comprou
+- **CMVMC** $\rightsquigarrow$ custo das mercadorias vendidas e das matérias consumidas
+- **Resultado Bruto de Vendas** $\rightsquigarrow$ Vendas $-$ CMVMC
+- Gastos com Pessoal
+- Depreciações
+- **Resultado Operacional**
+- Gastos de Financiamento (juros)
+- **Resultado Antes de Impostos**
+- Impostos
+- **Resultado Líquido do Período**
+
+:::tip
+
+As depreciações são um gasto, por isso são deduzidas **antes** de se chegar ao Resultado Operacional
+(e portanto antes de se calcularem os impostos).
+
+:::
+
+#### Demonstração de Resultados por Naturezas
+
+Os gastos e rendimentos são agrupados pela sua natureza (pessoal, depreciações, juros, etc.), o que permite obter vários níveis de resultado:
+
+- **EBITDA**: Resultados antes de depreciações, amortizações, gastos de financiamento (juros) e impostos (antes de descontar tudo).
+
+- **EBIT**: Resultado operacional, antes de juros e impostos (depois de descontar apenas depreciações/amortizações).
+
+- **EBT**: Resultados antes de impostos (depois de depreciações e juros).
+
+- **Net Income**: Resultado Líquido do Período (depois de tudo, o resultado "limpo").
+
+$$
+\begin{aligned}
+\text{EBITDA} &\xrightarrow{-\ \text{Depreciações e Amortizações}} \text{EBIT (RO)} \\
+\text{EBIT} &\xrightarrow{-\ \text{Juros}} \text{EBT (RAI)} \\
+\text{EBT} &\xrightarrow{-\ \text{Impostos}} \text{Net Income (RL)}
+\end{aligned}
+$$
+
+#### Demonstração de Resultados por Funções
+
+Os gastos são agrupados pela função a que se destinam:
+
+$$
+\begin{aligned}
+&\text{Vendas/Serviços} - \text{Custos das Vendas/Serviços} = \textbf{Resultado Bruto} \\
+&+ \text{Outros Rendimentos} \\
+&- \text{Gastos de Distribuição, Administrativos, Investigação e Outros Operacionais} = \textbf{Resultado Operacional} \\
+&- \text{Gastos de Financiamento Líquidos} = \text{Resultado Antes de Impostos} \\
+&- \text{Imposto} = \textbf{Resultado Líquido}
+\end{aligned}
+$$
 
 :::info[Exemplo]
 
@@ -217,9 +372,9 @@ Notar como cada balanço num lado da tabela implica um mesmo balanço do outro l
 Os investimentos em ativos não correntes não são registados na demonstração de resultados como gastos quando ocorrem os pagamentos,
 mas o seu valor é fracionado consoante o tipo de ativo, sendo em cada ano levado a gasto somente essa fração.
 
-- **Depreciação**: Corresponde à quebra de valor dos bens do ativo fixo tangível;
+- **Depreciação**: Redução do valor dos ativos fixos tangíveis ao longo da sua vida útil, resultante do uso, desgaste ou obsolescência;
 
-- **Amortização**: Corresponde à quebra de valor dos bens do ativo fixo intangível;
+- **Amortização**: Redução do valor dos ativos fixos intangíveis ao longo da sua vida útil, resultante do uso, desgaste ou obsolescência;
 
 - **Depreciações e Amortizações do Exercício**: Quebra do valor das propriedades de investimento, dos ativos biológicos
   não consumíveis e dos ativos fixos tangíveis e intangíveis durante um período contabilístico.
@@ -236,11 +391,26 @@ mas têm um impacto fiscal → mais gastos, menos resultados antes de impostos, 
 
 :::
 
+## Demonstração de Fluxos de Caixa
+
+Mostra de onde veio e para onde foi o dinheiro da empresa num período, dividindo os fluxos em 3 atividades:
+
+- **Fluxos Operacionais**: Recebimentos de clientes $-$ Pagamentos a fornecedores, ao pessoal e de IRC.
+
+- **Fluxos de Investimento**: Recebimentos e pagamentos relativos a ativos fixos, intangíveis e financeiros.
+
+- **Fluxos de Financiamento**: Recebimentos e pagamentos relativos a financiamentos, capital, juros e dividendos.
+
+$$
+\text{Variação de Caixa} = \text{Fluxos Operacionais} + \text{Fluxos de Investimento} + \text{Fluxos de Financiamento}
+$$
+
 ## Análise de Rácios Financeiros
 
 **Rácios**: Indicadores de gestão que exprimem uma relação entre elementos dos documentos contabilísticos
 (Balanço, Demonstração de Resultados) e a partir dos quais é possível tirar ilações sobre a situação da empresa
 (Solidez Financeira e níveis de desempenho económico e financeiro).
+Permitem avaliar a situação económica e financeira, o desempenho e a solidez da empresa, apoiando a tomada de decisão.
 
 ### Principais Orientadores de Solidez Financeira
 
@@ -250,7 +420,7 @@ mas têm um impacto fiscal → mais gastos, menos resultados antes de impostos, 
 
 ## Tipos de Rácios Financeiros:
 
-1. **Rácios de Rentabilidade**: Indicam a rentabilidade do capital próprio, ativo ou vendas.
+1. **Rácios de Rentabilidade** (%): Indicam a rentabilidade do capital próprio, ativo ou vendas.
 
    $$
    \text{Rentabilidade do Capital Próprio}=\frac {\text{Resultado Líquido}} {\text{Capital Próprio}}
@@ -270,12 +440,19 @@ $$
 \text{Prazo Médio de Pagamentos (em dias)}=\frac {\text{Fornecedores}} {\text{Compras}} \times 365
 $$
 
-3. **Rácio de Solvabilidade/Endividamento**: Indicam a capacidade da empresa de satisfazer os compromissos financeiros de médio e longo prazo.
+$$
+\text{Rotação de Inventários}=\frac {\text{Custo das Vendas}} {\text{Inventários Médios}}
+$$
+
+- Os prazos arredondam-se às unidades por excesso.
+- Financeiramente é melhor que o prazo de pagamento seja superior ao prazo de recebimento.
+
+3. **Rácio de Solvabilidade/Endividamento**: Indicam a capacidade de a empresa satisfazer os compromissos financeiros de médio e longo prazo.
 
    - **Solvabilidade**: Capacidade da empresa para responder aos seus compromissos a médio e a longo prazo:
 
    $$
-   \text{Solvabilidade Total ou Autonomia Financeira}=\frac {\text{Capital Próprio}} {\text{Capital Ativo}}
+   \text{Solvabilidade Total ou Autonomia Financeira}=\frac {\text{Capital Próprio}} {\text{Ativo}}
    $$
    - Uma boa solvabilidade total corresponde a valores acima de 1/3
 
@@ -286,19 +463,23 @@ $$
 
 4. **Rácio de Liquidez**: Indicam a capacidade de a empresa satisfazer os compromissos financeiros de curto prazo.
 
-   - **Liquidez**: Capacidade de a empresa solver os seus compromissos de curto prazo através do fundo de maneio (Ativo corrente $–$ Passivo corrente).
+   - **Liquidez**: Capacidade de a empresa solver os seus compromissos de curto prazo através do fundo de maneio.
+
+   $$
+   \text{Fundo de Maneio} = \text{Ativo Corrente} - \text{Passivo Corrente}
+   $$
 
    Podemos avaliar o grau de liquidez da empresa, que é em função de:
 
    - Política de crédito a clientes (+clientes $\rightsquigarrow$ + risco)
-   - Político de inventários (+ inventários produtos $\rightsquigarrow$ + risco)
+   - Política de inventários (+ inventários produtos $\rightsquigarrow$ + risco)
    - Política de aprovisionamento (+ inventário matérias-primas $\rightsquigarrow$ + risco)
 
    $$
    \begin{aligned}
    \text{Liquidez geral}&=\frac {\text{Ativo Corrente}} {\text{Passivo Corrente}}\\
    \\
-   &= \frac {\text{Caixa de Depósitos à Ordem + Clientes + Inventários}} {\text{Passivo Corrente}}\\
+   &= \frac {\text{Caixa e Depósitos à Ordem + Clientes + Inventários}} {\text{Passivo Corrente}}\\
    \\
    \text{Liquidez Reduzida}&=\frac {\text{Ativo Corrente - Inventário}} {\text{Passivo Corrente}}\\
    \\
@@ -327,30 +508,35 @@ $$
 \\
 &=\frac {10000 + 15000 + 48500 - 10000} {20000} = 317,5\%\\
 \\
-\text{Solvabilidade Total}&=\frac {\text{Capital Próprio}} {\text{Capital Ativo}}\\
+\text{Solvabilidade Total}&=\frac {\text{Capital Próprio}} {\text{Ativo}}\\
 \\
 &= \frac {33500} {153500} = 0,22 < 1/3
 \end{aligned}
 $$
 
-Tem uma má solubilidade total uma vez que o valor é inferior a $1/3$.
+Tem uma má solvabilidade total uma vez que o valor é inferior a $1/3$.
 :::
 
 ## Análise Custo-Volume-Resultado
 
-Tendo já estabelecido os tipos de custeio, podemos perceber graficamente as zonas que correspondem a um prejuízo ou lucro da empresa.
+Podemos perceber graficamente as zonas que correspondem a um prejuízo ou lucro da empresa.
 Isto pode ser feito através da reta decorrente do produto do preço de venda unitários ($P$) pela quantidade produzida
 e vendida ($Q$) e da reta do total dos custos fixos ($CF$) somado pela multiplicação do custo variável unitário ($cv_u$)
 com a mesma quantidade produzida e vendida ($Q$).
 
-- **Ponto Crítico**: Ponto em que uma empresa deixa de estar no prejuízo e passa a estar no lucro (ou seja, passa a ser rentável).
+- **Custos Fixos**: Não variam com a quantidade produzida (ex: instalações, rendas).
+- **Custos Variáveis**: Variam proporcionalmente com a quantidade produzida (ex: custos de matéria-prima).
+- **Custo Variável Unitário**: Custo variável de cada produto.
+
+$$
+\text{Custos} = \text{Custos Fixos} + \text{Custos Variáveis}
+$$
+
+- **Ponto Crítico** (_Break-Even_): Ponto em que uma empresa deixa de estar no prejuízo e passa a estar no lucro (ou seja, passa a ser rentável).
   Corresponde a uma receita e a uma quantidade crítica ($Rc$ e $Qc$).
   Trata-se de um ponto em que o nível de atividade corresponde a um lucro zero.
 
   ![Ponto Crítico](./assets/0004-ponto-critico.png#dark=2)
-
-- **Custos Fixos**: Gastos em que a empresa incorre independentemente da quantidade produzida (ex: Gastos de instalação).
-- **Custos Variáveis**: Variam proporcionalmente com a quantidade produzida (ex: custos de matéria-prima).
 
 :::tip[Resumo]
 
@@ -373,7 +559,7 @@ $CV =$ Total dos custos variáveis.
 O lucro pode ser matematicamente definido por:
 
 $$
-\text{Lucro} = p \times Q - CV -CF
+\text{Lucro} = \text{Receitas} - \text{Custos} = p \times Q - CF - CVu \times Q
 $$
 
 De acordo com a análise gráfica, podemos chegar a uma expressão para a quantidade crítica:
@@ -391,6 +577,17 @@ $$
 
 $$
 mCu = p - CVu
+$$
+
+A **Demonstração de Resultados na Ótica da Contribuição** organiza-se da seguinte forma:
+
+$$
+\begin{aligned}
+&\text{Rendimentos} - \text{Custos Variáveis} = \textbf{Margem de Contribuição} \\
+&- \text{Custos Fixos} = \textbf{Resultado Operacional} \\
+&- \text{Gastos de Financiamento Líquidos} = \text{Resultado Antes de Impostos} \\
+&- \text{Imposto} = \textbf{Resultado Líquido}
+\end{aligned}
 $$
 
 :::info[Exemplo]
@@ -446,12 +643,11 @@ $$
 
 :::danger[Matéria Não Lecionada]
 Com o MEPP esta matéria (Noções Básicas de Custeio) foi retirada do programa.
-Logo não é preciso estudá-la.
 :::
 
 ## Noções Básicas de Custeio
 
-**Custeio**: Atribuição de custo a um objeto de custo (qualquer entidade para a qual e deseje uma medida separada de custo)
+**Custeio**: Atribuição de custo a um objeto de custo (qualquer entidade para a qual se deseje uma medida separada de custo)
 
 - **Direto**: Valores diretamente observados;
 - **Indireto**: Segundo taxas predeterminadas custo/unidade.
