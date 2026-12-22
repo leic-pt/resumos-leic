@@ -5,6 +5,7 @@ description: >-
   Coordenadas de um vetor numa base.
   Dimensão de um espaço vetorial.
   Matriz de Mudança de Base.
+  Dimensão de uma Base.
 path: /al/bases
 type: content
 ---
@@ -60,3 +61,12 @@ $$
 (u + v)_{\mathcal{B}} = (u)_{\mathcal{B}} + (v)_{\mathcal{B}} \quad \forall u, v \in V \\
 (\lambda u)_{\mathcal{B}} = \lambda (u)_{\mathcal{B}} \quad \forall u \in V, \lambda \in \mathbb{K}
 $$
+
+## Dimensão e bases
+
+Num espaço $V$ de dimensão $n$:
+
+A **dimensão** de $V$, $\dim V$, é o número de vetores de uma base de $V$.
+- $n$ vetores LI formam uma base.
+- $n$ vetores geradores formam uma base.
+- Se $H$ é subespaço de $V$ e $\dim H = \dim V$, então $H = V$.
