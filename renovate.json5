@@ -1,17 +1,19 @@
 {
-  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": [
-    "config:recommended",
-    ":semanticCommits",
-    ":semanticCommitTypeAll(chore)",
-    "helpers:pinGitHubActionDigests",
-    ":configMigration",
-    "group:allNonMajor",
-    "schedule:monthly",
+  $schema: 'https://docs.renovatebot.com/renovate-schema.json',
+  extends: [
+    'config:recommended',
+    ':semanticCommits',
+    ':semanticCommitTypeAll(chore)',
+    'helpers:pinGitHubActionDigests',
+    ':configMigration',
+    'group:allNonMajor',
+    'schedule:monthly',
+    ':label(chore)',
   ],
-  "ignorePresets": [
-    ":semanticPrefixFixDepsChoreOthers",
-    "extends": ["schedule:monthly"],
-  ],
-  "prConcurrentLimit": 1,
+  ignorePresets: [':semanticPrefixFixDepsChoreOthers'],
+  lockFileMaintenance: {
+    enabled: true,
+    extends: ['schedule:monthly'],
+  },
+  prConcurrentLimit: 1,
 }
