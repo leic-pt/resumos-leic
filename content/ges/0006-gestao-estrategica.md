@@ -236,11 +236,11 @@ Isto pode ter vantagens ou desvantagens:
   o que pode significar menor flexibilidade para lidar com novas necessidades dos clientes,
   e uma maior necessidade de coordenação resultante da integração de uma nova cadeia de valor.
 
-:::danger[Matéria Não Lecionada]
-Esta matéria (Internacionalização) não consta dos conteúdos abordados atualmente na UC.
-:::
-
 #### Internacionalização
+
+:::danger[Matéria Não Lecionada]
+Esta matéria (Internacionalização) não consta dos conteúdos abordados atualmente na UC (2026/2027).
+:::
 
 A internacionalização pode ser uma mais-valia no sentido de:
 

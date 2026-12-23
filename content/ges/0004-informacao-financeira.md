@@ -72,15 +72,15 @@ $$
   - A empresa pede financiamento ao banco no valor de 3.000€
   - A empresa paga renda de aluguer de escritório no valor de 1.000€
 
-| | Ativo | Valor | Capital Próprio + Passivo | Valor |
-|---|---|---:|---|---:|
-| a) Entrada dos sócios | Depósitos bancários | +50.000€ | Capital | +50.000€ |
-| b) Compra de portáteis | Depósitos bancários | -3.000€ | | |
-| | Ativo fixo (portáteis) | +3.000€ | | |
-| c) Serviço prestado | Depósitos bancários | +5.000€ | Resultado (rendimento) | +5.000€ |
-| d) Empréstimo | Depósitos bancários | +3.000€ | Passivo: dívidas a bancos | +3.000€ |
-| e) Renda do escritório | Depósitos bancários | -1.000€ | Resultado (gasto) | -1.000€ |
-| **Total** | | **57.000€** | | **57.000€** |
+|                        | Ativo                  |       Valor | Capital Próprio + Passivo |       Valor |
+| ---------------------- | ---------------------- | ----------: | ------------------------- | ----------: |
+| a) Entrada dos sócios  | Depósitos bancários    |    +50.000€ | Capital                   |    +50.000€ |
+| b) Compra de portáteis | Depósitos bancários    |     -3.000€ |                           |             |
+|                        | Ativo fixo (portáteis) |     +3.000€ |                           |             |
+| c) Serviço prestado    | Depósitos bancários    |     +5.000€ | Resultado (rendimento)    |     +5.000€ |
+| d) Empréstimo          | Depósitos bancários    |     +3.000€ | Passivo: dívidas a bancos |     +3.000€ |
+| e) Renda do escritório | Depósitos bancários    |     -1.000€ | Resultado (gasto)         |     -1.000€ |
+| **Total**              |                        | **57.000€** |                           | **57.000€** |
 
 :::info[Exemplo de Contabilidade Empresarial]
 
@@ -641,11 +641,11 @@ $$
 
 :::
 
-:::danger[Matéria Não Lecionada]
-Com o MEPP esta matéria (Noções Básicas de Custeio) foi retirada do programa.
-:::
-
 ## Noções Básicas de Custeio
+
+:::danger[Matéria Não Lecionada]
+Com o MEPP (2021/2022) esta matéria (Noções Básicas de Custeio) foi retirada do programa.
+:::
 
 **Custeio**: Atribuição de custo a um objeto de custo (qualquer entidade para a qual se deseje uma medida separada de custo)
 

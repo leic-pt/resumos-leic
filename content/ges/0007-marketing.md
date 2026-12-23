@@ -59,11 +59,11 @@ Durante um passeio em Lisboa:
 
 - **Conceito de Marketing Social**: Marketing em que existe ainda a preocupação com o bem estar dos consumidores e da sociedade em geral.
 
-:::danger[Matéria Não Lecionada]
-Esta matéria (Comportamento do Consumidor) não consta dos conteúdos abordados atualmente na UC.
-:::
-
 ## Comportamento do Consumidor
+
+:::danger[Matéria Não Lecionada]
+Esta matéria (Comportamento do Consumidor) não consta dos conteúdos abordados atualmente na UC (2026/2027).
+:::
 
 ![5 Etapas do Comportamento do Consumidor](./assets/0007-comportamento-consumidor.png#dark=2)
 
@@ -90,11 +90,11 @@ O processo de decisão do comprador (consumidores individuais) passa essencialme
 
 5. **Avaliação Pós-Compra**: Expectativas vs. Perceção de Desempenho: Satisfação/Insatisfação
 
-:::danger[Matéria Não Lecionada]
-Esta matéria (Mercados Organizacionais) não consta dos conteúdos abordados atualmente na UC.
-:::
-
 ## Mercados Organizacionais
+
+:::danger[Matéria Não Lecionada]
+Esta matéria (Mercados Organizacionais) não consta dos conteúdos abordados atualmente na UC (2026/2027).
+:::
 
 **Compra Organizacional**: Processo pelo qual organizações formais estabelecem a necessidade
 da compra de produtos e serviços e identificam, avaliam e escolhem entre marcas e fornecedores alternativos.
