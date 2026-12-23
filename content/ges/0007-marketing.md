@@ -1,13 +1,12 @@
 ---
 title: Marketing
 description: >-
+  Definição de Marketing.
   Filosofias das Organizações na Abordagem ao Mercado.
-  Comportamento do Consumidor:
-  Características e Psicologia do Consumidor;
-  Processo de Decisão do Comprador.
-  Mercados Organizacionais.
+  Comportamento do Consumidor e Mercados Organizacionais (matéria não lecionada).
   Segmentação, Targeting e Posicionamento (STP).
   Marketing Mix: Produto, Preço, Distribuição e Comunicação.
+  Ciclo de Vida do Produto.
 path: /ges/marketing
 type: content
 ---
@@ -18,8 +17,9 @@ type: content
 
 ```
 
-**Marketing**: Arte de explorar, criar e entregar valor para satisfazer as necessidades do mercado.
-São usados produtos ou serviços que possam interessar aos consumidores.
+**Marketing**: Atividade, conjunto de instituições e processos para criar, comunicar, entregar e trocar ofertas com valor para clientes, parceiros e sociedade.
+Em termos práticos, é a arte de explorar, criar e entregar valor para satisfazer as necessidades do mercado,
+através de produtos ou serviços que possam interessar aos consumidores.
 
 Parte de 4 etapas de vontade dos clientes:
 
@@ -45,21 +45,25 @@ Durante um passeio em Lisboa:
 
 ## Filosofias das Organizações na Abordagem ao Mercado
 
-- **Conceito de Produção**: Os consumidores privilegiam produtos largamente disponíveis.\
-  $\to$ Eficiência, custos baratos, produção em massa.
+- **Conceito de Produção**: Os consumidores privilegiam produtos baratos, eficientes e largamente disponíveis.\
+  $\to$ Foco em custos baixos, eficiência, produção em massa.
 
-- **Conceito de Produto**: Os consumidores preferem produtos com melhor qualidade desempenho e inovação.\
+- **Conceito de Produto**: Os consumidores preferem produtos com melhor qualidade, desempenho e inovação.\
   $\to$ Excelência e qualidade.
 
-- **Conceito de Venda**: Os consumidores exibem algum interesse em consumir o que lhes é proposto.\
-  $\to$ Proatividade, Força de Vendas, Promoção.
+- **Conceito de Venda**: Os consumidores exibem desinteresse em consumir o que lhes é proposto.\
+  $\to$ Foco nas vendas: Proatividade, Força de Vendas, Promoção.
 
-- **Conceito de Marketing**: O centro da ação devem ser os consumidores e a satisfação da sua necessidade e não o produto.\
-  $\to$ Encontrar o produto adaptado a essas necessidades.
+- **Conceito de Marketing**: O centro da ação devem ser os consumidores, a atenção às suas necessidades e a satisfação destas, e não o produto.\
+  $\to$ Adaptar o produto a essas necessidades.
 
 - **Conceito de Marketing Social**: Marketing em que existe ainda a preocupação com o bem estar dos consumidores e da sociedade em geral.
 
 ## Comportamento do Consumidor
+
+:::danger[Matéria Não Lecionada]
+Esta matéria (Comportamento do Consumidor) não consta dos conteúdos abordados atualmente na UC (2026/2027).
+:::
 
 ![5 Etapas do Comportamento do Consumidor](./assets/0007-comportamento-consumidor.png#dark=2)
 
@@ -87,6 +91,10 @@ O processo de decisão do comprador (consumidores individuais) passa essencialme
 5. **Avaliação Pós-Compra**: Expectativas vs. Perceção de Desempenho: Satisfação/Insatisfação
 
 ## Mercados Organizacionais
+
+:::danger[Matéria Não Lecionada]
+Esta matéria (Mercados Organizacionais) não consta dos conteúdos abordados atualmente na UC (2026/2027).
+:::
 
 **Compra Organizacional**: Processo pelo qual organizações formais estabelecem a necessidade
 da compra de produtos e serviços e identificam, avaliam e escolhem entre marcas e fornecedores alternativos.
@@ -127,20 +135,21 @@ Para ser eficaz, uma boa segmentação exige que cada segmento tenha certas cara
 substanciais - diferenças grandes que justificam a formação de um novo segmento - e diferenciais – pequenas
 características relevantes mas que não justificam tanto a formação de um novo segmento.
 
-A segmentação pode ser feita segundo:
+A segmentação pode ser feita segundo as seguintes **bases de segmentação em mercados de bens de consumo**:
 
 1. Características dos consumidores:
 
-   - Geográficas (País, Clima, etc)
-   - Demográficas (Idade, Sexo, Classe, etc)
-   - Psicográficas (Personalidade, Valores, etc)
+   - **Geográficas**: País/região, agregados populacionais, densidade populacional, clima.
+   - **Demográficas**: Idade, género, classe social, ciclo de vida da família, rendimento, ocupação, educação, religião, raça, nacionalidade.
+   - **Psicográficas**: Personalidade, estilo de vida (extrovertido, impulsivo, conservador, rude), atitudes, valores, atividades, interesses, opiniões.
 
-2. Comportamento dos consumidores:
-   - Por ocasiões (ex: viagens de férias/negócio)
-   - Por benefícios pretendidos (qualidade, serviço, etc)
-   - Por lealdade para com as marcas
-   - Por taxa de utilização do tipo de produto
-   - Por estado de prontidão
+2. Comportamento dos consumidores (**Comportamentais**):
+   - **Ocasiões**: Viagens, férias, negócio.
+   - **Benefícios**: Qualidade, serviço, economia, velocidade, funcional vs. psicológico.
+   - **Grau de lealdade**.
+   - **Atitude**: Nenhuma, média, forte, absoluta.
+   - **Taxa de utilização**: Não utilizador, utilizador ocasional, médio, intensivo.
+   - **Estado de prontidão**: Não consciente, consciente, informado, interessado, com desejo, intenção de compra.
 
 ### Targeting (Escolha de Alvos)
 
@@ -157,7 +166,12 @@ Esta escolha pode ser de 3 tipos:
 O posicionamento constitui a forma como um produto é definido pelos consumidores em atributos importantes,
 ou seja, a posição que este ocupa na mente do consumidor e como se diferencia em relação aos seus concorrentes.
 
-As formas de diferenciação mais comuns baseiam-se no produto, no serviço, no pessoal e na imagem do produto.
+As formas de diferenciação mais comuns baseiam-se no produto, no serviço, no pessoal e na imagem:
+
+- **Produto**: Atributos/capacidades adicionais, desempenho, conformidade, durabilidade, fiabilidade, estilo, design.
+- **Serviços**: Entrega, instalação, formação do cliente, consultoria, reparação.
+- **Pessoal**: Competência, cortesia/simpatia, credibilidade, fiabilidade, comunicação.
+- **Imagem**: Símbolos, documentos e media, atmosfera/ambiente, eventos.
 
 ## Marketing Mix
 
@@ -175,6 +189,17 @@ Este é feito segundo os chamados 4 Ps, quatro variáveis básicas que congregam
 ### [Produto](color:yellow)
 
 Produto constitui tudo o que pode ser oferecido a um mercado para aquisição, atenção, uso ou consumo e que possa satisfazer uma necessidade ou desejo.
+Inclui bens físicos, serviços, eventos e experiências, lugares, pessoas, informação e ideias.
+
+Os produtos podem ser bens físicos (ex. PlayStation 5), um serviço (ex. Aulas), eventos
+e experiências (ex. NOS Alive), lugares (ex. Arquipélago da Madeira), pessoas (ex. Cristiano Ronaldo),
+informações (ex. Lisboa 2069) ou ideias (ex. Política).
+
+:::danger[Matéria Não Lecionada]
+Esta matéria (Níveis de interesse e classificação de produtos) não consta dos conteúdos abordados atualmente na UC.
+:::
+
+#### Níveis de Interesse e Classificação de Produtos
 
 Na mente do consumidor o produto possui imensos níveis de interesse:
 
@@ -184,10 +209,6 @@ O benefício nuclear corresponde à satisfação da necessidade original do cons
 A partir daí o produto vai ganhando espaço no desejo do consumidor consoante aquilo que o produto oferece,
 para além da satisfação da necessidade: uma embalagem diferenciadas, uma qualidade maior, uma marca de renome.
 A organização ainda pode “aumentar” as qualidades oferecidas pelo produto através de garantias, por exemplo.
-
-Os produtos podem ser bens físicos (ex. PlayStation 5), um serviço (ex. Aulas), eventos
-e experiências (ex. NOS Alive), lugares (ex. Arquipélago da Madeira), pessoas (ex. Cristiano Ronaldo),
-informações (ex. Lisboa 2069) ou ideais (ex. Política).
 
 Quanto à durabilidade ou tangibilidade os produtos podem ser classificados em:
 
@@ -215,6 +236,8 @@ Os produtos industriais podem ser classificados em:
 - **Partes e Materiais**: Que integram o produto final (ex: Matérias primas, componentes, etc)
 - **Fornecimentos e Serviços**: Bens que facilitam a produção
 
+#### Serviços
+
 Um serviço é qualquer ato ou desempenho que uma parte pode oferecer a outra,
 que é essencialmente intangível e não resulta na posse de algo.
 A sua produção pode ou não estar ligada a um produto físico.
@@ -222,10 +245,10 @@ A sua produção pode ou não estar ligada a um produto físico.
 Embora seja difícil generalizar, devido à sua grande heterogeneidade,
 os serviços partilham (mas com diferentes graus) características que condicionam/determinam o Marketing Mix apropriado:
 
-- Intangibilidade
-- Inseparabilidade (Simultaneidade)
-- Variabilidade (Heterogeneidade)
-- Percetibilidade
+- **Intangibilidade**
+- **Inseparabilidade** (Simultaneidade): O serviço é prestado na altura e no local da prestação.
+- **Variabilidade** (Heterogeneidade): Difere de pessoa para pessoa ou para a mesma pessoa em diferentes alturas.
+- **Perecibilidade**: Não se armazena (ex: um voo com lugares não preenchidos não pode ser vendido depois da partida).
 
 :::info[Exemplo]
 
@@ -235,7 +258,10 @@ Se a Joana faltar à aula, ela perde-a completamente (Inseparabilidade) pois est
 
 :::
 
+#### Ciclo de Vida do Produto
+
 A história de venda de um produto apresenta diferentes estágios, com potenciais de lucro, oportunidades e problemas de estratégia, e políticas de Marketing Mix.
+É o chamado **Ciclo de Vida do Produto**, com as fases de Desenvolvimento, Introdução, Crescimento, Maturidade e Declínio:
 
 ![Ciclo de Vida de um Produto](./assets/0007-ciclo-vida-produto.png#dark=2)
 
@@ -270,12 +296,14 @@ tornar possível uma rápida e profunda aceitação do produto em causa no merca
 Para a redefinição do preço de um produto já existente devemos considerar a perecibilidade,
 o grau de diferenciação e estado do ciclo de vida que o produto se encontra.
 
+Em vez de se definir o preço de produtos individuais, é importante definir o preço de **gamas de produtos**.
+
 A adaptação momentânea do preço de um produto pode ser consoante quatro fatores:
 
-- Preços promocionais (ex. acontecimentos especiais)
-- Preços discriminatórios (ex. por segmento de clientes ou por data/hora)
-- Preços de gama (ex. por linhas de produtos)
-- Preço base e descontos (ex. descontos financeiros, sazonais, etc.)
+- **Preços promocionais**: _Loss leaders_, acontecimentos especiais.
+- **Preços discriminatórios**: Por segmentos de clientes (ex. pensionistas); por data/hora (ex. cinema) ou época do ano.
+- **Preços de gama**: Preços por linha de produtos, preços de opções.
+- **Preço base e descontos**: Descontos financeiros, de quantidade, funcionais, sazonais e de pronto-pagamento.
 
 ### [Distribuição](color:yellow)
 
@@ -290,7 +318,12 @@ por exemplo, a UPS, FEDEX, etc., reduz o controlo sobre passos importantes do pr
 Em contrapartida, torna mais eficiente a disponibilização dos produtos aos mercados alvo devido à sua especialização,
 o seu contacto frequente, a sua economia de escala e a sua experiência neste tipo de serviço.
 
-Os circuitos de distribuição podem ter vários níveis, consoante as “mãos” pelas quais o produto passa do produtor ao consumidor.
+Os circuitos de distribuição podem ter vários níveis, consoante as “mãos” pelas quais o produto passa do produtor ao consumidor:
+
+- **Marketing direto** (nível zero): Venda direta do produtor ao consumidor.
+- **Um nível**: Produtor $\to$ Retalhista $\to$ Consumidor.
+- **Dois níveis**: Produtor $\to$ Grossista $\to$ Retalhista $\to$ Consumidor.
+- **Três níveis**: Produtor $\to$ Distribuidor $\to$ Grossista $\to$ Retalhista $\to$ Consumidor.
 
 Em cada nível do canal, os intermediários podem ser vários tipos:
 
@@ -325,9 +358,11 @@ A resposta comportamental pretendida pela ação de comunicação é condicionad
 
 Podemos definir duas estratégias de marketing possíveis: Push e Pull.
 
-- **Marketing push**: Dá-se quando o produto não é conhecido do grande público e
+- **Marketing push**: O produtor promove agressivamente junto do grossista, do retalhista e do consumidor.
+  Dá-se quando o produto não é conhecido do grande público e
   tem que se promover junto dos distribuidores e dos retalhistas até chegar ao consumidor final;
-- **Marketing pull**: É promover diretamente junto do consumidor final que vai pedir os produtos às lojas e estas aos distribuidores.
+- **Marketing pull**: O consumidor "puxa" o retalhista, o grossista e o produtor.
+  É promover diretamente junto do consumidor final que vai pedir os produtos às lojas e estas aos distribuidores.
 
 ![Estratégias push e pull](./assets/0007-push-pull.png#dark=2)
 
@@ -335,3 +370,31 @@ Resumindo o que foi abordado neste capítulo, embora esteja longe de universalme
 o quadro seguinte ajuda a entender a ênfase do Marketing em cada fase do ciclo de vida do produto
 
 ![Ênfase do Marketing em cada fase do ciclo de vida do produto](./assets/0007-marketing-ciclo-vida-produto.png#dark=3)
+
+- **Introdução**
+  - **Objetivo**: Criar consciência e experimentação
+  - **Produto**: Básico
+  - **Preço**: Baseado no custo (para produtos novos: penetração vs. desnatação)
+  - **Distribuição**: Seletiva
+  - **Promoção**: Publicidade/vendas pessoais para criar consciência nos inovadores e distribuidores; promoção de vendas para experimentação
+
+- **Crescimento**
+  - **Objetivo**: Maximizar a quota de mercado
+  - **Produto**: Oferecer extensões, serviço, garantias
+  - **Preço**: Penetração
+  - **Distribuição**: Intensiva
+  - **Promoção**: Publicidade/vendas pessoais para consciência e interesse; promoção de vendas reduzida
+
+- **Maturidade**
+  - **Objetivo**: Maximizar o lucro defendendo a quota de mercado
+  - **Produto**: Diversificar marcas e modelos
+  - **Preço**: Face à concorrência
+  - **Distribuição**: Mais intensiva
+  - **Promoção**: Publicidade/vendas pessoais para dar ênfase às diferenças de marca e benefícios; promoção de vendas para troca de marca
+
+- **Declínio**
+  - **Objetivo**: Reduzir despesas e retirar o máximo de valor
+  - **Produto**: Abandonar os itens mais fracos
+  - **Preço**: Baixar o preço (pode ser elevado se houver procura e tiverem desaparecido os concorrentes)
+  - **Distribuição**: Evoluir para seletiva
+  - **Promoção**: Reduzir a níveis mínimos (indispensáveis para a retenção do núcleo duro de clientes leais)
