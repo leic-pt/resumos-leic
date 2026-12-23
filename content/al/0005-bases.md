@@ -67,6 +67,7 @@ $$
 A **dimensão** de $V$, $\dim V$, é o número de vetores de uma base de $V$.
 
 Num espaço $V$ de dimensão $n$:
+
 - $n$ vetores LI formam uma base.
 - $n$ vetores geradores formam uma base.
 - Se $H$ é subespaço de $V$ e $\dim H = \dim V$, então $H = V$.
