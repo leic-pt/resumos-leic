@@ -19,6 +19,9 @@
     "format": "prettier -w .",
     "format:check": "prettier --check ."
   },
+  "overrides": {
+    "katex": "$katex"
+  },
   "dependencies": {
     "@algolia/autocomplete-core": "^1.19.9",
     "@astrojs/markdown-remark": "^7.2.4",
