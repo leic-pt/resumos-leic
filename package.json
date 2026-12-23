@@ -5,7 +5,7 @@
   "license": "GPL-3.0",
   "type": "module",
   "private": true,
-  "packageManager": "yarn@1.22.22",
+  "packageManager": "npm",
   "repository": "https://github.com/leic-pt/resumos-leic",
   "engines": {
     "node": ">=22.19.0"

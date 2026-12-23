@@ -12,7 +12,7 @@ Se já percebes do assunto e apenas queres instruções rápidas, segue os passo
 
 ### Instalar ferramentas
 
-Para correr o código localmente, são necessárias as seguintes ferramentas: `git`, Node.js (pelo menos última versão LTS) e Yarn Classic.
+Para correr o código localmente, são necessárias as seguintes ferramentas: `git`, Node.js (pelo menos última versão LTS) e `npm`.
 
 #### Windows
 
@@ -21,18 +21,12 @@ Para correr o código localmente, são necessárias as seguintes ferramentas: `g
 
 #### Linux/macOS
 
-1. Instalar o `git` e o Node.js pelo package manager da distribuição.
-   Atenção que o Node.js em Debian/Ubuntu/etc pode estar desatualizado e ser necessário uma instalação manual.
-   Recomendo seguir [este tutorial](https://www.digitalocean.com/community/tutorials/how-to-install-node-js-on-ubuntu-20-04#option-3-installing-node-using-the-node-version-manager)
-   caso a versão instalada não seja a última LTS.
+Instalar o `git` e o Node.js pelo package manager da distribuição.
+Atenção que o Node.js em Debian/Ubuntu/etc pode estar desatualizado e ser necessário uma instalação manual.
+Recomendo seguir [este tutorial](https://www.digitalocean.com/community/tutorials/how-to-install-node-js-on-ubuntu-20-04#option-3-installing-node-using-the-node-version-manager)
+caso a versão instalada não seja a última LTS.
 
-2. Para ativar o Yarn Classic, executar:
-
-   ```bash
-   corepack enable
-   ```
-
-   Se o Corepack não estiver disponível na instalação do Node.js, executar `npm install --global corepack` e repetir `corepack enable`.
+O `npm` vem instalado com o Node.js.
 
 ### Obter os ficheiros necessários
 
@@ -53,7 +47,7 @@ Para correr o código localmente, são necessárias as seguintes ferramentas: `g
 4. Instalar dependências:
 
    ```bash
-   yarn install --frozen-lockfile
+   npm install
    ```
 
 ### Alterar conteúdos
@@ -77,7 +71,7 @@ Cada ficheiro deve conter um _header_ com a meta-informação útil corresponden
 Para iniciar o servidor local, correr o comando:
 
 ```bash
-yarn dev
+npm run dev
 ```
 
 ### Formatar o código
@@ -85,5 +79,5 @@ yarn dev
 Antes de fazer um commit, é recomendado executar o `prettier` (se usarem um editor de texto - e.g. VSCode - que já executa automaticamente, não é preciso). Devem correr o comando na raiz do _repo_ (`/home/.../resumos-leic`, portanto).
 
 ```bash
-yarn format
+npm run format
 ```
