@@ -362,4 +362,3 @@ diz-se uma [**base**](color:orange) de $\mathbb{R}^m$. Correspondendo a uma matr
 e tendo em conta o que já referimos sobre a nulidade do seu determinante anteriormente,
 podemos afirmar que um conjunto de vetores é uma base de $\mathbb{R}^m$ se e só se
 a matriz correspondente for invertível!
-
