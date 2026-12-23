@@ -327,7 +327,7 @@ $$
 Os conjuntos $U$ e $V$ geram o mesmo espaço.
 :::
 
-## Decomposição ortogonal: exemplo
+### Decomposição ortogonal: exemplo
 
 Para uma matriz $A$ $m \times n$:
 
@@ -367,13 +367,13 @@ $$
 \boxed{A^T A \hat{\mathbf{x}} = A^T \mathbf{b}}
 $$
 
-Se as colunas de $A$ são LI, então $A^TA$ é invertível e a solução é única:
+Se as colunas de $A$ são linearmente independentes, então $A^TA$ é invertível e a solução é única:
 
 $$
 \hat{\mathbf{x}} = (A^TA)^{-1} A^T \mathbf{b}
 $$
 
-### Exemplo (solução não única)
+:::info[Exemplo (solução não única)]
 
 $$
 A = \begin{bmatrix} 1&1&0&0 \\ 1&1&0&0 \\ 1&0&1&0 \\ 1&0&1&0 \\ 1&0&0&1 \\ 1&0&0&1 \end{bmatrix}, \qquad \mathbf{b} = \begin{bmatrix} -3 \\ -1 \\ 0 \\ 2 \\ 5 \\ 1 \end{bmatrix}
@@ -387,6 +387,8 @@ $$
 \hat{\mathbf{x}} = \begin{bmatrix} 3 \\ -5 \\ -2 \\ 0 \end{bmatrix} + x_4 \begin{bmatrix} -1 \\ 1 \\ 1 \\ 1 \end{bmatrix}, \qquad x_4 \in \mathbb{R}
 $$
 
+:::
+
 ## Regressão linear
 
 Dados os pontos experimentais $(x_1, y_1), \dots, (x_n, y_n)$, qual é a reta $y = \beta_0 + \beta_1 x$ que "melhor" se adapta aos dados?
@@ -397,7 +399,7 @@ $$
 \underbrace{\begin{bmatrix} 1 & x_1 \\ 1 & x_2 \\ \vdots & \vdots \\ 1 & x_n \end{bmatrix}}_{A} \underbrace{\begin{bmatrix} \beta_0 \\ \beta_1 \end{bmatrix}}_{\mathbf{x}} = \underbrace{\begin{bmatrix} y_1 \\ y_2 \\ \vdots \\ y_n \end{bmatrix}}_{\mathbf{b}}
 $$
 
-### Exemplo
+:::info[Exemplo]
 
 Dados: $(2,1),\ (5,2),\ (7,3),\ (8,3)$.
 
@@ -418,3 +420,5 @@ $$
 $$
 y = \frac{2}{7} + \frac{5}{14}\,x
 $$
+
+:::

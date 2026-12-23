@@ -8,7 +8,8 @@ type: content
 
 # Matrizes simétricas e SVD
 
-**Abreviaturas:** vap (valor próprio), vep (vetor próprio), TL (transformação linear), SVD (decomposição em valores singulares).
+```toc
+```
 
 ## Matrizes simétricas
 
@@ -31,10 +32,10 @@ $$
 
 **Propriedades (matrizes reais simétricas):**
 
-- Todos os vaps são reais.
+- Todos os valores próprios são reais.
 - São sempre diagonalizáveis.
-- Veps de vaps diferentes são ortogonais (produto interno nulo).
-- Existe uma base ortogonal (ou ortonormada) formada por veps.
+- Vetores próprios de valores próprios diferentes são ortogonais (produto interno nulo).
+- Existe uma base ortogonal (ou ortonormada) formada por vetores próprios.
 - Existe $P$ ortogonal ($P^{-1} = P^T$) e $D$ diagonal tais que:
 
 $$
@@ -53,7 +54,7 @@ $$
 \det(A - \lambda I) = (8-\lambda)(6-\lambda)(3-\lambda)
 $$
 
-Os vaps são $8$, $6$ e $3$, todos com multiplicidade algébrica $1$. Os veps são:
+Os valores próprios são $8$, $6$ e $3$, todos com multiplicidade algébrica $1$. Os vetores próprios são:
 
 $$
 \mathbf{v}_1 = \begin{bmatrix} -1\\
@@ -65,7 +66,7 @@ $$
 1 \end{bmatrix} (\lambda = 3)
 $$
 
-Ao normalizar os veps, obtemos a matriz ortogonal:
+Ao normalizar os vetores próprios, obtemos a matriz ortogonal:
 
 $$
 P = \begin{bmatrix} -1/\sqrt{2} & -1/\sqrt{6} & 1/\sqrt{3} \\
@@ -77,7 +78,7 @@ $$
 
 ## Decomposição espectral
 
-Com $\mathbf{v}_1, \dots, \mathbf{v}_n$ veps **ortonormados**:
+Com $\mathbf{v}_1, \dots, \mathbf{v}_n$ vetores próprios **ortonormados**:
 
 $$
 A = PDP^T = \begin{bmatrix} \mathbf{v}_1 & \cdots & \mathbf{v}_n \end{bmatrix} \begin{bmatrix} \lambda_1 & & 0 \\
@@ -95,9 +96,9 @@ Cada $\mathbf{v}_i\mathbf{v}_i^T$ é uma matriz de projeção sobre a reta gerad
 
 ## Decomposição em valores singulares (SVD)
 
-Seja $A$ $m \times n$. Queremos estudar a TL $\mathbf{x} \mapsto A\mathbf{x}$.
+Seja $A$ $m \times n$. Queremos estudar a transformação linear $\mathbf{x} \mapsto A\mathbf{x}$.
 
-**Intuição:** a transformação leva um círculo a uma elipse (no máximo). Se $A$ é quadrada e $\mathbf{v}$ é um vep unitário:
+**Intuição:** a transformação leva um círculo a uma elipse (no máximo). Se $A$ é quadrada e $\mathbf{v}$ é um vetor próprio unitário:
 
 $$
 \lVert A\mathbf{v} \rVert = \lVert \lambda\mathbf{v} \rVert = |\lambda| \lVert \mathbf{v} \rVert = |\lambda|
@@ -111,7 +112,7 @@ $$
 \underset{m \times n}{A} = \underset{m \times m}{U} \ \underset{m \times n}{\Sigma} \ \underset{n \times n}{V^T}
 $$
 
-### Passo 1: construir $A^TA$
+**Passo 1: construir $A^TA$**
 
 $A^TA$ é $n \times n$ e simétrica, porque $(AB)^T = B^TA^T$:
 
@@ -119,15 +120,15 @@ $$
 (A^TA)^T = A^T (A^T)^T = A^TA
 $$
 
-### Passo 2: obter uma base ortonormada de veps de $A^TA$
+**Passo 2: obter uma base ortonormada de vetores próprios de $A^TA$**
 
 $$
 \lbrace \mathbf{v}_1, \mathbf{v}_2, \dots, \mathbf{v}_n \rbrace
 $$
 
-### Passo 3: calcular os valores singulares
+**Passo 3: calcular os valores singulares**
 
-Os vaps de $A^TA$ são não negativos:
+Os valores próprios de $A^TA$ são não negativos:
 
 $$
 \lVert A\mathbf{v}_i \rVert^2 = (A\mathbf{v}_i)^T (A\mathbf{v}_i) = \mathbf{v}_i^T (A^TA\mathbf{v}_i) = \lambda_i   \mathbf{v}_i^T\mathbf{v}_i = \lambda_i \geq 0
@@ -139,7 +140,7 @@ $$
 \sigma_i = \sqrt{\lambda_i} = \lVert A\mathbf{v}_i \rVert, \qquad \sigma_1 \geq \sigma_2 \geq \cdots \geq \sigma_n \geq 0
 $$
 
-### Passo 4: identificar a base de $\mathrm{Col}(A)$
+**Passo 4: identificar a base de $\mathrm{Col}(A)$**
 
 $\lbrace A\mathbf{v}_1, \dots, A\mathbf{v}_n \rbrace$ é um conjunto ortogonal, pois para $i \neq j$:
 
@@ -153,7 +154,7 @@ Se $\lambda_i = 0$, então $\sigma_i = 0$ e $A\mathbf{v}_i = \mathbf{0}$. Assim,
 - $A\mathbf{v}_{r+1} = \cdots = A\mathbf{v}_n = \mathbf{0}$.
 - $\lbrace \mathbf{v}_{r+1}, \dots, \mathbf{v}_n \rbrace$ é uma base de $\mathrm{Nul}(A)$.
 
-### Passo 5: montar $V$, $\Sigma$ e $U$
+**Passo 5: montar $V$, $\Sigma$ e $U$**
 
 $V = [\, \mathbf{v}_1 \cdots \mathbf{v}_n \,]$ é ortogonal, logo $V^{-1} = V^T$.
 
@@ -170,7 +171,7 @@ $$
 
 Escolhe $\mathbf{u}_{r+1}, \dots, \mathbf{u}_m$ de modo a completar uma base ortonormada de $\mathbb{R}^m$. Assim, $U$ é ortogonal ($U^{-1} = U^T$).
 
-### Verificação
+**Verificação**
 
 $$
 AV = [  A\mathbf{v}_1 \cdots A\mathbf{v}_r \ \ \mathbf{0} \cdots \mathbf{0}  ] = [  \sigma_1\mathbf{u}_1 \cdots \sigma_r\mathbf{u}_r \ \ \mathbf{0} \cdots \mathbf{0}  ] = U\Sigma
@@ -180,7 +181,7 @@ $$
 \iff A = U\Sigma V^{-1} = U\Sigma V^T
 $$
 
-### Exemplo completo
+:::info[Exemplo completo]
 
 $$
 A = \begin{bmatrix} 4&11&14 \\
@@ -189,7 +190,7 @@ A = \begin{bmatrix} 4&11&14 \\
 40&140&200 \end{bmatrix}
 $$
 
-Vaps de $A^TA$: $\lambda_1 = 360$, $\lambda_2 = 90$, $\lambda_3 = 0$. Veps unitários:
+Valores próprios de $A^TA$: $\lambda_1 = 360$, $\lambda_2 = 90$, $\lambda_3 = 0$. Vetores próprios unitários:
 
 $$
 \mathbf{v}_1 = \begin{bmatrix} 1/3\\
@@ -220,3 +221,5 @@ $$
 1 \end{bmatrix}, \quad \mathbf{u}_2 = \frac{1}{\sqrt{10}}\begin{bmatrix} 1\\
 -3 \end{bmatrix}, \quad U = [  \mathbf{u}_1 \ \ \mathbf{u}_2  ]
 $$
+
+:::

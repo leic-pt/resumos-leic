@@ -148,16 +148,16 @@ Após prática, é possível fazer estes passos em simultâneo, saltando os pass
 
 Para ainda mais exemplos, ver [estes exercícios da ficha 4 de AL de 2020/2021](https://drive.google.com/file/d/1GbMeQA7Zvs5hHsfzR8wERHx2dGI3601B/view).
 
-## Núcleo: $\mathrm{Nul}(A)$
+## Núcleo
 
 Considera $A$ uma matriz $m \times n$.
 
-- É um subespaço de $\mathbb{R}^n$ ($n$ = número de colunas).
+- O núcleo $\mathrm{Nul}(A)$ é um subespaço de $\mathbb{R}^n$ ($n$ = número de colunas).
 - **Testar se** $\mathbf{w} \in \mathrm{Nul}(A)$: calcula $A\mathbf{w}$ e verifica se obténs $\mathbf{0}$.
 - **Base:** reduz $A$ à forma escalonada reduzida e escreve $\mathbf{x}$ em função das variáveis livres. Os vetores que multiplicam as variáveis livres formam a base.
 - Um conjunto descrito por equações lineares homogéneas é um $\mathrm{Nul}(A)$.
 
-## Espaço das colunas: $\mathrm{Col}(A)$
+## Espaço das colunas
 
 - $\mathrm{Col}(A)$ é o $\mathrm{span}$ das colunas de $A$.
 - É um subespaço de $\mathbb{R}^m$ ($m$ = número de linhas).
@@ -165,7 +165,7 @@ Considera $A$ uma matriz $m \times n$.
 - **Base:** as colunas pivô da matriz **original** $A$.
 - Um conjunto descrito linearmente por parâmetros, por exemplo $(2s+t,\ r-s+2t,\ \dots)$, é um $\mathrm{Col}(A)$: cada parâmetro dá uma coluna de $A$.
 
-## Espaço das linhas: $\mathrm{Row}(A)$
+## Espaço das linhas
 
 - $\mathrm{Row}(A)$ é o $\mathrm{span}$ das linhas de $A$, e identifica-se com $\mathrm{Col}(A^T)$.
 - **Base:** as linhas não nulas de $B$, a forma escalonada de $A$ (**não** as linhas de $A$).

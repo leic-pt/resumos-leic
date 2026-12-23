@@ -152,16 +152,14 @@ Assim temos que os vetores próprios de $A$ são $(1,3)$ ($\lambda = 2$) e $(1,1
 
 ## Propriedades
 
-**Abreviaturas:** vap (valor próprio), vep (vetor próprio), LI (linearmente independente), TL (transformação linear).
-
 - O espaço próprio de $\lambda$ é $\mathrm{Nul}(A - \lambda I)$, ou seja, as soluções de $(A - \lambda I)\mathbf{v} = \mathbf{0}$.
-- Numa matriz triangular, os vaps são os elementos da diagonal.
-- $\lambda = 0$ é **vap** $\iff A$ não é invertível.
-- Veps associados a vaps diferentes são LI.
+- Numa matriz triangular, os valores próprios são os elementos da diagonal.
+- $\lambda = 0$ é **valor próprio** $\iff A$ não é invertível.
+- Vetores próprios associados a valores próprios diferentes são linearmente independentes.
 
 ## Equação característica
 
-Os vaps são as raízes de:
+Os valores próprios são as raízes de:
 
 $$
 \det(A - \lambda I) = 0
@@ -173,20 +171,28 @@ $$
 \lambda^2 - \mathrm{tr}(A)\,\lambda + \det(A) = 0
 $$
 
-- $\mathrm{tr}(A)$ = soma dos elementos da diagonal principal = soma dos vaps (contando multiplicidades).
+- $\mathrm{tr}(A)$ = soma dos elementos da diagonal principal = soma dos valores próprios (contando multiplicidades).
 - **Multiplicidade algébrica** de $\lambda$: número de vezes que $\lambda$ aparece como raiz do polinómio característico.
-- **Matrizes semelhantes:** se $B = P^{-1}AP$, então $A$ e $B$ têm os mesmos vaps.
+- **Matrizes semelhantes:** se $B = P^{-1}AP$, então $A$ e $B$ têm os mesmos valores próprios.
 
-## Determinante 3×3: regra de Sarrus
+## Determinante 3×3: Regra de Sarrus
 
 $$
-A = \begin{bmatrix} a_{11} & a_{12} & a_{13} \\ a_{21} & a_{22} & a_{23} \\ a_{31} & a_{32} & a_{33} \end{bmatrix}
+A = \begin{bmatrix}
+\smartcolor{green}{a_{11}} & \smartcolor{yellow}{a_{12}} & \smartcolor{red}{a_{13}} \\
+\smartcolor{green}{a_{21}} & \smartcolor{yellow}{a_{22}} & \smartcolor{red}{a_{23}} \\
+\smartcolor{green}{a_{31}} & \smartcolor{yellow}{a_{32}} & \smartcolor{red}{a_{33}}
+\end{bmatrix}
 $$
 
 $$
 \begin{aligned}
-\det(A) = {} & (a_{11}a_{22}a_{33} + a_{12}a_{23}a_{31} + a_{13}a_{21}a_{32}) \\
-& - (a_{31}a_{22}a_{13} + a_{32}a_{23}a_{11} + a_{33}a_{21}a_{12})
+\det(A) = {} & (\smartcolor{green}{a_{11}}\smartcolor{yellow}{a_{22}}\smartcolor{red}{a_{33}} +
+\smartcolor{yellow}{a_{12}}\smartcolor{red}{a_{23}}\smartcolor{green}{a_{31}} +
+\smartcolor{red}{a_{13}}\smartcolor{green}{a_{21}}\smartcolor{yellow}{a_{32}}) \\
+& - (\smartcolor{green}{a_{31}}\smartcolor{yellow}{a_{22}}\smartcolor{red}{a_{13}} +
+\smartcolor{yellow}{a_{32}}\smartcolor{red}{a_{23}}\smartcolor{green}{a_{11}} +
+\smartcolor{red}{a_{33}}\smartcolor{green}{a_{21}}\smartcolor{yellow}{a_{12}})
 \end{aligned}
 $$
 
@@ -196,15 +202,15 @@ $$
 A = PDP^{-1}
 $$
 
-$P$ tem os veps nas colunas e $D$ tem os vaps na diagonal, **pela mesma ordem**.
+$P$ tem os vetores próprios nas colunas e $D$ tem os valores próprios na diagonal, **pela mesma ordem**.
 
-- $A$ ($n \times n$) é diagonalizável $\iff$ tem $n$ veps LI.
-- $n$ vaps distintos $\Rightarrow A$ é diagonalizável.
+- $A$ ($n \times n$) é diagonalizável $\iff$ tem $n$ vetores próprios linearmente independentes.
+- $n$ valores próprios distintos $\Rightarrow A$ é diagonalizável.
 - Potências: $A^k = PD^kP^{-1}$.
 
 ## Matriz de uma transformação linear
 
-Dada uma TL $T: V \to V$ e uma base $\mathcal{B} = \lbrace \mathbf{b}_1, \dots, \mathbf{b}_n \rbrace$:
+Dada uma transformação linear $T: V \to V$ e uma base $\mathcal{B} = \lbrace \mathbf{b}_1, \dots, \mathbf{b}_n \rbrace$:
 
 $$
 [T]_{\mathcal{B}} = \big[\, [T(\mathbf{b}_1)]_{\mathcal{B}} \ \cdots \ [T(\mathbf{b}_n)]_{\mathcal{B}} \,\big]
@@ -215,4 +221,4 @@ $$
 $$
 
 - Se $T(\mathbf{x}) = A\mathbf{x}$ e $P$ tem os vetores de $\mathcal{B}$ nas colunas, então $[T]_{\mathcal{B}} = P^{-1}AP$.
-- Se $\mathcal{B}$ é uma base de veps, então $[T]_{\mathcal{B}}$ é diagonal.
+- Se $\mathcal{B}$ é uma base de vetores próprios, então $[T]_{\mathcal{B}}$ é diagonal.

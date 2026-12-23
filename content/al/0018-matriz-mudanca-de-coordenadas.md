@@ -93,9 +93,11 @@ Para obter a matriz de mudança de coordenadas da base $\varepsilon$ para a base
 
 :::
 
-## Outra notação
+### Notação Alternativa
 
-Também se usa $\mathcal{B}$ e $\mathcal{C}$ para as bases e $P_{\mathcal{C} \leftarrow \mathcal{B}}$ para a matriz de mudança de $\mathcal{B}$ para $\mathcal{C}$. É a mesma matriz que $S_{\mathcal{B} \to \mathcal{C}}$:
+Também se usa $\mathcal{B}$ e $\mathcal{C}$ para as bases e $P_{\mathcal{C} \leftarrow \mathcal{B}}$
+para a matriz de mudança de $\mathcal{B}$ para $\mathcal{C}$.
+É a mesma matriz que $S_{\mathcal{B} \to \mathcal{C}}$:
 
 $$
 [\mathbf{x}]_{\mathcal{C}} = P_{\mathcal{C} \leftarrow \mathcal{B}} \, [\mathbf{x}]_{\mathcal{B}}
