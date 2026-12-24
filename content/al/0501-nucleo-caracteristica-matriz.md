@@ -187,3 +187,23 @@ $$
 $$
 \mathrm{car}(A) = \mathrm{car}(A^T), \qquad \dim \mathrm{Nul}(A^T) = m - \mathrm{car}(A)
 $$
+
+## Comparação entre Nul e Col
+
+Para uma matriz $A$ $m \times n$:
+
+- $\mathrm{Nul}(A)$ é um subespaço de $\mathbb{R}^n$ e é definido de forma implícita, pelas soluções de $A\mathbf{x} = \mathbf{0}$.
+- $\mathrm{Col}(A)$ é um subespaço de $\mathbb{R}^m$ e é definido de forma explícita, pelas combinações lineares das colunas: $\mathrm{Col}(A) = \{A\mathbf{x} : \mathbf{x} \in \mathbb{R}^n\}$.
+
+## Transformações lineares: núcleo e imagem
+
+Uma transformação $T: V \to W$ é linear se, para quaisquer $\mathbf{u}, \mathbf{v} \in V$ e $c \in \mathbb{R}$:
+
+$$
+T(\mathbf{u} + \mathbf{v}) = T(\mathbf{u}) + T(\mathbf{v}), \qquad T(c\mathbf{u}) = cT(\mathbf{u})
+$$
+
+- **Núcleo:** $\ker T = \{\mathbf{u} \in V : T(\mathbf{u}) = \mathbf{0}\}$ é um subespaço de $V$.
+- **Imagem:** $\{T(\mathbf{u}) : \mathbf{u} \in V\}$ é um subespaço de $W$.
+
+Se $T(\mathbf{x}) = A\mathbf{x}$, então $\ker T = \mathrm{Nul}(A)$ e a imagem de $T$ é $\mathrm{Col}(A)$.
