@@ -92,3 +92,21 @@ seria $\begin{bmatrix}1 & 1\\ -1 & 1\end{bmatrix}$, uma vez que os vetores já e
 Para obter a matriz de mudança de coordenadas da base $\varepsilon$ para a base $B_1$ bastaria calcular a inversa desta matriz.
 
 :::
+
+### Notação Alternativa
+
+Também se usa $\mathcal{B}$ e $\mathcal{C}$ para as bases e $P_{\mathcal{C} \leftarrow \mathcal{B}}$
+para a matriz de mudança de $\mathcal{B}$ para $\mathcal{C}$.
+É a mesma matriz que $S_{\mathcal{B} \to \mathcal{C}}$:
+
+$$
+[\mathbf{x}]_{\mathcal{C}} = P_{\mathcal{C} \leftarrow \mathcal{B}} \, [\mathbf{x}]_{\mathcal{B}}
+$$
+
+## Cálculo por eliminação de Gauss
+
+Em $\mathbb{R}^n$, podemos calcular todas as colunas de uma só vez:
+
+$$
+[\, \mathbf{c}_1 \cdots \mathbf{c}_n \mid \mathbf{b}_1 \cdots \mathbf{b}_n \,] \longrightarrow [\, I \mid P_{\mathcal{C} \leftarrow \mathcal{B}} \,]
+$$

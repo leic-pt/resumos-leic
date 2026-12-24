@@ -65,7 +65,7 @@ $$
 Um escalar $\lambda \in \R$ é um **valor próprio** de $A$ se existir um vetor **não nulo** $v$ tal que
 
 $$
-Av = \lambda V
+Av = \lambda v
 $$
 
 :::
@@ -95,7 +95,7 @@ $$
 Um vetor não nulo $v$ é um **vetor próprio** de $A$ se existir um escalar $\lambda \in \R$ tal que
 
 $$
-Av = \lambda V
+Av = \lambda v
 $$
 
 :::
@@ -148,4 +148,89 @@ Continuando então com o exemplo acima, fazemos o seguinte para cada um dos valo
 
   Assim, o vetor próprio do valor próprio $\lambda = 4$ é $(1,1)$.
 
-Assim temos que os vetores próprios de $A$ são $(1,3)$ ($\lambda = 2$) e $(1,1)$ ($\lambda = 4$).
+Assim temos que os vetores próprios de $A$ são $(1,3)$ ($\lambda = 2$) e $(1,1)$ ($\lambda = 4$). Qualquer múltiplo não nulo de cada um também é vetor próprio.
+
+## Propriedades
+
+- O espaço próprio de $\lambda$ é $\mathrm{Nul}(A - \lambda I)$, ou seja, as soluções de $(A - \lambda I)\mathbf{v} = \mathbf{0}$.
+- Numa matriz triangular, os valores próprios são os elementos da diagonal.
+- $\lambda = 0$ é **valor próprio** $\iff A$ não é invertível.
+- Vetores próprios associados a valores próprios diferentes são linearmente independentes.
+
+## Equação característica
+
+Os valores próprios são as raízes de:
+
+$$
+\det(A - \lambda I) = 0
+$$
+
+Para matrizes $2 \times 2$:
+
+$$
+\lambda^2 - \mathrm{tr}(A)\,\lambda + \det(A) = 0
+$$
+
+- $\mathrm{tr}(A)$ = soma dos elementos da diagonal principal = soma dos valores próprios (contando multiplicidades).
+- **Multiplicidade algébrica** de $\lambda$: número de vezes que $\lambda$ aparece como raiz do polinómio característico.
+- **Matrizes semelhantes:** se $B = P^{-1}AP$, então $A$ e $B$ têm os mesmos valores próprios.
+
+## Determinante 3×3: Regra de Sarrus
+
+$$
+A = \begin{bmatrix}
+\smartcolor{green}{a_{11}} & \smartcolor{yellow}{a_{12}} & \smartcolor{red}{a_{13}} \\
+\smartcolor{green}{a_{21}} & \smartcolor{yellow}{a_{22}} & \smartcolor{red}{a_{23}} \\
+\smartcolor{green}{a_{31}} & \smartcolor{yellow}{a_{32}} & \smartcolor{red}{a_{33}}
+\end{bmatrix}
+$$
+
+$$
+\begin{aligned}
+\det(A) = {} & (\smartcolor{green}{a_{11}}\smartcolor{yellow}{a_{22}}\smartcolor{red}{a_{33}} +
+\smartcolor{yellow}{a_{12}}\smartcolor{red}{a_{23}}\smartcolor{green}{a_{31}} +
+\smartcolor{red}{a_{13}}\smartcolor{green}{a_{21}}\smartcolor{yellow}{a_{32}}) \\
+& - (\smartcolor{green}{a_{31}}\smartcolor{yellow}{a_{22}}\smartcolor{red}{a_{13}} +
+\smartcolor{yellow}{a_{32}}\smartcolor{red}{a_{23}}\smartcolor{green}{a_{11}} +
+\smartcolor{red}{a_{33}}\smartcolor{green}{a_{21}}\smartcolor{yellow}{a_{12}})
+\end{aligned}
+$$
+
+## Diagonalização
+
+$$
+A = PDP^{-1}
+$$
+
+$P$ tem os vetores próprios nas colunas e $D$ tem os valores próprios na diagonal, **pela mesma ordem**.
+
+- $A$ ($n \times n$) é diagonalizável $\iff$ tem $n$ vetores próprios linearmente independentes.
+- $n$ valores próprios distintos $\Rightarrow A$ é diagonalizável.
+- Potências: $A^k = PD^kP^{-1}$.
+
+## Matriz de uma transformação linear
+
+Dada uma transformação linear $T: V \to V$ e uma base $\mathcal{B} = \lbrace \mathbf{b}_1, \dots, \mathbf{b}_n \rbrace$:
+
+$$
+[T]_{\mathcal{B}} = \big[\, [T(\mathbf{b}_1)]_{\mathcal{B}} \ \cdots \ [T(\mathbf{b}_n)]_{\mathcal{B}} \,\big]
+$$
+
+$$
+[T(\mathbf{x})]_{\mathcal{B}} = [T]_{\mathcal{B}} \, [\mathbf{x}]_{\mathcal{B}}
+$$
+
+- Se $T(\mathbf{x}) = A\mathbf{x}$ e $P$ tem os vetores de $\mathcal{B}$ nas colunas, então $[T]_{\mathcal{B}} = P^{-1}AP$.
+- Se $\mathcal{B}$ é uma base de vetores próprios, então $[T]_{\mathcal{B}}$ é diagonal.
+
+## Interpretação geométrica
+
+Em geral, $\mathbf{x} \mapsto A\mathbf{x}$ roda e deforma os vetores. Nas direções dos vetores próprios reais, apenas os dilata, contrai, inverte ou anula, sem sair da mesma reta pela origem.
+
+## Sequências recursivas
+
+Se $\mathbf{x}_0$ é um vetor próprio de $A$ associado a $\lambda$ e $\mathbf{x}_{k+1} = A\mathbf{x}_k$, então:
+
+$$
+\mathbf{x}_k = \lambda^k \mathbf{x}_0, \qquad k = 1, 2, \dots
+$$
