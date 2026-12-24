@@ -25,7 +25,7 @@
   "dependencies": {
     "@algolia/autocomplete-core": "^1.19.9",
     "@astrojs/markdown-remark": "^7.2.4",
-    "@astrojs/react": "^6.0.4",
+    "@astrojs/react": "^7.1.11",
     "@octokit/graphql": "^9.0.4",
     "astro": "7.5.3",
     "github-slugger": "^2.0.0",
@@ -48,12 +48,12 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.10",
-    "@octokit/graphql-schema": "^15.26.1",
+    "@octokit/graphql-schema": "^16.0.0",
     "@types/node": "^26.3.0",
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.5",
-    "prettier": "^3.6.2",
-    "prettier-plugin-astro": "^0.14.1",
+    "prettier": "3.9.8",
+    "prettier-plugin-astro": "^1.1.2",
     "typescript": "~5.9.3"
   }
 }
