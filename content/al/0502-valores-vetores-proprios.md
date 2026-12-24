@@ -222,3 +222,15 @@ $$
 
 - Se $T(\mathbf{x}) = A\mathbf{x}$ e $P$ tem os vetores de $\mathcal{B}$ nas colunas, então $[T]_{\mathcal{B}} = P^{-1}AP$.
 - Se $\mathcal{B}$ é uma base de vetores próprios, então $[T]_{\mathcal{B}}$ é diagonal.
+
+## Interpretação geométrica
+
+Em geral, $\mathbf{x} \mapsto A\mathbf{x}$ roda e deforma os vetores. Nas direções dos vetores próprios reais, apenas os dilata, contrai, inverte ou anula, sem sair da mesma reta pela origem.
+
+## Sequências recursivas
+
+Se $\mathbf{x}_0$ é um vetor próprio de $A$ associado a $\lambda$ e $\mathbf{x}_{k+1} = A\mathbf{x}_k$, então:
+
+$$
+\mathbf{x}_k = \lambda^k \mathbf{x}_0, \qquad k = 1, 2, \dots
+$$
