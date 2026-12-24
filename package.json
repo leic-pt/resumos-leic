@@ -5,7 +5,7 @@
   "license": "GPL-3.0",
   "type": "module",
   "private": true,
-  "packageManager": "yarn@1.22.19",
+  "packageManager": "npm",
   "repository": "https://github.com/leic-pt/resumos-leic",
   "engines": {
     "node": ">=22.19.0"
@@ -19,16 +19,19 @@
     "format": "prettier -w .",
     "format:check": "prettier --check ."
   },
+  "overrides": {
+    "katex": "$katex"
+  },
   "dependencies": {
     "@algolia/autocomplete-core": "^1.19.9",
     "@astrojs/markdown-remark": "^7.2.4",
-    "@astrojs/react": "^6.0.4",
+    "@astrojs/react": "^7.1.11",
     "@octokit/graphql": "^9.0.4",
-    "astro": "7.2.6",
+    "astro": "7.5.3",
     "github-slugger": "^2.0.0",
-    "katex": "0.16.47",
+    "katex": "0.19.1",
     "mdast-util-to-string": "^4.0.0",
-    "meilisearch": "^0.60.0",
+    "meilisearch": "^0.64.0",
     "mermaid": "^11.17.2",
     "parse-numeric-range": "^1.3.0",
     "prismjs": "^1.30.0",
@@ -45,12 +48,12 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.10",
-    "@octokit/graphql-schema": "^15.26.1",
+    "@octokit/graphql-schema": "^16.0.0",
     "@types/node": "^26.3.0",
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.5",
-    "prettier": "^3.6.2",
-    "prettier-plugin-astro": "^0.14.1",
+    "prettier": "3.9.8",
+    "prettier-plugin-astro": "^1.1.2",
     "typescript": "~5.9.3"
   }
 }
