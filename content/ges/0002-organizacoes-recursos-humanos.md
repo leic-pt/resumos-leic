@@ -3,9 +3,10 @@ title: Organizações e Recursos Humanos
 description: >-
   Cultura, ética e estrutura das organizações.
   Cultura organizacional, ética e responsabilidade social.
+  Formas Jurídicas de Empresas.
   Estrutura Organizacional.
-  Tipos de Estrutura.
-  Gestão de Recursos Humanos: Recrutamento Interno e Recrutamento Externo.
+  Tipos de Estrutura: Funcional, Divisional, Matricial, Trabalho em Equipa e Rede Virtual (Network).
+  Gestão de Recursos Humanos (matéria não lecionada).
 path: /ges/organizacoes-recursos-humanos
 type: content
 ---
@@ -30,13 +31,20 @@ Cada empresa/organização é influenciada por:
 - **Cultura da Organização**: Conjunto de valores, crenças e regras que os membros de uma organização partilham
   que podem ser expressos através de elementos Visíveis (Símbolos, Histórias, Cerimónias) e Invisíveis (Convicções).
 
-- **Ética**: Código de conduta/princípios morais e dos valores pelos quais os indivíduos e grupos regem o seu comportamento.
-  Faz parte da cultura e condiciona as decisões que dizem respeito à forma de atuação da empresa no desenvolvimento dos
+- **Ética**: Conjunto de princípios e valores que orientam o comportamento e a tomada de decisão.
+  Integra a cultura organizacional e regula as relações da empresa com o mercado e os seus _stakeholders_,
+  promovendo uma atuação responsável e justa.
+  Condiciona as decisões que dizem respeito à forma de atuação da empresa no desenvolvimento dos
   seus negócios e à responsabilidade social interna ou externa.
-  Muitas vezes podem surgir dilemas éticos que são conflitos de valores entre indivíduos.
+  Existe um **dilema ético** quando uma decisão beneficia ou prejudica injustamente alguém (conflito de valores).
   As escolhas éticas são influenciadas pela mentalidade do gestor, pela cultura da empresa, etc.
 
-- **Responsabilidade Social**: Responsabilidade dos gestores em fazerem escolhas e promoverem ações que contribuem para o bem-estar e interesses da sociedade e da organização. Numa definição menos formal, podemos dizer que caem no âmbito da responsabilidade social decisões que vão para além do previsto e estipulado, por exemplo, questões ambientais, atividades em benefício da sociedade, respeito para os consumidores.
+- **Responsabilidade Social**: Compromisso da organização em atuar de forma ética e sustentável,
+  conciliando os seus objetivos com o bem-estar da sociedade.
+  Envolve o cumprimento da lei e o respeito pelos trabalhadores, consumidores, fornecedores, acionistas,
+  concorrentes, comunidade e ambiente.
+  Numa definição menos formal, podemos dizer que caem no âmbito da responsabilidade social decisões que vão para além do previsto e estipulado,
+  por exemplo, questões ambientais, atividades em benefício da sociedade, respeito pelos consumidores.
 
 :::info[Exemplo]
 O IST preza-se pela sua excelência, pela formação teórica e prática de elevado nível dos seus alunos (**Elemento Invisível da Cultura**),
@@ -46,9 +54,28 @@ O facto de garantir que todos os alunos tenham acesso aos seus professores num h
 distingue-o das demais faculdades (**Responsabilidade Social**).
 :::
 
+## Formas Jurídicas de Empresas
+
+- **Singulares** (um único titular):
+
+  - Empresário em Nome Individual
+  - Estabelecimento Individual de Responsabilidade Limitada
+  - Sociedade Unipessoal por Quotas
+
+- **Coletivas** (vários sócios/associados):
+
+  - Sociedades em Nome Coletivo
+  - Sociedades por Quotas
+  - Sociedades Anónimas
+  - Sociedades em Comandita
+  - Cooperativas
+  - Associações
+
 ## Estrutura Organizacional
 
-Forma pelo qual as atividades desenvolvidas por uma organização são divididas, organizadas e coordenadas.
+Define como o trabalho é organizado na empresa, através da distribuição de tarefas, departamentos,
+níveis hierárquicos, autoridade, responsabilidade e mecanismos de coordenação.
+Ou seja, é a forma pela qual as atividades desenvolvidas por uma organização são divididas, organizadas e coordenadas.
 A representação visual de uma estrutura organizacional chama-se **Organograma**.  
 São elementos da estrutura organizacional:
 
@@ -72,7 +99,7 @@ Presidente da República > Primeiro Ministro > Ministros > Secretários > Tu.
 
   ![Amplitude de controlo](./assets/0002-amplitude-controlo.png#dark=2)
 
-  A amplitude de controlo diz-se mais reduzida quando os elementos da mesma equipa desempenham tarefas complexas e independentes.
+  A amplitude de controlo diz-se mais reduzida quando os elementos da mesma equipa desempenham tarefas complexas e interdependentes.
 
 - **Centralização**: Localização da tomada de decisões (níveis hierárquicos superiores).
   :::info[Exemplo]
@@ -92,16 +119,20 @@ Presidente da República > Primeiro Ministro > Ministros > Secretários > Tu.
 
 ## Tipos de Estrutura
 
+Segundo Richard Daft, existem 5 tipos de estrutura organizacional:
+
 1. Vertical Funcional
 
+   - Estrutura vertical, organizada por funções (ex.: Recursos Humanos, Fabricação, Contabilidade).
    - **Vantagens**: Especialização dos empregados. Economias de Escala.
-   - **Desvantagens**: Fraca comunicação dos departamentos.
+   - **Desvantagens**: Fraca comunicação entre departamentos.
    - **Características**: Estabilidade, eficiência, normalmente usado em empresas de grande dimensão.
 
    ![Vertical Funcional](./assets/0002-vertical-funcional.png#dark=2)
 
 2. Divisional
 
+   - Organizada por divisões/produtos, cada uma com as suas próprias funções.
    - **Vantagens**: Flexibilidade, Adaptação.
    - **Desvantagens**: Duplicação de Recursos, Fraca coordenação entre divisões.
    - Este tipo de empresas tem várias unidades de negócio autossuficientes distribuídas pelo país.
@@ -110,6 +141,7 @@ Presidente da República > Primeiro Ministro > Ministros > Secretários > Tu.
 
 3. Matricial
 
+   - Estrutura horizontal que combina a estrutura funcional e a divisional.
    - **Vantagens**: Interdisciplinaridade.
    - **Desvantagens**: Conflitos na cadeia de comando.
 
@@ -117,21 +149,27 @@ Presidente da República > Primeiro Ministro > Ministros > Secretários > Tu.
 
 4. Trabalho em Equipa
 
+   - Estrutura baseada em equipas.
    - **Vantagens**: Rapidez de resposta, entusiasmo dos membros.
    - **Desvantagens**: Tempo em reuniões, conflitos eventuais.
 
    ![Trabalho em Equipa](./assets/0002-trabalho-equipa.png#dark=2)
 
-5. Rede Virtual
+5. Rede Virtual (_Network_)
 
+   - Rede com um _hub_ central e parceiros externos.
    - **Vantagens**: Flexibilidade. Poucos custos estruturais.
    - **Desvantagens**: Difícil coordenação e controlo.
-   - Empresas com esta estrutura costumam recorrer ao **outsourcing** que consiste na contratação de um conjunto de atividades
-     como especialistas em formação e engenheiros, para se focar na sua atividade principal.
+   - Empresas com esta estrutura costumam recorrer ao **outsourcing** que consiste em contratar a entidades externas
+     um conjunto de atividades (ex.: formação, engenharia), para se focar na sua atividade principal.
 
    ![Rede Virtual](./assets/0002-rede-virtual.png#dark=2)
 
 ## Gestão de Recursos Humanos
+
+:::danger[Matéria Não Lecionada]
+Esta matéria (Gestão de Recursos Humanos) não consta dos conteúdos abordados atualmente na UC (2026/2027).
+:::
 
 A gestão de recursos humanos inclui a conceção e implementação de sistemas formais que permitam
 a utilização do talento e capacidades das pessoas, de forma eficiente e eficaz, para atingir as metas da organização.  
@@ -153,7 +191,7 @@ Na etapa de atração de pessoal competente podemos distinguir vários processos
    - **Descrição do Trabalho**: Descrição concisa das tarefas, deveres e responsabilidade do trabalho;
    - **Especificação do Trabalho**: Descrição dos conhecimentos, competências e capacidades necessárias para o desempenho do trabalho.
 
-3. **Recrutamento**: Este pode ser **Interno**, quando se promove os trabalhadores da próxima organização para cargos mais elevados, ou **Externo**,
+3. **Recrutamento**: Este pode ser **Interno**, quando se promove os trabalhadores da própria organização para cargos mais elevados, ou **Externo**,
    quando se convida pessoas externas à organização para ocupar cargos.
    Cada tipo de recrutamento tem as suas vantagens e desvantagens.
 
@@ -189,4 +227,4 @@ Na etapa de desenvolvimento dos recursos humanos distingue-se:
 - **Avaliação de Desempenho**: O processo de observação e valorização do desempenho dos empregados; registo do desempenho;
   informação dos avaliados e aos gestores responsáveis na tomada de decisões com base nos desempenhos dos indivíduos.  
   Os sistemas de avaliação devem ser objetivos/claros, adaptados às mudanças das condições e dos requisitos para o exercício de tarefas.  
-  A avaliação deve refletir bem o desempenho de um empregado de forma a que este seja motivado por ela nunca desmotivado.
+  A avaliação deve refletir bem o desempenho de um empregado de forma que este se sinta motivado por ela e nunca desmotivado.

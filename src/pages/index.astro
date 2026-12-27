@@ -49,31 +49,29 @@ const contributors = (await getCollection('contributors')).map((item) => item.da
       <p>Aqui irás encontrar tudo o que precisas ao longo do semestre.</p>
     </div>
     <div style='margin-top: 50px'>
-      {
-        years.map(({ name, semesters }) => (
-          <div class='year-section'>
-            <h2>{name}</h2>
-            <div>
-              {semesters.map(({ name, courses }) => (
-                <div class='semester-section'>
-                  <h3>{name}</h3>
-                  <div class='section-button-layout'>
-                    {courses.map((course) => (
-                      <SectionButton
-                        name={course.name}
-                        link={course.link}
-                        image={resolveCourseImage(course.image)}
-                        color={course.color}
-                        long={course.long}
-                      />
-                    ))}
-                  </div>
+      {years.map(({ name, semesters }) => (
+        <div class='year-section'>
+          <h2>{name}</h2>
+          <div>
+            {semesters.map(({ name, courses }) => (
+              <div class='semester-section'>
+                <h3>{name}</h3>
+                <div class='section-button-layout'>
+                  {courses.map((course) => (
+                    <SectionButton
+                      name={course.name}
+                      link={course.link}
+                      image={resolveCourseImage(course.image)}
+                      color={course.color}
+                      long={course.long}
+                    />
+                  ))}
                 </div>
-              ))}
-            </div>
+              </div>
+            ))}
           </div>
-        ))
-      }
+        </div>
+      ))}
     </div>
     <div class='content'>
       <Content />
@@ -83,14 +81,13 @@ const contributors = (await getCollection('contributors')).map((item) => item.da
         <p>Disclaimer</p>
         <p>
           Resumos LEIC não está afiliado ao{' '}
-          <ExternalLink href='https://tecnico.ulisboa.pt'>tecnico.ulisboa.pt</ExternalLink> de forma alguma.
-          Todo o conteúdo escrito disponível neste site é dado por contribuidores (listados acima). Alguns
-          anexos podem ter sido cedidos por professores, após obter a respetiva permissão.
+          <ExternalLink href='https://tecnico.ulisboa.pt'>tecnico.ulisboa.pt</ExternalLink> de forma
+          alguma. Todo o conteúdo escrito disponível neste site é dado por contribuidores (listados
+          acima). Alguns anexos podem ter sido cedidos por professores, após obter a respetiva
+          permissão.
           <br />
-          Visto que algum do conteúdo pode estar incorreto, incompleto e/ou desatualizado, usa este site{
-            ' '
-          }
-          <em>at your own risk</em>.<br />
+          Visto que algum do conteúdo pode estar incorreto, incompleto e/ou desatualizado, usa este
+          site <em>at your own risk</em>.<br />
           Como sempre, se encontrares algum erro, podes e deves{' '}
           <ExternalLink href='https://docs.leic.pt'>contribuir</ExternalLink>!
         </p>

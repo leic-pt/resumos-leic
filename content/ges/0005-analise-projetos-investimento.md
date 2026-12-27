@@ -36,6 +36,11 @@ feita inicialmente, é capaz de vir a gerar uma sucessão de benefícios líquid
 Concentrando num domínio puramente financeiro $R$ e $B$ representam dinheiro, fluxos
 financeiros negativos e positivos ($CF-$ ou $CF+$). Sendo que $CF$ são _Cash Flows_.
 
+- **Cash-flow**: Diferença entre as entradas e saídas de dinheiro da empresa num determinado período.
+- **Fluxo de caixa**: Dinheiro que entra e que sai.
+
+Num projeto rentável, o primeiro $CF$ é negativo (o investimento inicial) e os seguintes são positivos.
+
 Idealmente, estaremos mais interessados em investir em projetos em que a soma dos $CF-$ seja inferior à soma dos $CF+$.
 O problema é que esta análise é dependente do tempo e, com o tempo, o dinheiro está sujeito a determinados fatores como,
 por exemplo, a _inflação_ e os _juros_.
@@ -46,14 +51,21 @@ Para sabermos lidar com estes fatores, de modo a comparar $CF$ em diferentes mom
 **Juro**: Renumeração cobrada pelo empréstimo de dinheiro (ou outro item), existem dois tipos de juro.
 
 - [**Juros Simples**](color:blue): A taxa de juros é aplicada sobre o valor inicial de forma linear em todos os períodos, ou seja, não considera que o valor sobre o qual incidem juros muda ao longo do tempo.
+  Os juros são levantados todos os anos e o capital mantém-se fixo.
 
 $$
 jC_0 + C_0 = (1 + j)C_0
 $$
 
+Ao fim de $n$ renovações, o valor futuro é:
+
+$$
+C_n = C_0(1 + j \times n)
+$$
+
 Em que $j$ é a taxa de juro anual e o $C_0$ é o capital inicial.
 
-- [**Juros Compostos**](color:green): Juros corrigíveis de cada período são somados ao capital para o cálculo de juros nos períodos seguintes. Neste caso, o valor da dívida é sempre corrigido e a taxa de juros é sempre calculada sobre esse novo valor.
+- [**Juros Compostos**](color:green): Juros corrigíveis de cada período são somados ao capital (acumulam-se ao capital, gerando mais juros) para o cálculo de juros nos períodos seguintes. Neste caso, o valor da dívida é sempre corrigido e a taxa de juros é sempre calculada sobre esse novo valor.
 
 $$
 C_n = C_0(1 + j)^n
@@ -76,6 +88,19 @@ Em que $C_n$ é o valor a receber daqui a $n$ anos e $r$ a taxa de juros.
 É preciso ter noção que a taxa de juro pode ir variando ao longo dos anos,
 não sendo necessariamente constante, um dos fatores que pode causar essa alteração é a **inflação**.
 As taxas de juros podem incorporar a noção de inflação ou não.
+
+A análise pode ser feita a:
+
+- **Preços correntes**: Incluem a inflação.
+- **Preços constantes**: Excluem a inflação.
+
+Para passar de valores a preços correntes (valor nominal) para preços constantes (valor real):
+
+$$
+\text{Valor Real} = \frac{\text{Valor Nominal}}{(1 + i)^n}
+$$
+
+Em que $i$ é a taxa de inflação e $n$ o número de anos.
 
 - [**Taxa de Juro Nominal ($jn$)**](color:orange): Usa-se em avaliação de projetos a preços **correntes**, não é corrigida tendo em conta o efeito da inflação.
 
@@ -264,6 +289,13 @@ São em geral nominais, aplicados a cash-flows a preços correntes.
 Quando os cash-flows são reais ou a preços constantes, utilizam-se taxas de atualização reais.
 A determinação das taxas de atualização devem ter em conta o risco associado ao investimento.
 
+A taxa de atualização deve ser **nominal** para cash-flows correntes e **real** para cash-flows constantes.
+Inclui o risco:
+
+$$
+\text{Taxa de Atualização} = \text{Taxa de Juro Sem Risco} + \text{Prémio de Risco}
+$$
+
 A taxa de atualização de um projeto financiado exclusivamente por capital próprio deve corresponder à soma de:
 
 - Rendimentos esperados de ativos sem risco;
@@ -337,7 +369,8 @@ $$
 
 ### Valor Atual Líquido ($\operatorname{VAL}$)
 
-Soma de todos os $CF$ do projeto devidamente atualizados.
+Mede o valor criado por um investimento, calculando a diferença entre o valor atual dos fluxos de caixa futuros e o investimento inicial.
+Corresponde à soma de todos os $CF$ do projeto devidamente atualizados.
 
 $$
 \operatorname{VAL}(r) = \sum \frac{CF_K}{(1 + r)^K}
@@ -365,7 +398,7 @@ O $\operatorname{VAL}$ é positivo, o investimento é rentável.
 
 ### Taxa Interna de Rentabilidade ($\operatorname{TIR}$)
 
-É a taxa $r$ de atualização para a qual o $\operatorname{VAL} = 0$, o seu cálculo resulta de um processo iterativo.
+Mede a rentabilidade de um investimento, correspondendo à taxa $r$ de atualização para a qual o $\operatorname{VAL} = 0$, o seu cálculo resulta de um processo iterativo.
 Aceitar um projeto com $\operatorname{VAL}(r) > 0$ significa aceitá-lo quando $\operatorname{TIR} > \operatorname{R}$.
 
 Problemas no cálculo e utilização da $\operatorname{TIR}$:
@@ -379,7 +412,7 @@ Problemas no cálculo e utilização da $\operatorname{TIR}$:
 
 ### Período de Recuperação do Investimento ($PRI$)
 
-Tempo necessário para que os cash-flows atualizados gerados pelo projeto igualem o capital investido inicialmente.
+Tempo necessário para recuperar o investimento, ou seja, para que os cash-flows atualizados acumulados gerados pelo projeto igualem o capital investido inicialmente.
 É o valor $K$ tal que:
 
 $$
@@ -391,6 +424,8 @@ PR = \text{Ano anterior à mudança de sinal no }CF_{\text{acumulado}} - \frac{\
 $$
 
 ### Índice de Rentabilidade ($IR$)
+
+Valor atual dos $CF$ positivos a dividir pelo investimento inicial:
 
 $$
 IR = \frac{\operatorname{VAL} + \text{Investimento Inicial}}{\text{Investimento Inicial}} = \frac{\operatorname{VA}}{\text{Investimento Inicial}}

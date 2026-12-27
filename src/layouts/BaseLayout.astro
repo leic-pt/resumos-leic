@@ -37,21 +37,19 @@ const pageDescription = description || siteConfig.description;
     <link rel='preconnect' href='https://fonts.gstatic.com' crossorigin />
     <link id='selected-font-stylesheet' rel='stylesheet' />
     <link rel='manifest' href='/manifest.webmanifest' />
-    {
-      import.meta.env.PROD && (
-        <script
-          is:inline
-          async
-          defer
-          data-website-id={siteConfig.umami.websiteId}
-          data-do-not-track='true'
-          data-auto-track='true'
-          data-cache='false'
-          data-domains=''
-          src={siteConfig.umami.srcUrl}
-        />
-      )
-    }
+    {import.meta.env.PROD && (
+      <script
+        is:inline
+        async
+        defer
+        data-website-id={siteConfig.umami.websiteId}
+        data-do-not-track='true'
+        data-auto-track='true'
+        data-cache='false'
+        data-domains=''
+        src={siteConfig.umami.srcUrl}
+      />
+    )}
   </head>
   <body>
     <script is:inline set:html={noFlashScript} />

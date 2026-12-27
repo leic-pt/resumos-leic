@@ -36,25 +36,23 @@ const sortedContributors = contributors
 ---
 
 <ul>
-  {
-    sortedContributors.map((contributor) => (
-      <li>
-        <ExternalLink
-          href={`https://github.com/${owner}/${repository}/commits?author=${encodeURIComponent(
-            contributor.username
-          )}`}
-        >
-          {contributor.name}
-        </ExternalLink>
-        {' ('}
-        {contributor.labels.map(({ label, bold }, index) => (
-          <>
-            {index > 0 ? ', ' : ''}
-            {bold ? <strong>{label}</strong> : label}
-          </>
-        ))}
-        {')'}
-      </li>
-    ))
-  }
+  {sortedContributors.map((contributor) => (
+    <li>
+      <ExternalLink
+        href={`https://github.com/${owner}/${repository}/commits?author=${encodeURIComponent(
+          contributor.username
+        )}`}
+      >
+        {contributor.name}
+      </ExternalLink>
+      {' ('}
+      {contributor.labels.map(({ label, bold }, index) => (
+        <>
+          {index > 0 ? ', ' : ''}
+          {bold ? <strong>{label}</strong> : label}
+        </>
+      ))}
+      {')'}
+    </li>
+  ))}
 </ul>

@@ -40,17 +40,17 @@ const componentNames = entry.data.components ?? [];
     <Navbar toggleSidebar section={sectionTitle} />
     <Sidebar sections={sections} currentPath={entry.data.path} />
     <div class='main-container'>
-      {
-        githubLink && (
-          <ExternalLink href={githubLink} class='edit-link'>
-            <Edit /> Edit page
-          </ExternalLink>
-        )
-      }
+      {githubLink && (
+        <ExternalLink href={githubLink} class='edit-link'>
+          <Edit /> Edit page
+        </ExternalLink>
+      )}
       <div class='content'>
         <Content />
       </div>
-      {componentNames.map((name) => <ComponentHost name={name} client:visible />)}
+      {componentNames.map((name) => (
+        <ComponentHost name={name} client:visible />
+      ))}
       <div style='flex-grow: 1'></div>
       <Footer />
     </div>
