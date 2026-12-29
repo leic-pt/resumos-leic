@@ -1,23 +1,28 @@
+---
+title: Funções e Ciclos
+description: >-
+  Funções.
+  Contratos e testes.
+  Funções e alternativas.
+  Ciclo while.
+  Contadores e acumuladores.
+  Ciclos controlados por valores.
+  Divisores e números primos.
+  Afetação paralela e Fibonacci.
+  Invariantes e terminação.
+  Algoritmos numéricos.
+  Decomposição de funções iterativas.
+  Erros comuns.
+  Exercícios de revisão.
+path: /fp/funcoes-e-ciclos
+type: content
+---
+
 # Funções e Ciclos
 
-> Fundamentos da Programação (FP) — Instituto Superior Técnico  
-> Resumo das aulas teóricas T04, T05 e T06.
+```toc
 
-## Índice
-
-- [Funções](#funções)
-- [Contratos e testes](#contratos-e-testes)
-- [Funções e alternativas](#funções-e-alternativas)
-- [Ciclo while](#ciclo-while)
-- [Contadores e acumuladores](#contadores-e-acumuladores)
-- [Ciclos controlados por valores](#ciclos-controlados-por-valores)
-- [Divisores e números primos](#divisores-e-números-primos)
-- [Afetação paralela e Fibonacci](#afetação-paralela-e-fibonacci)
-- [Invariantes e terminação](#invariantes-e-terminação)
-- [Algoritmos numéricos](#algoritmos-numéricos)
-- [Decomposição de funções iterativas](#decomposição-de-funções-iterativas)
-- [Erros comuns](#erros-comuns)
-- [Exercícios de revisão](#exercícios-de-revisão)
+```
 
 ## Funções
 
@@ -67,11 +72,11 @@ As anotações de tipos ajudam a comunicar o contrato da função e permitem ver
 
 É importante distinguir estes dois conceitos.
 
-| `return` | `print` |
-| --- | --- |
-| Devolve um valor a quem chamou a função. | Apresenta informação no terminal. |
-| Termina imediatamente a chamada. | Não termina a função. |
-| Permite utilizar o resultado noutro cálculo. | Devolve `None`. |
+| `return`                                     | `print`                           |
+| -------------------------------------------- | --------------------------------- |
+| Devolve um valor a quem chamou a função.     | Apresenta informação no terminal. |
+| Termina imediatamente a chamada.             | Não termina a função.             |
+| Permite utilizar o resultado noutro cálculo. | Devolve `None`.                   |
 
 ```python
 def quadrado(n: int) -> int:
@@ -262,10 +267,10 @@ D = b² - 4ac
 ```
 
 | Discriminante | Número de raízes reais |
-| --- | ---: |
-| D < 0 | 0 |
-| D = 0 | 1 (raiz dupla) |
-| D > 0 | 2 |
+| ------------- | ---------------------: |
+| D < 0         |                      0 |
+| D = 0         |         1 (raiz dupla) |
+| D > 0         |                      2 |
 
 Primeiro, isolamos o cálculo do discriminante.
 
@@ -380,12 +385,12 @@ while i <= 8:
 ```
 
 | Estado antes da iteração | Condição `i <= 8` | Valor impresso | i depois |
-| ---: | --- | ---: | ---: |
-| 2 | True | 2 | 4 |
-| 4 | True | 4 | 6 |
-| 6 | True | 6 | 8 |
-| 8 | True | 8 | 10 |
-| 10 | False | — | 10 |
+| -----------------------: | ----------------- | -------------: | -------: |
+|                        2 | True              |              2 |        4 |
+|                        4 | True              |              4 |        6 |
+|                        6 | True              |              6 |        8 |
+|                        8 | True              |              8 |       10 |
+|                       10 | False             |              — |       10 |
 
 O ciclo imprime 2, 4, 6 e 8, mas termina com i igual a 10. O valor que causa a condição falsa não chega a ser impresso.
 
@@ -393,12 +398,12 @@ O ciclo imprime 2, 4, 6 e 8, mas termina com i igual a 10. O valor que causa a c
 
 A diferença entre `<` e `<=` determina se o valor limite é incluído.
 
-| Inicialização | Condição | Valores processados |
-| --- | --- | --- |
-| `i = 0` | `i < n` | 0 até n - 1 |
-| `i = 1` | `i <= n` | 1 até n |
-| `i = 1` | `i < n` | 1 até n - 1 |
-| `i = n` | `i >= 0` | n até 0, se diminuirmos i |
+| Inicialização | Condição | Valores processados       |
+| ------------- | -------- | ------------------------- |
+| `i = 0`       | `i < n`  | 0 até n - 1               |
+| `i = 1`       | `i <= n` | 1 até n                   |
+| `i = 1`       | `i < n`  | 1 até n - 1               |
+| `i = n`       | `i >= 0` | n até 0, se diminuirmos i |
 
 Assume-se n inteiro não negativo e atualização de uma unidade por iteração.
 
@@ -449,14 +454,14 @@ assert soma_ate(6) == 21
 
 **Trace de soma_ate(5)**
 
-| Início da iteração: i | total antes | Operação | total depois |
-| ---: | ---: | --- | ---: |
-| 1 | 0 | 0 + 1 | 1 |
-| 2 | 1 | 1 + 2 | 3 |
-| 3 | 3 | 3 + 3 | 6 |
-| 4 | 6 | 6 + 4 | 10 |
-| 5 | 10 | 10 + 5 | 15 |
-| 6 | 15 | Condição falsa | 15 |
+| Início da iteração: i | total antes | Operação       | total depois |
+| --------------------: | ----------: | -------------- | -----------: |
+|                     1 |           0 | 0 + 1          |            1 |
+|                     2 |           1 | 1 + 2          |            3 |
+|                     3 |           3 | 3 + 3          |            6 |
+|                     4 |           6 | 6 + 4          |           10 |
+|                     5 |          10 | 10 + 5         |           15 |
+|                     6 |          15 | Condição falsa |           15 |
 
 O acumulador começa em 0 porque 0 é o elemento neutro da adição.
 
@@ -538,11 +543,11 @@ O acumulador deve começar em 1, e não em 0. Se começasse em 0, todas as multi
 
 ### Valores iniciais de acumuladores
 
-| Objetivo | Valor inicial habitual |
-| --- | --- |
-| Somar valores | 0 |
-| Contar ocorrências | 0 |
-| Multiplicar valores | 1 |
+| Objetivo                | Valor inicial habitual       |
+| ----------------------- | ---------------------------- |
+| Somar valores           | 0                            |
+| Contar ocorrências      | 0                            |
+| Multiplicar valores     | 1                            |
 | Encontrar o maior valor | Um primeiro candidato válido |
 | Encontrar o menor valor | Um primeiro candidato válido |
 
@@ -592,11 +597,11 @@ assert numero_algarismos(0) == 1
 O caso zero é tratado separadamente, porque o ciclo não executaria nenhuma iteração e 0 tem um algarismo.
 
 | n antes | n depois de `// 10` | quantidade depois |
-| ---: | ---: | ---: |
-| 6184 | 618 | 1 |
-| 618 | 61 | 2 |
-| 61 | 6 | 3 |
-| 6 | 0 | 4 |
+| ------: | ------------------: | ----------------: |
+|    6184 |                 618 |                 1 |
+|     618 |                  61 |                 2 |
+|      61 |                   6 |                 3 |
+|       6 |                   0 |                 4 |
 
 #### Somar algarismos
 
@@ -618,12 +623,12 @@ assert soma_algarismos(0) == 0
 
 **Trace de soma_algarismos(6184)**
 
-| n | Último algarismo | Soma parcial depois | Novo n |
-| ---: | ---: | ---: | ---: |
-| 6184 | 4 | 4 | 618 |
-| 618 | 8 | 12 | 61 |
-| 61 | 1 | 13 | 6 |
-| 6 | 6 | 19 | 0 |
+|    n | Último algarismo | Soma parcial depois | Novo n |
+| ---: | ---------------: | ------------------: | -----: |
+| 6184 |                4 |                   4 |    618 |
+|  618 |                8 |                  12 |     61 |
+|   61 |                1 |                  13 |      6 |
+|    6 |                6 |                  19 |      0 |
 
 Nos dois problemas, o valor de n diminui a cada iteração, enquanto o acumulador guarda a informação relativa aos algarismos já processados.
 
@@ -662,12 +667,12 @@ O ciclo utiliza a variável booleana `encontrado` para indicar que a pesquisa te
 
 Para n = 35:
 
-| d | 35 é divisível por d? | encontrado |
-| ---: | --- | --- |
-| 2 | Não | False |
-| 3 | Não | False |
-| 4 | Não | False |
-| 5 | Sim | True |
+|   d | 35 é divisível por d? | encontrado |
+| --: | --------------------- | ---------- |
+|   2 | Não                   | False      |
+|   3 | Não                   | False      |
+|   4 | Não                   | False      |
+|   5 | Sim                   | True       |
 
 Uma vez encontrado o primeiro divisor, a condição do ciclo passa a ser falsa.
 
@@ -720,18 +725,18 @@ assert contar_divisores(10) == 4
 
 **Exemplo: contar os divisores de 10**
 
-| d | 10 % d == 0 | contador após iteração |
-| ---: | --- | ---: |
-| 1 | True | 1 |
-| 2 | True | 2 |
-| 3 | False | 2 |
-| 4 | False | 2 |
-| 5 | True | 3 |
-| 6 | False | 3 |
-| 7 | False | 3 |
-| 8 | False | 3 |
-| 9 | False | 3 |
-| 10 | True | 4 |
+|   d | 10 % d == 0 | contador após iteração |
+| --: | ----------- | ---------------------: |
+|   1 | True        |                      1 |
+|   2 | True        |                      2 |
+|   3 | False       |                      2 |
+|   4 | False       |                      2 |
+|   5 | True        |                      3 |
+|   6 | False       |                      3 |
+|   7 | False       |                      3 |
+|   8 | False       |                      3 |
+|   9 | False       |                      3 |
+|  10 | True        |                      4 |
 
 O contador só aumenta quando encontramos um divisor. O candidato d deve aumentar **em todas as iterações**, independentemente do resultado do `if`.
 
@@ -759,13 +764,13 @@ assert soma_divisores_proprios(10) == 8   # 1 + 2 + 5
 assert soma_divisores_proprios(12) == 16  # 1 + 2 + 3 + 4 + 6
 ```
 
-| | contar_divisores | soma_divisores_proprios |
-| --- | --- | --- |
-| Candidatos | 1 até n | 1 até n - 1 |
-| Condição | `d <= n` | `d < n` |
-| Acumulador | contador | total |
-| Atualização quando d é divisor | `contador += 1` | `total += d` |
-| Resultado | Quantidade de divisores | Soma dos divisores próprios |
+|                                | contar_divisores        | soma_divisores_proprios     |
+| ------------------------------ | ----------------------- | --------------------------- |
+| Candidatos                     | 1 até n                 | 1 até n - 1                 |
+| Condição                       | `d <= n`                | `d < n`                     |
+| Acumulador                     | contador                | total                       |
+| Atualização quando d é divisor | `contador += 1`         | `total += d`                |
+| Resultado                      | Quantidade de divisores | Soma dos divisores próprios |
 
 As duas funções utilizam ciclos semelhantes, mas os seus contratos são diferentes.
 
@@ -834,14 +839,14 @@ assert fibonacci(7) == 13
 
 **Trace de fibonacci(5)**
 
-| Momento | i | a (Fi) | b (Fi+1) |
-| --- | ---: | ---: | ---: |
-| Estado inicial | 0 | 0 | 1 |
-| 1.ª iteração | 1 | 1 | 1 |
-| 2.ª iteração | 2 | 1 | 2 |
-| 3.ª iteração | 3 | 2 | 3 |
-| 4.ª iteração | 4 | 3 | 5 |
-| 5.ª iteração | 5 | 5 | 8 |
+| Momento        |   i | a (Fi) | b (Fi+1) |
+| -------------- | --: | -----: | -------: |
+| Estado inicial |   0 |      0 |        1 |
+| 1.ª iteração   |   1 |      1 |        1 |
+| 2.ª iteração   |   2 |      1 |        2 |
+| 3.ª iteração   |   3 |      2 |        3 |
+| 4.ª iteração   |   4 |      3 |        5 |
+| 5.ª iteração   |   5 |      5 |        8 |
 
 Quando i chega a n, a variável a contém exatamente Fn. Se devolvêssemos b, a função devolveria Fn+1, ou seja, o termo seguinte.
 
@@ -885,12 +890,12 @@ Para justificar que um ciclo termina, podemos identificar uma quantidade inteira
 
 Na soma anterior, o número de valores por processar é `n - i + 1`, enquanto i <= n. A cada incremento de i, diminui uma unidade até chegar a zero.
 
-| Algoritmo | Invariante | Medida de progresso |
-| --- | --- | --- |
-| Soma de 1 até n | total é a soma dos valores anteriores a i | n - i + 1 |
-| Contagem de algarismos | quantidade conta os algarismos removidos | n, enquanto n > 0 |
-| Fibonacci | a = Fi e b = Fi+1 | n - i |
-| Contagem de divisores | contador conta os divisores menores que d | n - d + 1 |
+| Algoritmo              | Invariante                                | Medida de progresso |
+| ---------------------- | ----------------------------------------- | ------------------- |
+| Soma de 1 até n        | total é a soma dos valores anteriores a i | n - i + 1           |
+| Contagem de algarismos | quantidade conta os algarismos removidos  | n, enquanto n > 0   |
+| Fibonacci              | a = Fi e b = Fi+1                         | n - i               |
+| Contagem de divisores  | contador conta os divisores menores que d | n - d + 1           |
 
 A preservação do invariante ajuda a justificar a correção do resultado; a medida de progresso ajuda a justificar a terminação. São questões diferentes.
 
@@ -940,10 +945,10 @@ assert mdc(0, 18) == 18
 **Trace de mdc(84, 30)**
 
 | a antes | b antes | a % b | Novo par (a, b) |
-| ---: | ---: | ---: | --- |
-| 84 | 30 | 24 | (30, 24) |
-| 30 | 24 | 6 | (24, 6) |
-| 24 | 6 | 0 | (6, 0) |
+| ------: | ------: | ----: | --------------- |
+|      84 |      30 |    24 | (30, 24)        |
+|      30 |      24 |     6 | (24, 6)         |
+|      24 |       6 |     0 | (6, 0)          |
 
 Quando b chega a zero, devolvemos 6. O resto é sempre inferior ao divisor positivo, pelo que o segundo valor diminui até zero. A afetação paralela garante que o resto é calculado com os valores anteriores de a e b.
 
@@ -1029,12 +1034,12 @@ assert raiz_bissecao(0, 0.01) == 0.0
 
 **Exemplo: primeiros passos para n = 5**
 
-| baixo | alto | meio | meio² | Novo intervalo |
-| ---: | ---: | ---: | ---: | --- |
-| 0 | 5 | 2.5 | 6.25 | [0, 2.5] |
-| 0 | 2.5 | 1.25 | 1.5625 | [1.25, 2.5] |
-| 1.25 | 2.5 | 1.875 | 3.515625 | [1.875, 2.5] |
-| 1.875 | 2.5 | 2.1875 | 4.78515625 | [2.1875, 2.5] |
+| baixo | alto |   meio |      meio² | Novo intervalo |
+| ----: | ---: | -----: | ---------: | -------------- |
+|     0 |    5 |    2.5 |       6.25 | [0, 2.5]       |
+|     0 |  2.5 |   1.25 |     1.5625 | [1.25, 2.5]    |
+|  1.25 |  2.5 |  1.875 |   3.515625 | [1.875, 2.5]   |
+| 1.875 |  2.5 | 2.1875 | 4.78515625 | [2.1875, 2.5]  |
 
 O processo continua a reduzir o intervalo em torno da raiz.
 
@@ -1126,17 +1131,17 @@ Não significa que nunca devemos utilizar `return` dentro de um ciclo. Se o obje
 
 ## Erros comuns
 
-| Erro | Consequência | Como corrigir |
-| --- | --- | --- |
-| Confundir `print` com `return` | O resultado não pode ser reutilizado. | Devolver valores nos cálculos. |
-| Acumulador não inicializado | NameError. | Inicializar antes do ciclo. |
-| Produto inicializado em 0 | O produto é sempre 0. | Começar em 1. |
-| Não atualizar o contador | Possível ciclo infinito. | Atualizar o estado em cada caminho. |
-| Incrementar na direção errada | O ciclo pode não terminar. | Garantir progresso para a condição falsa. |
-| Usar a fronteira errada | Falta ou sobra uma iteração. | Testar valores nos limites. |
-| Colocar `return` demasiado cedo | Termina a função antes de concluir o cálculo. | Devolver depois do ciclo, quando necessário. |
-| Atualizar várias variáveis em ordem errada | Utilização de valores já alterados. | Utilizar afetação paralela ou variáveis auxiliares. |
-| Não validar um divisor zero | ZeroDivisionError. | Validar antes da operação. |
+| Erro                                       | Consequência                                  | Como corrigir                                       |
+| ------------------------------------------ | --------------------------------------------- | --------------------------------------------------- |
+| Confundir `print` com `return`             | O resultado não pode ser reutilizado.         | Devolver valores nos cálculos.                      |
+| Acumulador não inicializado                | NameError.                                    | Inicializar antes do ciclo.                         |
+| Produto inicializado em 0                  | O produto é sempre 0.                         | Começar em 1.                                       |
+| Não atualizar o contador                   | Possível ciclo infinito.                      | Atualizar o estado em cada caminho.                 |
+| Incrementar na direção errada              | O ciclo pode não terminar.                    | Garantir progresso para a condição falsa.           |
+| Usar a fronteira errada                    | Falta ou sobra uma iteração.                  | Testar valores nos limites.                         |
+| Colocar `return` demasiado cedo            | Termina a função antes de concluir o cálculo. | Devolver depois do ciclo, quando necessário.        |
+| Atualizar várias variáveis em ordem errada | Utilização de valores já alterados.           | Utilizar afetação paralela ou variáveis auxiliares. |
+| Não validar um divisor zero                | ZeroDivisionError.                            | Validar antes da operação.                          |
 
 ### Ciclos infinitos
 
@@ -1244,11 +1249,11 @@ print(total)
 <summary>Ver resolução</summary>
 
 | x antes | total depois | x depois |
-| ---: | ---: | ---: |
-| 3 | 3 | 6 |
-| 6 | 9 | 12 |
-| 12 | 21 | 24 |
-| 24 | 45 | 48 |
+| ------: | -----------: | -------: |
+|       3 |            3 |        6 |
+|       6 |            9 |       12 |
+|      12 |           21 |       24 |
+|      24 |           45 |       48 |
 
 A condição fica falsa quando x vale 48. O programa imprime 45.
 
@@ -1316,13 +1321,13 @@ Sem executar a função `fibonacci`, determina os valores de a e b quando n = 4.
 <details>
 <summary>Ver resolução</summary>
 
-| i | a | b |
-| ---: | ---: | ---: |
-| 0 | 0 | 1 |
-| 1 | 1 | 1 |
-| 2 | 1 | 2 |
-| 3 | 2 | 3 |
-| 4 | 3 | 5 |
+|   i |   a |   b |
+| --: | --: | --: |
+|   0 |   0 |   1 |
+|   1 |   1 |   1 |
+|   2 |   1 |   2 |
+|   3 |   2 |   3 |
+|   4 |   3 |   5 |
 
 A função devolve 3, que corresponde a F4. Se devolvesse b, devolveria 5, que corresponde a F5.
 
@@ -1359,13 +1364,13 @@ Constrói uma tabela de estado para `mdc(91, 35)`.
 <details>
 <summary>Ver resolução</summary>
 
-| a | b | a % b |
-| ---: | ---: | ---: |
-| 91 | 35 | 21 |
-| 35 | 21 | 14 |
-| 21 | 14 | 7 |
-| 14 | 7 | 0 |
-| 7 | 0 | — |
+|   a |   b | a % b |
+| --: | --: | ----: |
+|  91 |  35 |    21 |
+|  35 |  21 |    14 |
+|  21 |  14 |     7 |
+|  14 |   7 |     0 |
+|   7 |   0 |     — |
 
 Quando b chega a zero, a vale 7. Logo, o MDC é 7.
 

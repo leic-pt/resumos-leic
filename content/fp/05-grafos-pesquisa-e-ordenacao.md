@@ -1,23 +1,28 @@
+---
+title: Grafos, Pesquisa e Ordenação
+description: >-
+  Grafos.
+  Filas e pilhas.
+  Pesquisa em largura (BFS).
+  Pesquisa em profundidade (DFS).
+  Grafos pesados.
+  Algoritmo de Dijkstra.
+  Pesquisa linear.
+  Inserção numa lista.
+  Pesquisa binária.
+  Ordenação por inserção (Insertion Sort).
+  Ordenação em Python.
+  Resumo dos algoritmos.
+  Exercícios de revisão.
+path: /fp/grafos-pesquisa-e-ordenacao
+type: content
+---
+
 # Grafos, Pesquisa e Ordenação
 
-> Fundamentos da Programação (FP) — Instituto Superior Técnico  
-> Resumo das aulas teóricas T13, T14 e T15.
+```toc
 
-## Índice
-
-- [Grafos](#grafos)
-- [Filas e pilhas](#filas-e-pilhas)
-- [Pesquisa em largura (BFS)](#pesquisa-em-largura-bfs)
-- [Pesquisa em profundidade (DFS)](#pesquisa-em-profundidade-dfs)
-- [Grafos pesados](#grafos-pesados)
-- [Algoritmo de Dijkstra](#algoritmo-de-dijkstra)
-- [Pesquisa linear](#pesquisa-linear)
-- [Inserção numa lista](#inserção-numa-lista)
-- [Pesquisa binária](#pesquisa-binária)
-- [Ordenação por inserção (Insertion Sort)](#ordenação-por-inserção-insertion-sort)
-- [Ordenação em Python](#ordenação-em-python)
-- [Resumo dos algoritmos](#resumo-dos-algoritmos)
-- [Exercícios de revisão](#exercícios-de-revisão)
+```
 
 ## Grafos
 
@@ -31,10 +36,10 @@ Matematicamente, um grafo é representado por `G = (N, R)`:
 
 ### Grafos dirigidos e não dirigidos
 
-| Tipo de grafo | Significado | Exemplo |
-| --- | --- | --- |
-| Dirigido | Cada aresta tem um sentido. | A segue B numa rede social, mas B pode não seguir A. |
-| Não dirigido | Cada aresta permite a ligação nos dois sentidos. | A e B são amigos. |
+| Tipo de grafo | Significado                                      | Exemplo                                              |
+| ------------- | ------------------------------------------------ | ---------------------------------------------------- |
+| Dirigido      | Cada aresta tem um sentido.                      | A segue B numa rede social, mas B pode não seguir A. |
+| Não dirigido  | Cada aresta permite a ligação nos dois sentidos. | A e B são amigos.                                    |
 
 **Grafo dirigido:**
 
@@ -172,7 +177,7 @@ A forma como guardamos os nós por visitar determina a ordem pela qual exploramo
 
 ### Fila (Queue)
 
-Uma **fila** segue a regra FIFO (*First In, First Out*): o primeiro elemento a entrar é o primeiro a sair.
+Uma **fila** segue a regra FIFO (_First In, First Out_): o primeiro elemento a entrar é o primeiro a sair.
 
 ```text
 saída <- [ A | B | C ] <- entrada
@@ -200,7 +205,7 @@ Também se pode utilizar uma lista com `append()` e `pop(0)`, mas remover o prim
 
 ### Pilha (Stack)
 
-Uma **pilha** segue a regra LIFO (*Last In, First Out*): o último elemento a entrar é o primeiro a sair.
+Uma **pilha** segue a regra LIFO (_Last In, First Out_): o último elemento a entrar é o primeiro a sair.
 
 ```text
        topo
@@ -221,14 +226,14 @@ assert pilha.pop() == "C"
 assert pilha == ["A", "B"]
 ```
 
-| Estrutura | Inserir | Retirar | Regra |
-| --- | --- | --- | --- |
-| Fila (`deque`) | `append(x)` | `popleft()` | FIFO |
-| Pilha (`list`) | `append(x)` | `pop()` | LIFO |
+| Estrutura      | Inserir     | Retirar     | Regra |
+| -------------- | ----------- | ----------- | ----- |
+| Fila (`deque`) | `append(x)` | `popleft()` | FIFO  |
+| Pilha (`list`) | `append(x)` | `pop()`     | LIFO  |
 
 ## Pesquisa em largura (BFS)
 
-O **BFS** (*Breadth-First Search*) é um algoritmo que explora um grafo por camadas de distância a partir de um nó inicial.
+O **BFS** (_Breadth-First Search_) é um algoritmo que explora um grafo por camadas de distância a partir de um nó inicial.
 
 Primeiro visita os vizinhos diretos, depois os vizinhos desses vizinhos, e assim sucessivamente. Por utilizar uma fila, nunca processa uma camada mais distante antes de terminar a anterior.
 
@@ -300,15 +305,15 @@ Distância 3:   F
 Não alcançado: X
 ```
 
-| Passo | Nó retirado | Fila após o passo | Novos nós descobertos |
-| --- | --- | --- | --- |
-| Inicial | — | `[A]` | A (0) |
-| 1 | A | `[B, C]` | B (1), C (1) |
-| 2 | B | `[C, D, E]` | D (2), E (2) |
-| 3 | C | `[D, E]` | Nenhum: A e E já foram descobertos. |
-| 4 | D | `[E, F]` | F (3) |
-| 5 | E | `[F]` | Nenhum: B, C e F já foram descobertos. |
-| 6 | F | `[]` | Destino encontrado. |
+| Passo   | Nó retirado | Fila após o passo | Novos nós descobertos                  |
+| ------- | ----------- | ----------------- | -------------------------------------- |
+| Inicial | —           | `[A]`             | A (0)                                  |
+| 1       | A           | `[B, C]`          | B (1), C (1)                           |
+| 2       | B           | `[C, D, E]`       | D (2), E (2)                           |
+| 3       | C           | `[D, E]`          | Nenhum: A e E já foram descobertos.    |
+| 4       | D           | `[E, F]`          | F (3)                                  |
+| 5       | E           | `[F]`             | Nenhum: B, C e F já foram descobertos. |
+| 6       | F           | `[]`              | Destino encontrado.                    |
 
 A pesquisa devolve 3, o número mínimo de arestas para chegar a F a partir de A.
 
@@ -395,14 +400,14 @@ Uma alternativa mais eficiente é guardar apenas o **predecessor** de cada nó: 
 
 Utilizamos um dicionário `prev`, em que `prev[nb] = node` significa que chegámos a `nb` a partir de `node`.
 
-| Nó | Predecessor |
-| --- | --- |
-| A | `None` |
-| B | A |
-| C | A |
-| D | B |
-| E | B |
-| F | D |
+| Nó  | Predecessor |
+| --- | ----------- |
+| A   | `None`      |
+| B   | A           |
+| C   | A           |
+| D   | B           |
+| E   | B           |
+| F   | D           |
 
 Depois da pesquisa, seguimos os predecessores do destino até ao início:
 
@@ -483,7 +488,7 @@ A versão que guarda cópias completas dos caminhos pode consumir mais tempo e m
 
 ## Pesquisa em profundidade (DFS)
 
-O **DFS** (*Depth-First Search*) explora um grafo em profundidade, avançando por alternativas mais recentemente descobertas. Utiliza uma pilha, em vez de uma fila.
+O **DFS** (_Depth-First Search_) explora um grafo em profundidade, avançando por alternativas mais recentemente descobertas. Utiliza uma pilha, em vez de uma fila.
 
 É utilizado para determinar se um nó é alcançável e explorar ligações de um grafo. O primeiro caminho encontrado não é necessariamente o mais curto.
 
@@ -542,14 +547,14 @@ grafo_dfs: Graph = {
 
 Vamos procurar `t` a partir de `s`. O topo da pilha encontra-se à direita.
 
-| Passo | Nó retirado | Pilha após o passo | Explicação |
-| --- | --- | --- | --- |
-| Inicial | — | `[s]` | s é descoberto. |
-| 1 | s | `[b, a]` | b e a entram pela ordem inversa. |
-| 2 | a | `[b, c]` | c é descoberto. |
-| 3 | c | `[b, d]` | d entra; b já tinha sido descoberto. |
-| 4 | d | `[b, t]` | t é descoberto. |
-| 5 | t | `[b]` | Destino encontrado. |
+| Passo   | Nó retirado | Pilha após o passo | Explicação                           |
+| ------- | ----------- | ------------------ | ------------------------------------ |
+| Inicial | —           | `[s]`              | s é descoberto.                      |
+| 1       | s           | `[b, a]`           | b e a entram pela ordem inversa.     |
+| 2       | a           | `[b, c]`           | c é descoberto.                      |
+| 3       | c           | `[b, d]`           | d entra; b já tinha sido descoberto. |
+| 4       | d           | `[b, t]`           | t é descoberto.                      |
+| 5       | t           | `[b]`              | Destino encontrado.                  |
 
 A ordem de processamento é `s, a, c, d, t`. A função devolve `True`.
 
@@ -609,16 +614,16 @@ assert dfs_path(grafo_dfs, "s", "t") == ["s", "a", "c", "d", "t"]
 
 ### BFS vs DFS
 
-| Característica | BFS | DFS |
-| --- | --- | --- |
-| Estrutura | Fila | Pilha |
-| Retira | Primeiro nó inserido | Último nó inserido |
-| Operação | `popleft()` | `pop()` |
-| Estratégia | Por camadas | Em profundidade |
-| Determina alcançabilidade | Sim | Sim |
-| Garante caminho mínimo sem pesos | Sim | Não |
-| Tempo (listas de adjacência) | `O(V + E)` | `O(V + E)` |
-| Espaço auxiliar | `O(V)` | `O(V)` |
+| Característica                   | BFS                  | DFS                |
+| -------------------------------- | -------------------- | ------------------ |
+| Estrutura                        | Fila                 | Pilha              |
+| Retira                           | Primeiro nó inserido | Último nó inserido |
+| Operação                         | `popleft()`          | `pop()`            |
+| Estratégia                       | Por camadas          | Em profundidade    |
+| Determina alcançabilidade        | Sim                  | Sim                |
+| Garante caminho mínimo sem pesos | Sim                  | Não                |
+| Tempo (listas de adjacência)     | `O(V + E)`           | `O(V + E)`         |
+| Espaço auxiliar                  | `O(V)`               | `O(V)`             |
 
 ## Grafos pesados
 
@@ -654,12 +659,12 @@ O custo de um caminho é a **soma dos pesos** das arestas pelas quais passamos.
 
 No grafo anterior existem, entre outros, estes caminhos de A até E:
 
-| Caminho | Número de arestas | Custo |
-| --- | ---: | ---: |
-| A → B → E | 2 | 7 + 9 = 16 |
-| A → C → D → E | 3 | 2 + 8 + 1 = 11 |
-| A → B → D → E | 3 | 7 + 2 + 1 = 10 |
-| A → C → B → D → E | 4 | 2 + 3 + 2 + 1 = 8 |
+| Caminho           | Número de arestas |             Custo |
+| ----------------- | ----------------: | ----------------: |
+| A → B → E         |                 2 |        7 + 9 = 16 |
+| A → C → D → E     |                 3 |    2 + 8 + 1 = 11 |
+| A → B → D → E     |                 3 |    7 + 2 + 1 = 10 |
+| A → C → B → D → E |                 4 | 2 + 3 + 2 + 1 = 8 |
 
 O menor custo é 8, apesar de esse caminho ter mais arestas do que os outros.
 
@@ -774,10 +779,10 @@ Vamos executar Dijkstra no `grafo_pesado`, a partir de A.
 
 **Estado inicial:**
 
-| Nó | A | B | C | D | E | X |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| dist | 0 | ∞ | ∞ | ∞ | ∞ | ∞ |
-| prev | — | — | — | — | — | — |
+| Nó   |   A |   B |   C |   D |   E |   X |
+| ---- | --: | --: | --: | --: | --: | --: |
+| dist |   0 |   ∞ |   ∞ |   ∞ |   ∞ |   ∞ |
+| prev |   — |   — |   — |   — |   — |   — |
 
 **Passo 1 — fixar A (custo 0)**
 
@@ -808,18 +813,18 @@ E não tem sucessores. X mantém custo infinito, logo não existe nenhum nó alc
 
 ### Tabela de estado
 
-| Nó fixado | A | B | C | D | E | X |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Inicial | 0 | ∞ | ∞ | ∞ | ∞ | ∞ |
-| A | 0 | 7 | 2 | ∞ | ∞ | ∞ |
-| C | 0 | 5 | 2 | 10 | ∞ | ∞ |
-| B | 0 | 5 | 2 | 7 | 14 | ∞ |
-| D | 0 | 5 | 2 | 7 | 8 | ∞ |
-| E | 0 | 5 | 2 | 7 | 8 | ∞ |
+| Nó fixado |   A |   B |   C |   D |   E |   X |
+| --------- | --: | --: | --: | --: | --: | --: |
+| Inicial   |   0 |   ∞ |   ∞ |   ∞ |   ∞ |   ∞ |
+| A         |   0 |   7 |   2 |   ∞ |   ∞ |   ∞ |
+| C         |   0 |   5 |   2 |  10 |   ∞ |   ∞ |
+| B         |   0 |   5 |   2 |   7 |  14 |   ∞ |
+| D         |   0 |   5 |   2 |   7 |   8 |   ∞ |
+| E         |   0 |   5 |   2 |   7 |   8 |   ∞ |
 
-| Nó | A | B | C | D | E | X |
-| --- | --- | --- | --- | --- | --- | --- |
-| Predecessor final | — | C | A | B | D | — |
+| Nó                | A   | B   | C   | D   | E   | X   |
+| ----------------- | --- | --- | --- | --- | --- | --- |
+| Predecessor final | —   | C   | A   | B   | D   | —   |
 
 Ordem dos nós fixados: **A, C, B, D, E**.
 
@@ -873,7 +878,7 @@ Existem versões que utilizam filas de prioridade para melhorar a seleção do p
 
 ## Pesquisa linear
 
-A **pesquisa linear** (*linear search*) procura um valor numa sequência percorrendo os seus elementos, um de cada vez, desde o início.
+A **pesquisa linear** (_linear search_) procura um valor numa sequência percorrendo os seus elementos, um de cada vez, desde o início.
 
 Não necessita de uma lista ordenada e termina quando encontra o valor procurado ou chega ao fim da sequência.
 
@@ -917,11 +922,11 @@ assert linear_search_for(numeros, 23) == 2
 
 Para procurar 23 em `[14, 8, 23, 5, 8]`:
 
-| Índice | Valor | Comparação | Ação |
-| ---: | ---: | --- | --- |
-| 0 | 14 | 14 != 23 | Avançar |
-| 1 | 8 | 8 != 23 | Avançar |
-| 2 | 23 | 23 == 23 | Devolver 2 |
+| Índice | Valor | Comparação | Ação       |
+| -----: | ----: | ---------- | ---------- |
+|      0 |    14 | 14 != 23   | Avançar    |
+|      1 |     8 | 8 != 23    | Avançar    |
+|      2 |    23 | 23 == 23   | Devolver 2 |
 
 Foram necessárias três comparações. O algoritmo não chega às posições 3 e 4.
 
@@ -1028,7 +1033,7 @@ Inserir numa lista pode ter custo `O(n)`, uma vez que podemos precisar de desloc
 
 ## Pesquisa binária
 
-A **pesquisa binária** (*binary search*) procura um valor numa sequência ordenada, eliminando aproximadamente metade dos elementos candidatos em cada iteração.
+A **pesquisa binária** (_binary search_) procura um valor numa sequência ordenada, eliminando aproximadamente metade dos elementos candidatos em cada iteração.
 
 Em vez de comparar os valores do início para o fim, compara o alvo com o elemento do meio do intervalo ainda possível.
 
@@ -1061,11 +1066,11 @@ Ambos os limites são inclusivos. Inicialmente, `lo = 0` e `hi = len(values) - 1
 
 Em cada iteração:
 
-| Comparação | Conclusão | Ação |
-| --- | --- | --- |
-| `values[mid] == target` | Encontrámos o alvo. | `return mid` |
-| `values[mid] < target` | O alvo, se existir, está à direita. | `lo = mid + 1` |
-| `values[mid] > target` | O alvo, se existir, está à esquerda. | `hi = mid - 1` |
+| Comparação              | Conclusão                            | Ação           |
+| ----------------------- | ------------------------------------ | -------------- |
+| `values[mid] == target` | Encontrámos o alvo.                  | `return mid`   |
+| `values[mid] < target`  | O alvo, se existir, está à direita.  | `lo = mid + 1` |
+| `values[mid] > target`  | O alvo, se existir, está à esquerda. | `hi = mid - 1` |
 
 Se `lo > hi`, o intervalo ficou vazio e o valor não existe.
 
@@ -1107,11 +1112,11 @@ Pesquisar 30 na lista:
 Valor:   3   6   9   12   18   24   30   42
 ```
 
-| Passo | lo | hi | mid | `values[mid]` | Ação |
-| ---: | ---: | ---: | ---: | ---: | --- |
-| 1 | 0 | 7 | 3 | 12 | 12 < 30 → lo = 4 |
-| 2 | 4 | 7 | 5 | 24 | 24 < 30 → lo = 6 |
-| 3 | 6 | 7 | 6 | 30 | Encontrado → devolver 6 |
+| Passo |  lo |  hi | mid | `values[mid]` | Ação                    |
+| ----: | --: | --: | --: | ------------: | ----------------------- |
+|     1 |   0 |   7 |   3 |            12 | 12 < 30 → lo = 4        |
+|     2 |   4 |   7 |   5 |            24 | 24 < 30 → lo = 6        |
+|     3 |   6 |   7 |   6 |            30 | Encontrado → devolver 6 |
 
 ```text
 Estado inicial: [3, 6, 9, 12, 18, 24, 30, 42]
@@ -1124,11 +1129,11 @@ Após passo 3:                         30
 
 Pesquisar 17 na mesma lista:
 
-| Passo | lo | hi | mid | `values[mid]` | Ação |
-| ---: | ---: | ---: | ---: | ---: | --- |
-| 1 | 0 | 7 | 3 | 12 | lo = 4 |
-| 2 | 4 | 7 | 5 | 24 | hi = 4 |
-| 3 | 4 | 4 | 4 | 18 | hi = 3 |
+| Passo |  lo |  hi | mid | `values[mid]` | Ação   |
+| ----: | --: | --: | --: | ------------: | ------ |
+|     1 |   0 |   7 |   3 |            12 | lo = 4 |
+|     2 |   4 |   7 |   5 |            24 | hi = 4 |
+|     3 |   4 |   4 |   4 |            18 | hi = 3 |
 
 Agora `lo = 4` e `hi = 3`. Como `lo > hi`, a condição do ciclo é falsa e devolvemos `None`.
 
@@ -1183,11 +1188,11 @@ assert binary_search_first(valores, 4) is None
 Em cada iteração, o intervalo de pesquisa fica aproximadamente reduzido a metade. Para `n >= 1`, o máximo de iterações da versão apresentada é `floor(log2(n)) + 1`.
 
 | Número de elementos | Pesquisa linear (pior caso) | Pesquisa binária (máximo de iterações) |
-| ---: | ---: | ---: |
-| 16 | 16 | 5 |
-| 1 024 | 1 024 | 11 |
-| 1 000 000 | 1 000 000 | 20 |
-| 1 000 000 000 | 1 000 000 000 | 30 |
+| ------------------: | --------------------------: | -------------------------------------: |
+|                  16 |                          16 |                                      5 |
+|               1 024 |                       1 024 |                                     11 |
+|           1 000 000 |                   1 000 000 |                                     20 |
+|       1 000 000 000 |               1 000 000 000 |                                     30 |
 
 Cada iteração faz um número constante de comparações. O custo temporal no pior caso é `O(log n)` e o espaço auxiliar é `O(1)`. Se encontrarmos imediatamente o alvo, o custo é `O(1)`.
 
@@ -1195,13 +1200,13 @@ Ordenar previamente os dados também tem um custo. Se vamos realizar apenas uma 
 
 ### Erros comuns
 
-| Erro | Consequência |
-| --- | --- |
-| Usar uma lista não ordenada. | Pode descartar a região que contém o alvo. |
-| Iniciar `hi = len(values)`. | Pode aceder a um índice inválido. |
-| Usar `while lo < hi`. | Pode ignorar o último candidato. |
-| Usar `lo = mid` ou `hi = mid`. | O intervalo pode não diminuir. |
-| Trocar a atualização de lo pela de hi. | Descarta a metade errada. |
+| Erro                                                      | Consequência                                       |
+| --------------------------------------------------------- | -------------------------------------------------- |
+| Usar uma lista não ordenada.                              | Pode descartar a região que contém o alvo.         |
+| Iniciar `hi = len(values)`.                               | Pode aceder a um índice inválido.                  |
+| Usar `while lo < hi`.                                     | Pode ignorar o último candidato.                   |
+| Usar `lo = mid` ou `hi = mid`.                            | O intervalo pode não diminuir.                     |
+| Trocar a atualização de lo pela de hi.                    | Descarta a metade errada.                          |
 | Não devolver `None` no fim (ou não tratar essa situação). | O caso em que o alvo não existe fica mal definido. |
 
 **Exemplo: uma lista não ordenada**
@@ -1269,12 +1274,12 @@ A lista é alterada **in-place**, isto é, no próprio objeto. A função não d
 
 Consideremos a lista `[7, 3, 5, 9, 2]`.
 
-| Iteração | Prefixo antes | Valor a inserir | Deslocamentos | Estado após a inserção |
-| ---: | --- | ---: | --- | --- |
-| 1 | `[7]` | 3 | 7 | `[3, 7, 5, 9, 2]` |
-| 2 | `[3, 7]` | 5 | 7 | `[3, 5, 7, 9, 2]` |
-| 3 | `[3, 5, 7]` | 9 | Nenhum | `[3, 5, 7, 9, 2]` |
-| 4 | `[3, 5, 7, 9]` | 2 | 9, 7, 5, 3 | `[2, 3, 5, 7, 9]` |
+| Iteração | Prefixo antes  | Valor a inserir | Deslocamentos | Estado após a inserção |
+| -------: | -------------- | --------------: | ------------- | ---------------------- |
+|        1 | `[7]`          |               3 | 7             | `[3, 7, 5, 9, 2]`      |
+|        2 | `[3, 7]`       |               5 | 7             | `[3, 5, 7, 9, 2]`      |
+|        3 | `[3, 5, 7]`    |               9 | Nenhum        | `[3, 5, 7, 9, 2]`      |
+|        4 | `[3, 5, 7, 9]` |               2 | 9, 7, 5, 3    | `[2, 3, 5, 7, 9]`      |
 
 Durante a última iteração, a lista passa temporariamente por estes estados:
 
@@ -1316,12 +1321,12 @@ Uma ordenação é **estável** quando elementos que têm a mesma chave de orden
 
 Por exemplo, queremos ordenar estudantes pela nota:
 
-| Ordem original | Nome | Nota |
-| ---: | --- | ---: |
-| 1 | Leonor | 17 |
-| 2 | Tiago | 14 |
-| 3 | Marta | 17 |
-| 4 | Hugo | 14 |
+| Ordem original | Nome   | Nota |
+| -------------: | ------ | ---: |
+|              1 | Leonor |   17 |
+|              2 | Tiago  |   14 |
+|              3 | Marta  |   17 |
+|              4 | Hugo   |   14 |
 
 Uma ordenação estável por nota crescente coloca Tiago antes de Hugo e Leonor antes de Marta.
 
@@ -1351,10 +1356,10 @@ assert alunos == [("Tiago", 14), ("Hugo", 14), ("Leonor", 17), ("Marta", 17)]
 
 Na prática, não precisamos de implementar manualmente um algoritmo de ordenação sempre que queremos ordenar uma coleção. Python disponibiliza `sorted()` e o método `sort()`, ambos estáveis.
 
-| Operação | Resultado | Altera a lista original? |
-| --- | --- | --- |
-| `sorted(iteravel)` | Nova lista ordenada | Não |
-| `lista.sort()` | `None` | Sim |
+| Operação           | Resultado           | Altera a lista original? |
+| ------------------ | ------------------- | ------------------------ |
+| `sorted(iteravel)` | Nova lista ordenada | Não                      |
+| `lista.sort()`     | `None`              | Sim                      |
 
 ```python
 numeros = [9, 1, 6]
@@ -1409,22 +1414,22 @@ Quando dois elementos têm a mesma chave, `sorted()` e `sort()` preservam a sua 
 
 ### Pesquisa em grafos
 
-| Algoritmo | Quando utilizar | Resultado habitual | Custo temporal |
-| --- | --- | --- | --- |
-| BFS | Grafo sem pesos (ou custos positivos iguais) | Distâncias mínimas / caminho mínimo | `O(V + E)` |
-| DFS | Explorar ou verificar se um nó é alcançável | `True` / `False` ou um caminho | `O(V + E)` |
-| Dijkstra | Grafo pesado com pesos não negativos | Custos mínimos e predecessores | `O(V² + E)` |
+| Algoritmo | Quando utilizar                              | Resultado habitual                  | Custo temporal |
+| --------- | -------------------------------------------- | ----------------------------------- | -------------- |
+| BFS       | Grafo sem pesos (ou custos positivos iguais) | Distâncias mínimas / caminho mínimo | `O(V + E)`     |
+| DFS       | Explorar ou verificar se um nó é alcançável  | `True` / `False` ou um caminho      | `O(V + E)`     |
+| Dijkstra  | Grafo pesado com pesos não negativos         | Custos mínimos e predecessores      | `O(V² + E)`    |
 
 Os custos correspondem às implementações deste capítulo: listas de adjacência, fila `deque`, pilha `list` e seleção linear em Dijkstra.
 
 ### Pesquisa e ordenação de listas
 
-| Algoritmo | Pré-condição | Melhor caso | Pior caso |
-| --- | --- | --- | --- |
-| Pesquisa linear | Nenhuma condição de ordenação | `O(1)` | `O(n)` |
-| Pesquisa binária | Lista ordenada e acesso direto aos índices | `O(1)` | `O(log n)` |
-| Inserção numa posição | Índice de inserção válido | `O(1)` amortizado (no fim da lista) | `O(n)` |
-| Insertion Sort | Elementos comparáveis | `O(n)` | `O(n²)` |
+| Algoritmo             | Pré-condição                               | Melhor caso                         | Pior caso  |
+| --------------------- | ------------------------------------------ | ----------------------------------- | ---------- |
+| Pesquisa linear       | Nenhuma condição de ordenação              | `O(1)`                              | `O(n)`     |
+| Pesquisa binária      | Lista ordenada e acesso direto aos índices | `O(1)`                              | `O(log n)` |
+| Inserção numa posição | Índice de inserção válido                  | `O(1)` amortizado (no fim da lista) | `O(n)`     |
+| Insertion Sort        | Elementos comparáveis                      | `O(n)`                              | `O(n²)`    |
 
 `V` é o número de nós, `E` o número de arestas e `n` o número de elementos da lista. A notação Big-O descreve um limite superior assintótico para o crescimento do custo, e não o número exato de operações.
 
@@ -1485,15 +1490,15 @@ Executa BFS de `s` para `t`, indicando a fila após cada passo, os predecessores
 <details>
 <summary>Ver resolução</summary>
 
-| Retirado | Fila resultante | Novos predecessores |
-| --- | --- | --- |
-| — | `[s]` | `prev[s] = None` |
-| s | `[a, b]` | `prev[a] = s`, `prev[b] = s` |
-| a | `[b, c]` | `prev[c] = a` |
-| b | `[c, d]` | `prev[d] = b` |
-| c | `[d, t]` | `prev[t] = c` |
-| d | `[t]` | Nenhum |
-| t | `[]` | Destino encontrado |
+| Retirado | Fila resultante | Novos predecessores          |
+| -------- | --------------- | ---------------------------- |
+| —        | `[s]`           | `prev[s] = None`             |
+| s        | `[a, b]`        | `prev[a] = s`, `prev[b] = s` |
+| a        | `[b, c]`        | `prev[c] = a`                |
+| b        | `[c, d]`        | `prev[d] = b`                |
+| c        | `[d, t]`        | `prev[t] = c`                |
+| d        | `[t]`           | Nenhum                       |
+| t        | `[]`            | Destino encontrado           |
 
 O caminho é `s → a → c → t`, com custo 3 arestas.
 
@@ -1516,12 +1521,12 @@ Utiliza o grafo do exercício anterior, mas executa DFS com uma pilha. Insere os
 <summary>Ver resolução</summary>
 
 | Retirado | Pilha resultante |
-| --- | --- |
-| — | `[s]` |
-| s | `[b, a]` |
-| a | `[b, c]` |
-| c | `[b, t]` |
-| t | `[b]` |
+| -------- | ---------------- |
+| —        | `[s]`            |
+| s        | `[b, a]`         |
+| a        | `[b, c]`         |
+| c        | `[b, t]`         |
+| t        | `[b]`            |
 
 Ordem: `s, a, c, t`. Após processar a, a pilha é `[b, c]`, sendo c o elemento no topo. A função devolve `True`.
 
@@ -1581,10 +1586,10 @@ Considera a lista `[10, 6, 7, 6, 11]`. Quantas comparações são necessárias p
 <summary>Ver resolução</summary>
 
 | Alvo | Comparações de igualdade | Resultado |
-| ---: | ---: | --- |
-| 6 | 2 | 1 |
-| 11 | 5 | 4 |
-| 12 | 5 | `None` |
+| ---: | -----------------------: | --------- |
+|    6 |                        2 | 1         |
+|   11 |                        5 | 4         |
+|   12 |                        5 | `None`    |
 
 Embora 6 apareça duas vezes, a pesquisa termina na primeira ocorrência.
 
@@ -1601,19 +1606,19 @@ Faz o trace da pesquisa de 23 e, depois, da pesquisa de 22.
 
 **Procurar 23:**
 
-| lo | hi | mid | Valor | Ação |
-| ---: | ---: | ---: | ---: | --- |
-| 0 | 6 | 3 | 16 | lo = 4 |
-| 4 | 6 | 5 | 31 | hi = 4 |
-| 4 | 4 | 4 | 23 | Devolver 4 |
+|  lo |  hi | mid | Valor | Ação       |
+| --: | --: | --: | ----: | ---------- |
+|   0 |   6 |   3 |    16 | lo = 4     |
+|   4 |   6 |   5 |    31 | hi = 4     |
+|   4 |   4 |   4 |    23 | Devolver 4 |
 
 **Procurar 22:**
 
-| lo | hi | mid | Valor | Ação |
-| ---: | ---: | ---: | ---: | --- |
-| 0 | 6 | 3 | 16 | lo = 4 |
-| 4 | 6 | 5 | 31 | hi = 4 |
-| 4 | 4 | 4 | 23 | hi = 3 |
+|  lo |  hi | mid | Valor | Ação   |
+| --: | --: | --: | ----: | ------ |
+|   0 |   6 |   3 |    16 | lo = 4 |
+|   4 |   6 |   5 |    31 | hi = 4 |
+|   4 |   4 |   4 |    23 | hi = 3 |
 
 Neste caso, `lo > hi`, logo devolvemos `None`.
 
@@ -1670,11 +1675,11 @@ Ordena a lista `[8, 4, 6, 1]` pelo algoritmo de inserção. Indica o prefixo ord
 <details>
 <summary>Ver resolução</summary>
 
-| i | Prefixo inicial | Valor | Deslocamentos | Estado final |
-| ---: | --- | ---: | --- | --- |
-| 1 | `[8]` | 4 | 8 | `[4, 8, 6, 1]` |
-| 2 | `[4, 8]` | 6 | 8 | `[4, 6, 8, 1]` |
-| 3 | `[4, 6, 8]` | 1 | 8, 6, 4 | `[1, 4, 6, 8]` |
+|   i | Prefixo inicial | Valor | Deslocamentos | Estado final   |
+| --: | --------------- | ----: | ------------- | -------------- |
+|   1 | `[8]`           |     4 | 8             | `[4, 8, 6, 1]` |
+|   2 | `[4, 8]`        |     6 | 8             | `[4, 6, 8, 1]` |
+|   3 | `[4, 6, 8]`     |     1 | 8, 6, 4       | `[1, 4, 6, 8]` |
 
 Foram feitos cinco deslocamentos. No final, toda a lista está ordenada.
 

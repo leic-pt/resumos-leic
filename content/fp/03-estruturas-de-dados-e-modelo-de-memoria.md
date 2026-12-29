@@ -1,24 +1,29 @@
+---
+title: Estruturas de Dados e Modelo de Memória
+description: >-
+  Tuplos.
+  Tipos abstratos de dados.
+  Listas.
+  Dicionários.
+  Registos com dataclass.
+  Ciclos for.
+  Modelo de memória de Python.
+  Cópias de objetos.
+  Passagem de argumentos.
+  Hashabilidade e conjuntos.
+  Âmbito de variáveis.
+  Exceções.
+  Módulos.
+  Exercícios de revisão.
+path: /fp/estruturas-de-dados-e-memoria
+type: content
+---
+
 # Estruturas de Dados e Modelo de Memória
 
-> Fundamentos da Programação (FP) — Instituto Superior Técnico  
-> Resumo das aulas teóricas T07, T08, T09 e T12.
+```toc
 
-## Índice
-
-- [Tuplos](#tuplos)
-- [Tipos abstratos de dados](#tipos-abstratos-de-dados)
-- [Listas](#listas)
-- [Dicionários](#dicionários)
-- [Registos com dataclass](#registos-com-dataclass)
-- [Ciclos for](#ciclos-for)
-- [Modelo de memória de Python](#modelo-de-memória-de-python)
-- [Cópias de objetos](#cópias-de-objetos)
-- [Passagem de argumentos](#passagem-de-argumentos)
-- [Hashabilidade e conjuntos](#hashabilidade-e-conjuntos)
-- [Âmbito de variáveis](#âmbito-de-variáveis)
-- [Exceções](#exceções)
-- [Módulos](#módulos)
-- [Exercícios de revisão](#exercícios-de-revisão)
+```
 
 ## Tuplos
 
@@ -48,10 +53,10 @@ print(len(cores))  # 3
 assert "verde" in cores
 ```
 
-| Valor | azul | verde | vermelho |
-| --- | --- | --- | --- |
-| Índice positivo | 0 | 1 | 2 |
-| Índice negativo | -3 | -2 | -1 |
+| Valor           | azul | verde | vermelho |
+| --------------- | ---- | ----- | -------- |
+| Índice positivo | 0    | 1     | 2        |
+| Índice negativo | -3   | -2    | -1       |
 
 Um índice fora do intervalo válido provoca `IndexError`.
 
@@ -350,23 +355,23 @@ Quando queremos indicar que uma lista contém inteiros, utilizamos a anotação 
 
 ### Operações sobre listas
 
-| Operação | Efeito |
-| --- | --- |
-| `xs[i]` | Consultar elemento na posição i. |
-| `xs[i] = v` | Substituir elemento existente. |
-| `xs.append(v)` | Acrescentar um elemento ao fim. |
-| `xs.extend(ys)` | Acrescentar todos os elementos de ys. |
-| `xs.insert(i, v)` | Inserir antes da posição i. |
-| `xs.pop()` | Remover e devolver o último elemento. |
-| `xs.pop(i)` | Remover e devolver o elemento na posição i. |
-| `xs.remove(v)` | Remover a primeira ocorrência de v. |
-| `del xs[i]` | Remover o elemento na posição i. |
-| `xs.clear()` | Remover todos os elementos. |
-| `len(xs)` | Devolver o número de elementos. |
-| `v in xs` | Verificar se v está presente. |
-| `xs.index(v)` | Devolver o índice da primeira ocorrência de v. |
-| `xs.count(v)` | Contar ocorrências de v. |
-| `xs.copy()` | Construir uma cópia rasa da lista. |
+| Operação          | Efeito                                         |
+| ----------------- | ---------------------------------------------- |
+| `xs[i]`           | Consultar elemento na posição i.               |
+| `xs[i] = v`       | Substituir elemento existente.                 |
+| `xs.append(v)`    | Acrescentar um elemento ao fim.                |
+| `xs.extend(ys)`   | Acrescentar todos os elementos de ys.          |
+| `xs.insert(i, v)` | Inserir antes da posição i.                    |
+| `xs.pop()`        | Remover e devolver o último elemento.          |
+| `xs.pop(i)`       | Remover e devolver o elemento na posição i.    |
+| `xs.remove(v)`    | Remover a primeira ocorrência de v.            |
+| `del xs[i]`       | Remover o elemento na posição i.               |
+| `xs.clear()`      | Remover todos os elementos.                    |
+| `len(xs)`         | Devolver o número de elementos.                |
+| `v in xs`         | Verificar se v está presente.                  |
+| `xs.index(v)`     | Devolver o índice da primeira ocorrência de v. |
+| `xs.count(v)`     | Contar ocorrências de v.                       |
+| `xs.copy()`       | Construir uma cópia rasa da lista.             |
 
 Os métodos `append`, `extend`, `insert`, `remove`, `clear` e `sort` modificam a lista e devolvem `None`. Já `pop` modifica a lista e devolve o elemento removido.
 
@@ -383,13 +388,13 @@ assert ultimo == 20
 assert xs == [7, 10]
 ```
 
-| Instrução | Conteúdo da lista | ultimo |
-| --- | --- | --- |
-| Inicialização | [5, 10] | — |
-| append(20) | [5, 10, 20] | — |
-| insert(1, 7) | [5, 7, 10, 20] | — |
-| pop() | [5, 7, 10] | 20 |
-| remove(5) | [7, 10] | 20 |
+| Instrução     | Conteúdo da lista | ultimo |
+| ------------- | ----------------- | ------ |
+| Inicialização | [5, 10]           | —      |
+| append(20)    | [5, 10, 20]       | —      |
+| insert(1, 7)  | [5, 7, 10, 20]    | —      |
+| pop()         | [5, 7, 10]        | 20     |
+| remove(5)     | [7, 10]           | 20     |
 
 ### Consultar e procurar
 
@@ -422,14 +427,14 @@ A função modifica a lista recebida no lugar. Este efeito faz parte do seu cont
 
 ### Tuplos ou listas?
 
-| Característica | Tuplo | Lista |
-| --- | --- | --- |
-| Ordem | Sim | Sim |
-| Repetições | Sim | Sim |
-| Indexação | Sim | Sim |
-| Alterar elemento | Não | Sim |
-| Acrescentar elemento no lugar | Não | Sim |
-| Utilização típica | Coordenadas, pares, dados fixos | Coleções que crescem ou mudam |
+| Característica                | Tuplo                           | Lista                         |
+| ----------------------------- | ------------------------------- | ----------------------------- |
+| Ordem                         | Sim                             | Sim                           |
+| Repetições                    | Sim                             | Sim                           |
+| Indexação                     | Sim                             | Sim                           |
+| Alterar elemento              | Não                             | Sim                           |
+| Acrescentar elemento no lugar | Não                             | Sim                           |
+| Utilização típica             | Coordenadas, pares, dados fixos | Coleções que crescem ou mudam |
 
 Um tuplo não pode substituir os seus elementos, mas pode conter referências para objetos mutáveis. Veremos esta diferença na secção do modelo de memória.
 
@@ -506,19 +511,19 @@ assert idades == {"Inês": 22, "Lara": 20}
 
 O método `update` acrescenta chaves novas e substitui valores de chaves já existentes.
 
-| Operação | Resultado |
-| --- | --- |
-| `d[k]` | Valor da chave k. |
-| `d[k] = v` | Criar ou atualizar associação. |
-| `k in d` | Testar presença da chave. |
-| `d.get(k, default)` | Consultar com valor alternativo. |
-| `del d[k]` | Eliminar associação existente. |
-| `d.pop(k)` | Eliminar e devolver o valor. |
-| `d.keys()` | Vista das chaves. |
-| `d.values()` | Vista dos valores. |
-| `d.items()` | Vista dos pares (chave, valor). |
-| `d.update(outro)` | Atualizar com associações de outro dicionário. |
-| `d.copy()` | Cópia rasa. |
+| Operação            | Resultado                                      |
+| ------------------- | ---------------------------------------------- |
+| `d[k]`              | Valor da chave k.                              |
+| `d[k] = v`          | Criar ou atualizar associação.                 |
+| `k in d`            | Testar presença da chave.                      |
+| `d.get(k, default)` | Consultar com valor alternativo.               |
+| `del d[k]`          | Eliminar associação existente.                 |
+| `d.pop(k)`          | Eliminar e devolver o valor.                   |
+| `d.keys()`          | Vista das chaves.                              |
+| `d.values()`        | Vista dos valores.                             |
+| `d.items()`         | Vista dos pares (chave, valor).                |
+| `d.update(outro)`   | Atualizar com associações de outro dicionário. |
+| `d.copy()`          | Cópia rasa.                                    |
 
 Os dicionários preservam a ordem de inserção das chaves em Python atual. Não são, contudo, sequências indexadas por posição como as listas.
 
@@ -746,10 +751,10 @@ Quando conhecemos os elementos que queremos percorrer, o `for` evita a gestão m
 
 O objeto `range` representa uma sequência de inteiros sem precisar de construir previamente uma lista com todos eles.
 
-| Forma | Significado |
-| --- | --- |
-| `range(fim)` | De 0 até fim - 1. |
-| `range(inicio, fim)` | De inicio até fim - 1. |
+| Forma                       | Significado                               |
+| --------------------------- | ----------------------------------------- |
+| `range(fim)`                | De 0 até fim - 1.                         |
+| `range(inicio, fim)`        | De inicio até fim - 1.                    |
 | `range(inicio, fim, passo)` | Avançar de passo em passo, excluindo fim. |
 
 ```python
@@ -904,14 +909,14 @@ A função `id(objeto)` devolve um identificador único durante o tempo de vida 
 
 ### Mutabilidade
 
-| Tipos imutáveis | Tipos mutáveis |
-| --- | --- |
-| `int` | `list` |
-| `float` | `dict` |
-| `bool` | `set` |
-| `str` | Instâncias de dataclasses, por omissão |
-| `tuple` | Instâncias de classes comuns, por omissão |
-| `NoneType` | |
+| Tipos imutáveis | Tipos mutáveis                            |
+| --------------- | ----------------------------------------- |
+| `int`           | `list`                                    |
+| `float`         | `dict`                                    |
+| `bool`          | `set`                                     |
+| `str`           | Instâncias de dataclasses, por omissão    |
+| `tuple`         | Instâncias de classes comuns, por omissão |
+| `NoneType`      |                                           |
 
 Um objeto **imutável** não pode ser alterado no lugar. Uma operação pode produzir um resultado diferente, sem modificar o original.
 
@@ -965,11 +970,11 @@ assert a is not b
 
 ### Igualdade vs identidade
 
-| Operador | O que verifica |
-| --- | --- |
-| `==` | Igualdade de valores ou conteúdos. |
-| `is` | Identidade: se é exatamente o mesmo objeto. |
-| `id()` | Identificador do objeto. |
+| Operador | O que verifica                              |
+| -------- | ------------------------------------------- |
+| `==`     | Igualdade de valores ou conteúdos.          |
+| `is`     | Identidade: se é exatamente o mesmo objeto. |
+| `id()`   | Identificador do objeto.                    |
 
 ```python
 a = [4, 8]
@@ -1002,15 +1007,15 @@ assert a is not b
 
 A operação `+=` sobre listas atua normalmente no próprio objeto. Já `+` entre listas cria um novo objeto exterior.
 
-| Operação | Efeito |
-| --- | --- |
-| `xs.append(x)` | Modifica xs. |
-| `xs.sort()` | Ordena xs no lugar. |
-| `xs[i] = x` | Modifica xs. |
-| `xs += ys` | Modifica xs. |
-| `xs + ys` | Cria uma lista nova. |
-| `sorted(xs)` | Cria uma lista nova ordenada. |
-| `xs[:]` | Cria uma cópia rasa. |
+| Operação       | Efeito                        |
+| -------------- | ----------------------------- |
+| `xs.append(x)` | Modifica xs.                  |
+| `xs.sort()`    | Ordena xs no lugar.           |
+| `xs[i] = x`    | Modifica xs.                  |
+| `xs += ys`     | Modifica xs.                  |
+| `xs + ys`      | Cria uma lista nova.          |
+| `sorted(xs)`   | Cria uma lista nova ordenada. |
+| `xs[:]`        | Cria uma cópia rasa.          |
 
 O facto de `sorted(xs)` devolver uma lista nova não implica que todos os seus elementos sejam novos objetos.
 
@@ -1089,11 +1094,11 @@ assert a[0] is not b[0]
 
 A cópia profunda pode reutilizar objetos imutáveis e preservar relações de partilha internas da cópia. O objetivo aqui é separar os contentores mutáveis do original.
 
-| Operação | Novo contentor exterior? | Objetos mutáveis internos independentes do original? |
-| --- | --- | --- |
-| `b = a` | Não | Não |
-| `b = a.copy()` | Sim | Não |
-| `b = deepcopy(a)` | Sim | Sim, para os contentores habituais deste capítulo |
+| Operação          | Novo contentor exterior? | Objetos mutáveis internos independentes do original? |
+| ----------------- | ------------------------ | ---------------------------------------------------- |
+| `b = a`           | Não                      | Não                                                  |
+| `b = a.copy()`    | Sim                      | Não                                                  |
+| `b = deepcopy(a)` | Sim                      | Sim, para os contentores habituais deste capítulo    |
 
 A cópia profunda pode consumir mais tempo e memória. Deve ser escolhida quando realmente precisamos de independência entre as estruturas mutáveis internas.
 
@@ -1324,12 +1329,12 @@ A segunda abordagem evita alterações laterais ao argumento. A primeira pode se
 
 Para ser chave de um dicionário ou elemento de um conjunto, um objeto deve ser **hashable**. Em termos simplificados, deve possuir um hash estável ao longo da sua vida e respeitar a regra de que objetos iguais possuem o mesmo hash.
 
-| Tipo | Hashable? |
-| --- | --- |
-| int, float, bool, str | Sim |
-| tuple | Apenas se todos os seus elementos forem hashable |
-| list, dict, set | Não |
-| Dataclass mutável comum | Em geral, não |
+| Tipo                    | Hashable?                                        |
+| ----------------------- | ------------------------------------------------ |
+| int, float, bool, str   | Sim                                              |
+| tuple                   | Apenas se todos os seus elementos forem hashable |
+| list, dict, set         | Não                                              |
+| Dataclass mutável comum | Em geral, não                                    |
 
 Objetos mutáveis definidos pelo utilizador podem ter regras de identidade e hash específicas, pelo que mutabilidade e hashabilidade não são exatamente o mesmo conceito.
 
@@ -1465,14 +1470,14 @@ Já utilizámos `assert` para testar propriedades; para validar entradas de apli
 
 ### Tipos de exceções
 
-| Exceção | Significado | Exemplo |
-| --- | --- | --- |
-| `TypeError` | Tipo inadequado à operação. | Somar str com int. |
-| `ValueError` | Tipo adequado, valor inválido. | `int("abc")`. |
-| `IndexError` | Índice inexistente. | `[5, 8][2]`. |
-| `KeyError` | Chave inexistente. | Consultar uma chave ausente com `d[k]`. |
-| `ZeroDivisionError` | Divisão por zero. | `5 / 0`. |
-| `NameError` | Nome não definido. | Utilizar uma variável inexistente. |
+| Exceção             | Significado                              | Exemplo                                        |
+| ------------------- | ---------------------------------------- | ---------------------------------------------- |
+| `TypeError`         | Tipo inadequado à operação.              | Somar str com int.                             |
+| `ValueError`        | Tipo adequado, valor inválido.           | `int("abc")`.                                  |
+| `IndexError`        | Índice inexistente.                      | `[5, 8][2]`.                                   |
+| `KeyError`          | Chave inexistente.                       | Consultar uma chave ausente com `d[k]`.        |
+| `ZeroDivisionError` | Divisão por zero.                        | `5 / 0`.                                       |
+| `NameError`         | Nome não definido.                       | Utilizar uma variável inexistente.             |
 | `UnboundLocalError` | Nome local usado antes de receber valor. | Ler uma variável local ainda não inicializada. |
 
 ### Levantar exceções com raise
@@ -1558,12 +1563,12 @@ finally:
 
 ### Corrigir ou tratar?
 
-| Situação | Resposta adequada |
-| --- | --- |
-| Um índice foi calculado incorretamente pelo programador. | Corrigir a lógica. |
-| Um argumento viola o contrato da função. | Levantar uma exceção adequada. |
+| Situação                                                      | Resposta adequada                  |
+| ------------------------------------------------------------- | ---------------------------------- |
+| Um índice foi calculado incorretamente pelo programador.      | Corrigir a lógica.                 |
+| Um argumento viola o contrato da função.                      | Levantar uma exceção adequada.     |
 | O utilizador introduziu texto quando era esperado um inteiro. | Tratar ValueError junto à leitura. |
-| O programa não tem forma segura de recuperar. | Deixar a exceção propagar-se. |
+| O programa não tem forma segura de recuperar.                 | Deixar a exceção propagar-se.      |
 
 Evitar `except Exception` quando apenas esperamos uma exceção específica, pois pode esconder erros que deveriam ser corrigidos.
 
@@ -1688,13 +1693,13 @@ xs.remove(3)
 <details>
 <summary>Ver resolução</summary>
 
-| Instrução | xs | x |
-| --- | --- | --- |
-| Inicialização | [3, 6, 9] | — |
-| insert(1, 4) | [3, 4, 6, 9] | — |
-| pop(2) | [3, 4, 9] | 6 |
-| append(12) | [3, 4, 9, 12] | 6 |
-| remove(3) | [4, 9, 12] | 6 |
+| Instrução     | xs            | x   |
+| ------------- | ------------- | --- |
+| Inicialização | [3, 6, 9]     | —   |
+| insert(1, 4)  | [3, 4, 6, 9]  | —   |
+| pop(2)        | [3, 4, 9]     | 6   |
+| append(12)    | [3, 4, 9, 12] | 6   |
+| remove(3)     | [4, 9, 12]    | 6   |
 
 </details>
 

@@ -1,42 +1,47 @@
+---
+title: Programação Orientada a Objetos
+description: >-
+  Classes e objetos.
+  Atributos e métodos.
+  Identidade e referências.
+  Encapsulamento e invariantes.
+  Atributos de classe e de instância.
+  Tipos abstratos de dados.
+  Fila com nós ligados.
+  Fila com deque.
+  Herança.
+  Redefinição de métodos.
+  Polimorfismo.
+  Composição e delegação.
+  Duck typing.
+  Métodos especiais.
+  Ordenação de objetos.
+  Exercícios de revisão.
+path: /fp/programacao-orientada-a-objetos
+type: content
+---
+
 # Programação Orientada a Objetos
 
-> Fundamentos da Programação (FP) — Instituto Superior Técnico  
-> Resumo das aulas teóricas T21 e T22.
+```toc
 
-## Índice
-
-- [Classes e objetos](#classes-e-objetos)
-- [Atributos e métodos](#atributos-e-métodos)
-- [Identidade e referências](#identidade-e-referências)
-- [Encapsulamento e invariantes](#encapsulamento-e-invariantes)
-- [Atributos de classe e de instância](#atributos-de-classe-e-de-instância)
-- [Tipos abstratos de dados](#tipos-abstratos-de-dados)
-- [Fila com nós ligados](#fila-com-nós-ligados)
-- [Fila com deque](#fila-com-deque)
-- [Herança](#herança)
-- [Redefinição de métodos](#redefinição-de-métodos)
-- [Polimorfismo](#polimorfismo)
-- [Composição e delegação](#composição-e-delegação)
-- [Duck typing](#duck-typing)
-- [Métodos especiais](#métodos-especiais)
-- [Ordenação de objetos](#ordenação-de-objetos)
-- [Exercícios de revisão](#exercícios-de-revisão)
+```
 
 ## Classes e objetos
 
-A **Programação Orientada a Objetos** (POO, ou *Object-Oriented Programming*, OOP) organiza os programas em objetos que agrupam dados e operações sobre esses dados.
+A **Programação Orientada a Objetos** (POO, ou _Object-Oriented Programming_, OOP) organiza os programas em objetos que agrupam dados e operações sobre esses dados.
 
 Uma **classe** define a estrutura e o comportamento de um tipo de objeto. Um **objeto**, também chamado instância, é uma entidade concreta criada a partir de uma classe.
 
 Por exemplo, um contador tem um valor atual e operações para incrementar, consultar ou repor esse valor. Podemos criar vários contadores com estados independentes a partir da mesma classe.
 
-| Conceito | Significado |
-| --- | --- |
-| Classe | Definição de um tipo de objeto. |
-| Instância | Objeto criado a partir de uma classe. |
-| Atributo (campo) | Informação associada ao objeto. |
-| Método | Operação definida na classe. |
-| Estado | Valores dos atributos num dado momento. |
+| Conceito         | Significado                             |
+| ---------------- | --------------------------------------- |
+| Classe           | Definição de um tipo de objeto.         |
+| Instância        | Objeto criado a partir de uma classe.   |
+| Atributo (campo) | Informação associada ao objeto.         |
+| Método           | Operação definida na classe.            |
+| Estado           | Valores dos atributos num dado momento. |
 
 ### Definir uma classe
 
@@ -78,7 +83,7 @@ A expressão `Contador(7)` cria um objeto e inicializa o seu estado com o valor 
 
 O método `repor`, que também faz parte da classe, permite alterar o valor do contador, desde que o novo valor seja válido.
 
-### O inicializador __init__
+### O inicializador **init**
 
 Costumamos chamar `__init__` de construtor, embora, rigorosamente, esse método inicialize uma instância que já foi criada por Python.
 
@@ -122,11 +127,11 @@ assert Contador.valor(c) == 6
 
 As chamadas `c.incrementar()` e `Contador.incrementar(c)` executam a mesma implementação neste exemplo. A primeira obtém o método através da instância e passa-lhe automaticamente `self`; na segunda, indicamos explicitamente a instância.
 
-| Expressão | Significado |
-| --- | --- |
-| `self.__n` | Campo do objeto. |
-| `inicial` | Parâmetro local do método. |
-| `c.valor()` | Chamada a um método no objeto c. |
+| Expressão           | Significado                                                |
+| ------------------- | ---------------------------------------------------------- |
+| `self.__n`          | Campo do objeto.                                           |
+| `inicial`           | Parâmetro local do método.                                 |
+| `c.valor()`         | Chamada a um método no objeto c.                           |
 | `Contador.valor(c)` | Chamada explícita ao método com c como primeiro argumento. |
 
 As variáveis locais de uma chamada não são automaticamente guardadas no objeto. Os atributos associados a `self` podem permanecer entre chamadas de métodos.
@@ -135,11 +140,11 @@ As variáveis locais de uma chamada não são automaticamente guardadas no objet
 
 Um **observador** consulta o estado do objeto, sem o alterar. Um **modificador** altera o seu estado de acordo com o contrato da classe.
 
-| Método de Contador | Tipo | Efeito |
-| --- | --- | --- |
-| `valor()` | Observador | Devolve o valor atual. |
-| `incrementar()` | Modificador | Aumenta o valor em 1. |
-| `repor(inicial)` | Modificador | Coloca o contador num novo estado válido. |
+| Método de Contador | Tipo        | Efeito                                    |
+| ------------------ | ----------- | ----------------------------------------- |
+| `valor()`          | Observador  | Devolve o valor atual.                    |
+| `incrementar()`    | Modificador | Aumenta o valor em 1.                     |
+| `repor(inicial)`   | Modificador | Coloca o contador num novo estado válido. |
 
 ```python
 c = Contador(10)
@@ -209,10 +214,10 @@ Se modificarmos o contador através de b, a alteração também pode ser observa
 
 ### Identidade vs igualdade
 
-| Operador | O que verifica |
-| --- | --- |
-| `is` | Se os dois operandos são o mesmo objeto. |
-| `==` | Se os operandos são iguais segundo a implementação de igualdade do seu tipo. |
+| Operador | O que verifica                                                               |
+| -------- | ---------------------------------------------------------------------------- |
+| `is`     | Se os dois operandos são o mesmo objeto.                                     |
+| `==`     | Se os operandos são iguais segundo a implementação de igualdade do seu tipo. |
 
 ```python
 a = Contador(6)
@@ -298,14 +303,14 @@ As anotações de tipo, como `n: int`, ajudam ferramentas como mypy, mas não ga
 
 Python utiliza convenções para distinguir os campos que fazem parte da interface dos que pertencem à implementação interna.
 
-| Nome | Significado habitual |
-| --- | --- |
-| `nome` | Atributo público. |
-| `_nome` | Uso interno por convenção. |
-| `__nome` | Nome sujeito a *name mangling*. |
+| Nome                  | Significado habitual                       |
+| --------------------- | ------------------------------------------ |
+| `nome`                | Atributo público.                          |
+| `_nome`               | Uso interno por convenção.                 |
+| `__nome`              | Nome sujeito a _name mangling_.            |
 | `__init__`, `__str__` | Métodos especiais reconhecidos por Python. |
 
-*Name mangling* é a transformação de um identificador que começa por dois underscores e não termina em dois underscores. Por exemplo, `__n` na classe `Contador` é transformado em `_Contador__n` na implementação.
+_Name mangling_ é a transformação de um identificador que começa por dois underscores e não termina em dois underscores. Por exemplo, `__n` na classe `Contador` é transformado em `_Contador__n` na implementação.
 
 Esta transformação ajuda a evitar colisões acidentais de nomes, especialmente entre classes relacionadas por herança. Não constitui uma proteção de segurança nem privacidade absoluta.
 
@@ -350,12 +355,12 @@ assert conta.saldo() == 1850
 
 O invariante é `__saldo >= 0`. O saldo inicial não pode ser negativo, os depósitos têm de ser positivos e os levantamentos só são autorizados se não tornarem o saldo negativo.
 
-| Operação | Saldo anterior | Saldo posterior |
-| --- | ---: | ---: |
-| Criar conta | — | 1500 |
-| Depositar 750 | 1500 | 2250 |
-| Levantar 400 | 2250 | 1850 |
-| Tentar levantar 2000 | 1850 | 1850 (exceção) |
+| Operação             | Saldo anterior | Saldo posterior |
+| -------------------- | -------------: | --------------: |
+| Criar conta          |              — |            1500 |
+| Depositar 750        |           1500 |            2250 |
+| Levantar 400         |           2250 |            1850 |
+| Tentar levantar 2000 |           1850 |  1850 (exceção) |
 
 ```python
 try:
@@ -442,17 +447,17 @@ Uma classe permite implementar um TAD, disponibilizando métodos que o cliente p
 
 ### O TAD fila
 
-Como vimos no capítulo de grafos, uma fila segue a regra FIFO (*First In, First Out*): o primeiro elemento que entra é o primeiro a sair.
+Como vimos no capítulo de grafos, uma fila segue a regra FIFO (_First In, First Out_): o primeiro elemento que entra é o primeiro a sair.
 
 O nosso TAD fila possui as seguintes operações:
 
-| Operação | Comportamento |
-| --- | --- |
-| `enqueue(v)` | Acrescenta v no fim da fila. |
-| `dequeue()` | Remove e devolve o primeiro elemento. |
-| `front()` | Devolve o primeiro elemento sem o remover. |
-| `is_empty()` | Indica se a fila está vazia. |
-| `len(q)` | Devolve o número de elementos. |
+| Operação     | Comportamento                              |
+| ------------ | ------------------------------------------ |
+| `enqueue(v)` | Acrescenta v no fim da fila.               |
+| `dequeue()`  | Remove e devolve o primeiro elemento.      |
+| `front()`    | Devolve o primeiro elemento sem o remover. |
+| `is_empty()` | Indica se a fila está vazia.               |
+| `len(q)`     | Devolve o número de elementos.             |
 
 **Contrato:** a fila não tem uma capacidade máxima definida nesta implementação. Se tentarmos consultar ou remover o primeiro elemento de uma fila vazia, é lançada uma exceção `IndexError`. Uma operação rejeitada mantém a fila válida e inalterada.
 
@@ -725,17 +730,17 @@ assert q.front() == 12
 assert len(q) == 1
 ```
 
-| Operação | Valores na fila (frente → cauda) | Resultado da operação |
-| --- | --- | --- |
-| Criar q | `[]` | — |
-| `enqueue(6)` | `[6]` | `None` |
-| `enqueue(3)` | `[6, 3]` | `None` |
-| `enqueue(8)` | `[6, 3, 8]` | `None` |
-| `front()` | `[6, 3, 8]` | 6 |
-| `dequeue()` | `[3, 8]` | 6 |
-| `dequeue()` | `[8]` | 3 |
-| `dequeue()` | `[]` | 8 |
-| `enqueue(12)` | `[12]` | `None` |
+| Operação      | Valores na fila (frente → cauda) | Resultado da operação |
+| ------------- | -------------------------------- | --------------------- |
+| Criar q       | `[]`                             | —                     |
+| `enqueue(6)`  | `[6]`                            | `None`                |
+| `enqueue(3)`  | `[6, 3]`                         | `None`                |
+| `enqueue(8)`  | `[6, 3, 8]`                      | `None`                |
+| `front()`     | `[6, 3, 8]`                      | 6                     |
+| `dequeue()`   | `[3, 8]`                         | 6                     |
+| `dequeue()`   | `[8]`                            | 3                     |
+| `dequeue()`   | `[]`                             | 8                     |
+| `enqueue(12)` | `[12]`                           | `None`                |
 
 Repara que podemos reutilizar uma fila após remover todos os seus elementos, precisamente porque a referência da cauda regressa ao sentinela quando a fila fica vazia.
 
@@ -763,15 +768,15 @@ assert q.is_empty()
 
 ### Complexidade das operações
 
-| Operação | Tempo | Explicação |
-| --- | --- | --- |
-| Criar fila vazia | `O(1)` | Criar o sentinela e as referências. |
-| `enqueue` | `O(1)` | Utiliza a referência para a cauda. |
-| `dequeue` | `O(1)` | Altera a ligação do sentinela. |
-| `front` | `O(1)` | Acede ao primeiro nó real. |
-| `is_empty` | `O(1)` | Consulta o tamanho. |
-| `len` | `O(1)` | Devolve o tamanho guardado. |
-| `str` | `O(n)` mais o custo de converter e juntar os valores | Percorre os nós para construir o texto. |
+| Operação         | Tempo                                                | Explicação                              |
+| ---------------- | ---------------------------------------------------- | --------------------------------------- |
+| Criar fila vazia | `O(1)`                                               | Criar o sentinela e as referências.     |
+| `enqueue`        | `O(1)`                                               | Utiliza a referência para a cauda.      |
+| `dequeue`        | `O(1)`                                               | Altera a ligação do sentinela.          |
+| `front`          | `O(1)`                                               | Acede ao primeiro nó real.              |
+| `is_empty`       | `O(1)`                                               | Consulta o tamanho.                     |
+| `len`            | `O(1)`                                               | Devolve o tamanho guardado.             |
+| `str`            | `O(n)` mais o custo de converter e juntar os valores | Percorre os nós para construir o texto. |
 
 A representação necessita de `O(n)` nós para n elementos reais, mais o sentinela. A referência à cauda e o tamanho são mantidos explicitamente para evitar percursos repetidos.
 
@@ -899,7 +904,7 @@ A **herança** permite definir uma classe que reutiliza e especializa o comporta
 - A classe que herda é chamada **subclasse** ou classe derivada.
 - Uma subclasse pode reutilizar métodos, acrescentar novos métodos e campos, ou redefinir métodos existentes.
 
-A herança é apropriada quando existe uma relação do tipo **é um** (*is-a*). Uma tarifa de consumo é uma tarifa, mas uma assinatura que tem uma tarifa não é uma tarifa.
+A herança é apropriada quando existe uma relação do tipo **é um** (_is-a_). Uma tarifa de consumo é uma tarifa, mas uma assinatura que tem uma tarifa não é uma tarifa.
 
 ### Classe base: Tarifa
 
@@ -1067,7 +1072,7 @@ Nesta classe, como não há nenhuma inicialização adicional, seria ainda mais 
 
 ## Redefinição de métodos
 
-A **redefinição de métodos** (*method overriding*) consiste em declarar numa subclasse um método com o mesmo nome de um método da classe base, fornecendo uma implementação especializada.
+A **redefinição de métodos** (_method overriding_) consiste em declarar numa subclasse um método com o mesmo nome de um método da classe base, fornecendo uma implementação especializada.
 
 Na classe `TarifaConsumo`, redefinimos `custo`.
 
@@ -1093,12 +1098,12 @@ assert flex.custo(51) == 365
 assert flex.custo(90) == 950
 ```
 
-| Consumo | Tarifa Fixa | Tarifa Flex |
-| ---: | ---: | ---: |
-| 0 min | 600 cêntimos | 350 cêntimos |
-| 50 min | 600 cêntimos | 350 cêntimos |
-| 51 min | 600 cêntimos | 365 cêntimos |
-| 90 min | 600 cêntimos | 950 cêntimos |
+| Consumo |  Tarifa Fixa |  Tarifa Flex |
+| ------: | -----------: | -----------: |
+|   0 min | 600 cêntimos | 350 cêntimos |
+|  50 min | 600 cêntimos | 350 cêntimos |
+|  51 min | 600 cêntimos | 365 cêntimos |
+|  90 min | 600 cêntimos | 950 cêntimos |
 
 Para 90 minutos, a tarifa flexível calcula `350 + (90 - 50) × 15 = 950` cêntimos.
 
@@ -1112,11 +1117,11 @@ Se utilizássemos `self.custo(minutos)` dentro da redefinição de `TarifaConsum
 
 `super().custo(minutos)` procura a implementação seguinte na hierarquia, permitindo reutilizar a lógica da classe base.
 
-| Chamada | Comportamento neste exemplo |
-| --- | --- |
-| `self.custo(m)` | Procura o método a partir do tipo concreto do objeto. |
-| `super().custo(m)` dentro de TarifaConsumo | Executa `Tarifa.custo` com o mesmo self. |
-| `Tarifa.custo(flex, m)` | Executa diretamente a implementação identificada na base. |
+| Chamada                                    | Comportamento neste exemplo                               |
+| ------------------------------------------ | --------------------------------------------------------- |
+| `self.custo(m)`                            | Procura o método a partir do tipo concreto do objeto.     |
+| `super().custo(m)` dentro de TarifaConsumo | Executa `Tarifa.custo` com o mesmo self.                  |
+| `Tarifa.custo(flex, m)`                    | Executa diretamente a implementação identificada na base. |
 
 ### Um método herdado pode chamar um método redefinido
 
@@ -1316,7 +1321,7 @@ A **composição** permite construir objetos utilizando outros objetos como part
 
 Já utilizámos composição na fila: uma `LQueue` guarda referências para objetos `ListNode`, e uma `DequeQueue` guarda um objeto `deque`.
 
-A composição representa uma relação do tipo **tem um** (*has-a*), ao contrário da herança, que representa uma relação do tipo **é um**.
+A composição representa uma relação do tipo **tem um** (_has-a_), ao contrário da herança, que representa uma relação do tipo **é um**.
 
 ### Exemplo: uma assinatura com uma tarifa
 
@@ -1366,12 +1371,12 @@ A delegação também é polimórfica: a assinatura não precisa de saber qual a
 
 ### Herança vs composição
 
-| Herança | Composição |
-| --- | --- |
-| Relação **é um** (*is-a*). | Relação **tem um** (*has-a*). |
-| Especializa uma classe base. | Utiliza objetos como colaboradores. |
+| Herança                                 | Composição                                                     |
+| --------------------------------------- | -------------------------------------------------------------- |
+| Relação **é um** (_is-a_).              | Relação **tem um** (_has-a_).                                  |
+| Especializa uma classe base.            | Utiliza objetos como colaboradores.                            |
 | Reutiliza ou redefine métodos herdados. | Reutiliza comportamento através de chamadas aos colaboradores. |
-| `TarifaConsumo` é uma `Tarifa`. | `Assinatura` tem uma `Tarifa`. |
+| `TarifaConsumo` é uma `Tarifa`.         | `Assinatura` tem uma `Tarifa`.                                 |
 
 Não devemos utilizar herança apenas para copiar ou reutilizar código quando não existe uma relação adequada de especialização. A composição permite combinar diferentes objetos e, quando a interface o permite, trocar os colaboradores durante a execução.
 
@@ -1435,19 +1440,19 @@ O protocolo descreve a assinatura requerida ao verificador de tipos. Continua a 
 
 ## Métodos especiais
 
-Python disponibiliza **métodos especiais** (*dunder methods*) com nomes convencionados, chamados implicitamente por determinadas operações da linguagem.
+Python disponibiliza **métodos especiais** (_dunder methods_) com nomes convencionados, chamados implicitamente por determinadas operações da linguagem.
 
-| Operação | Método especial |
-| --- | --- |
-| Inicializar uma instância | `__init__` |
-| `str(obj)`, `print(obj)` | `__str__` |
-| `len(obj)` | `__len__` |
-| `a == b` | `__eq__` |
-| `a < b` | `__lt__` |
+| Operação                  | Método especial |
+| ------------------------- | --------------- |
+| Inicializar uma instância | `__init__`      |
+| `str(obj)`, `print(obj)`  | `__str__`       |
+| `len(obj)`                | `__len__`       |
+| `a == b`                  | `__eq__`        |
+| `a < b`                   | `__lt__`        |
 
 Já utilizámos `__init__` nas nossas classes, `__len__` nas filas e `__str__` nas filas e tarifas.
 
-### __str__
+### **str**
 
 O método `__str__` devolve uma string que representa o objeto. O método não deve imprimir por si próprio.
 
@@ -1460,7 +1465,7 @@ O nosso método `Tarifa.__str__` é herdado pela classe `TarifaConsumo`, pelo qu
 
 O método `resumo`, ao contrário de `__str__`, recebe o consumo para incluir o custo calculado nessa situação específica.
 
-### __len__
+### **len**
 
 Ao escrevermos `len(q)`, Python utiliza o método `__len__` da classe de q.
 
@@ -1482,7 +1487,7 @@ retira_todos(q)
 assert bool(q) is False
 ```
 
-### __eq__ e __lt__
+### **eq** e **lt**
 
 Podemos definir igualdade ou comparação de ordem entre objetos quando isso fizer sentido para o tipo de dados.
 
@@ -1534,9 +1539,9 @@ assert [t.nome for t in por_90] == ["Fixa", "Flex"]
 ```
 
 | Consumo | Fixa | Flex | Ordem crescente de custo |
-| ---: | ---: | ---: | --- |
-| 30 min | 600 | 350 | Flex, Fixa |
-| 90 min | 600 | 950 | Fixa, Flex |
+| ------: | ---: | ---: | ------------------------ |
+|  30 min |  600 |  350 | Flex, Fixa               |
+|  90 min |  600 |  950 | Fixa, Flex               |
 
 Não existe uma ordem de preço única para todos os consumos. Por isso, é mais adequado explicitar o consumo na função-chave do que redefinir `Tarifa.__lt__` para uma ordem arbitrária.
 
@@ -1557,19 +1562,19 @@ A função pressupõe uma coleção não vazia e um consumo inteiro não negativ
 
 ### Resumo dos conceitos de POO
 
-| Conceito | Ideia central | Exemplo deste capítulo |
-| --- | --- | --- |
-| Classe | Definir estrutura e operações. | `Contador` |
-| Objeto | Instância com identidade e estado. | `Contador(5)` |
-| Encapsulamento | Utilizar a interface sem depender dos detalhes internos. | `Conta.saldo()` |
-| Invariante | Propriedade preservada pelas operações. | Saldo não negativo. |
-| TAD | Definir operações e comportamento independentemente da representação. | Fila FIFO. |
-| Herança | Especializar uma classe base. | `TarifaConsumo(Tarifa)` |
-| Overriding | Redefinir um método herdado. | `TarifaConsumo.custo()` |
-| Polimorfismo | Aplicar uma operação comum a objetos diferentes. | `faturar()` |
-| Composição | Usar outros objetos como parte do estado. | `Assinatura.tarifa` |
-| Delegação | Encaminhar uma operação para um colaborador. | `self.tarifa.custo()` |
-| Duck typing | Utilizar objetos que cumpram uma interface compatível. | Duas classes de fila independentes. |
+| Conceito       | Ideia central                                                         | Exemplo deste capítulo              |
+| -------------- | --------------------------------------------------------------------- | ----------------------------------- |
+| Classe         | Definir estrutura e operações.                                        | `Contador`                          |
+| Objeto         | Instância com identidade e estado.                                    | `Contador(5)`                       |
+| Encapsulamento | Utilizar a interface sem depender dos detalhes internos.              | `Conta.saldo()`                     |
+| Invariante     | Propriedade preservada pelas operações.                               | Saldo não negativo.                 |
+| TAD            | Definir operações e comportamento independentemente da representação. | Fila FIFO.                          |
+| Herança        | Especializar uma classe base.                                         | `TarifaConsumo(Tarifa)`             |
+| Overriding     | Redefinir um método herdado.                                          | `TarifaConsumo.custo()`             |
+| Polimorfismo   | Aplicar uma operação comum a objetos diferentes.                      | `faturar()`                         |
+| Composição     | Usar outros objetos como parte do estado.                             | `Assinatura.tarifa`                 |
+| Delegação      | Encaminhar uma operação para um colaborador.                          | `self.tarifa.custo()`               |
+| Duck typing    | Utilizar objetos que cumpram uma interface compatível.                | Duas classes de fila independentes. |
 
 ## Exercícios de revisão
 
@@ -1904,7 +1909,7 @@ Para 20 minutos, os custos são 700 e 400. Para 120 minutos, são 700 e 1000. O 
 
 1. **Falso** — cria outro nome associado ao mesmo objeto.
 2. **Verdadeiro.**
-3. **Falso** — existe *name mangling*, não uma barreira de privacidade forte.
+3. **Falso** — existe _name mangling_, não uma barreira de privacidade forte.
 4. **Verdadeiro.**
 5. **Verdadeiro.**
 6. **Falso** — o inicializador da subclasse deve chamar explicitamente `super().__init__` se precisar da inicialização da base.

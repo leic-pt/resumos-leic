@@ -1,26 +1,31 @@
+---
+title: Recursão e Programação Funcional
+description: >-
+  Recursão.
+  Recursão com acumulador.
+  Funções como valores.
+  Map e filter.
+  Expressões lambda.
+  Compreensões.
+  Funções-chave.
+  Iteradores e geradores.
+  Pipelines.
+  Agregação de valores e reduce.
+  Dos registos ao relatório.
+  Âmbito e closures.
+  Aplicação parcial.
+  Decoradores.
+  Memoização.
+  Exercícios de revisão.
+path: /fp/recursao-e-programacao-funcional
+type: content
+---
+
 # Recursão e Programação Funcional
 
-> Fundamentos da Programação (FP) — Instituto Superior Técnico  
-> Resumo das aulas teóricas T16, T17, T19 e T20.
+```toc
 
-## Índice
-
-- [Recursão](#recursão)
-- [Recursão com acumulador](#recursão-com-acumulador)
-- [Funções como valores](#funções-como-valores)
-- [Map e filter](#map-e-filter)
-- [Expressões lambda](#expressões-lambda)
-- [Compreensões](#compreensões)
-- [Funções-chave](#funções-chave)
-- [Iteradores e geradores](#iteradores-e-geradores)
-- [Pipelines](#pipelines)
-- [Agregação de valores e reduce](#agregação-de-valores-e-reduce)
-- [Dos registos ao relatório](#dos-registos-ao-relatório)
-- [Âmbito e closures](#âmbito-e-closures)
-- [Aplicação parcial](#aplicação-parcial)
-- [Decoradores](#decoradores)
-- [Memoização](#memoização)
-- [Exercícios de revisão](#exercícios-de-revisão)
+```
 
 ## Recursão
 
@@ -75,13 +80,13 @@ factorial(5)
 
 **Retornos:**
 
-| Chamada | Resultado |
-| --- | ---: |
-| `factorial(0)` | 1 |
-| `factorial(1)` | 1 × 1 = 1 |
-| `factorial(2)` | 2 × 1 = 2 |
-| `factorial(3)` | 3 × 2 = 6 |
-| `factorial(4)` | 4 × 6 = 24 |
+| Chamada        |    Resultado |
+| -------------- | -----------: |
+| `factorial(0)` |            1 |
+| `factorial(1)` |    1 × 1 = 1 |
+| `factorial(2)` |    2 × 1 = 2 |
+| `factorial(3)` |    3 × 2 = 6 |
+| `factorial(4)` |   4 × 6 = 24 |
 | `factorial(5)` | 5 × 24 = 120 |
 
 A multiplicação por 5 fica pendente enquanto se calcula `factorial(4)`, e assim sucessivamente. Só quando chegamos ao caso base conseguimos começar a devolver os resultados.
@@ -124,11 +129,11 @@ def factorial_iter(n: int) -> int:
 assert factorial_iter(5) == factorial(5) == 120
 ```
 
-| Característica | Recursiva | Iterativa |
-| --- | --- | --- |
-| Repetição | Chamadas a funções | Ciclos |
-| Trabalho (número de operações) | `O(n)` | `O(n)` |
-| Espaço auxiliar | `O(n)` registos na pilha | `O(1)` variáveis |
+| Característica                 | Recursiva                | Iterativa        |
+| ------------------------------ | ------------------------ | ---------------- |
+| Repetição                      | Chamadas a funções       | Ciclos           |
+| Trabalho (número de operações) | `O(n)`                   | `O(n)`           |
+| Espaço auxiliar                | `O(n)` registos na pilha | `O(1)` variáveis |
 
 Tal como no capítulo anterior, utilizamos os custos de forma informal, contabilizando operações e registos, sem considerar o crescimento do número de bits dos inteiros.
 
@@ -246,7 +251,7 @@ assert recursive_sum([]) == 0
 
 **Exemplo: achatar uma lista de listas**
 
-Achatar (*flatten*) consiste em remover um nível de agrupamento, mantendo os elementos pela ordem original.
+Achatar (_flatten_) consiste em remover um nível de agrupamento, mantendo os elementos pela ordem original.
 
 ```python
 def flatten_once(groups: list[list[int]]) -> list[int]:
@@ -344,10 +349,10 @@ assert binary_search_rec([], 7, 0, -1) == -1
 
 Nesta versão, seguindo a convenção do exemplo da teórica de recursão, devolvemos `-1` quando o valor não existe. Na versão do capítulo anterior devolvíamos `None`. O importante é cumprir o contrato escolhido e tratar corretamente a ausência (em Python, `-1` também é um índice válido para o último elemento de uma lista).
 
-| Chamada | Intervalo | mid | Valor | Ação |
-| --- | --- | ---: | ---: | --- |
-| 1 | 0..6 | 3 | 15 | Procurar à direita |
-| 2 | 4..6 | 5 | 28 | Devolver 5 |
+| Chamada | Intervalo | mid | Valor | Ação               |
+| ------- | --------- | --: | ----: | ------------------ |
+| 1       | 0..6      |   3 |    15 | Procurar à direita |
+| 2       | 4..6      |   5 |    28 | Devolver 5         |
 
 O custo temporal é `O(log n)` e o espaço auxiliar é `O(log n)` chamadas na pilha, porque a lista é passada por referência e o intervalo é reduzido aproximadamente a metade sem copiar os seus elementos.
 
@@ -398,13 +403,13 @@ P -> R
 As duas chamadas recursivas trocam a função dos pinos. O primeiro passo utiliza o destino original como auxiliar, enquanto o terceiro utiliza a origem original como auxiliar.
 
 | Discos | Movimentos mínimos |
-| ---: | ---: |
-| 0 | 0 |
-| 1 | 1 |
-| 2 | 3 |
-| 3 | 7 |
-| 4 | 15 |
-| 5 | 31 |
+| -----: | -----------------: |
+|      0 |                  0 |
+|      1 |                  1 |
+|      2 |                  3 |
+|      3 |                  7 |
+|      4 |                 15 |
+|      5 |                 31 |
 
 O número de movimentos satisfaz `T(n) = 2 × T(n - 1) + 1`, com `T(0) = 0`. Daí resulta `T(n) = 2^n - 1`, pelo que o número de movimentos tem crescimento exponencial. Ao imprimir diretamente os movimentos, a pilha utiliza `O(n)` registos de ativação.
 
@@ -428,14 +433,14 @@ assert factorial_acc(5) == 120
 
 Trace de `factorial_acc(5)`:
 
-| Chamada | n | acc |
-| --- | ---: | ---: |
-| Inicial | 5 | 1 |
-| 2 | 4 | 5 |
-| 3 | 3 | 20 |
-| 4 | 2 | 60 |
-| 5 | 1 | 120 |
-| Caso base | 0 | 120 |
+| Chamada   |   n | acc |
+| --------- | --: | --: |
+| Inicial   |   5 |   1 |
+| 2         |   4 |   5 |
+| 3         |   3 |  20 |
+| 4         |   2 |  60 |
+| 5         |   1 | 120 |
+| Caso base |   0 | 120 |
 
 O resultado está diretamente disponível no caso base. Não existem multiplicações pendentes depois do retorno da chamada recursiva.
 
@@ -543,12 +548,12 @@ assert f(7) == 14
 assert resultado == 14
 ```
 
-| Expressão | Significado |
-| --- | --- |
-| `dobro` | Referência à função. |
-| `dobro(7)` | Chamada à função, cujo resultado é 14. |
-| `f = dobro` | f fica associado à mesma função. |
-| `f = dobro(7)` | f fica associado ao inteiro 14. |
+| Expressão      | Significado                            |
+| -------------- | -------------------------------------- |
+| `dobro`        | Referência à função.                   |
+| `dobro(7)`     | Chamada à função, cujo resultado é 14. |
+| `f = dobro`    | f fica associado à mesma função.       |
+| `f = dobro(7)` | f fica associado ao inteiro 14.        |
 
 Se quisermos passar uma função a outra função, normalmente devemos usar o seu nome sem parênteses.
 
@@ -701,10 +706,10 @@ selecionados = filter(multiplo_de_tres, valores)
 assert list(selecionados) == [3, 6, 9]
 ```
 
-| Operação | Função recebida | Resultado |
-| --- | --- | --- |
-| `map(f, dados)` | Transforma cada elemento | Um resultado por elemento |
-| `filter(p, dados)` | Testa cada elemento | Apenas os elementos selecionados |
+| Operação           | Função recebida          | Resultado                        |
+| ------------------ | ------------------------ | -------------------------------- |
+| `map(f, dados)`    | Transforma cada elemento | Um resultado por elemento        |
+| `filter(p, dados)` | Testa cada elemento      | Apenas os elementos selecionados |
 
 ### Combinar map e filter
 
@@ -778,7 +783,7 @@ Primeiro, `filter` conserva os valores 3, 6 e 9. Depois, `map` calcula o quadrad
 
 ## Compreensões
 
-Uma **compreensão de lista** (*list comprehension*) permite construir uma lista a partir de um iterável, indicando a expressão a produzir e, opcionalmente, uma condição de seleção.
+Uma **compreensão de lista** (_list comprehension_) permite construir uma lista a partir de um iterável, indicando a expressão a produzir e, opcionalmente, uma condição de seleção.
 
 Sintaxe geral: `[expressao for elemento in iteravel if condicao]`.
 
@@ -945,12 +950,12 @@ assert list(gen) == []
 
 A criação da expressão geradora não executa `mostra_valor` para todos os elementos. A expressão do iterável mais à esquerda é avaliada ao criar o gerador, mas as transformações e os filtros são executados durante o consumo.
 
-| Compreensão de lista | Expressão geradora |
-| --- | --- |
-| `[f(x) for x in dados]` | `(f(x) for x in dados)` |
-| Materializa todos os resultados. | Produz resultados a pedido. |
-| Permite indexação e múltiplos percursos. | É consumida progressivamente, sem indexação direta. |
-| Guarda espaço para todos os valores produzidos. | Pode evitar armazenar os resultados intermédios. |
+| Compreensão de lista                            | Expressão geradora                                  |
+| ----------------------------------------------- | --------------------------------------------------- |
+| `[f(x) for x in dados]`                         | `(f(x) for x in dados)`                             |
+| Materializa todos os resultados.                | Produz resultados a pedido.                         |
+| Permite indexação e múltiplos percursos.        | É consumida progressivamente, sem indexação direta. |
+| Guarda espaço para todos os valores produzidos. | Pode evitar armazenar os resultados intermédios.    |
 
 Uma expressão geradora não cria automaticamente uma coleção de todos os valores. No entanto, pode manter referências aos dados originais e o seu consumidor pode acabar por materializar os resultados.
 
@@ -977,20 +982,20 @@ Quando chamamos `multiplos_de_cinco(3)`, é criado um gerador. O corpo da funç�
 
 O primeiro `next(g)` inicializa i e executa as instruções até ao primeiro `yield`. A execução fica suspensa nessa instrução, mantendo os valores das suas variáveis locais.
 
-| Pedido | O que acontece | Valor devolvido |
-| --- | --- | --- |
-| Criar `g` | Cria o gerador. | Objeto gerador |
-| Primeiro `next(g)` | Inicializa i = 0 e chega ao yield. | 0 |
-| Segundo `next(g)` | Retoma, incrementa i para 1 e volta ao yield. | 5 |
-| Terceiro `next(g)` | Retoma, incrementa i para 2 e volta ao yield. | 10 |
-| `next(g, None)` | i passa a 3 e o ciclo termina. | `None` |
+| Pedido             | O que acontece                                | Valor devolvido |
+| ------------------ | --------------------------------------------- | --------------- |
+| Criar `g`          | Cria o gerador.                               | Objeto gerador  |
+| Primeiro `next(g)` | Inicializa i = 0 e chega ao yield.            | 0               |
+| Segundo `next(g)`  | Retoma, incrementa i para 1 e volta ao yield. | 5               |
+| Terceiro `next(g)` | Retoma, incrementa i para 2 e volta ao yield. | 10              |
+| `next(g, None)`    | i passa a 3 e o ciclo termina.                | `None`          |
 
 ### return vs yield
 
-| `return` | `yield` |
-| --- | --- |
-| Termina a chamada da função. | Produz um valor e suspende a execução. |
-| Devolve um resultado ao chamador. | Entrega um elemento ao consumidor do gerador. |
+| `return`                                                  | `yield`                                                                      |
+| --------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| Termina a chamada da função.                              | Produz um valor e suspende a execução.                                       |
+| Devolve um resultado ao chamador.                         | Entrega um elemento ao consumidor do gerador.                                |
 | As instruções seguintes não são executadas nessa chamada. | As instruções seguintes podem ser executadas quando é pedido outro elemento. |
 
 Numa função geradora, um `return` termina a iteração; não produz um novo elemento da sequência como `yield`.
@@ -1020,15 +1025,15 @@ Neste exemplo, o gerador examina apenas as primeiras três notas. Assim que enco
 
 ### Consumidores de iteráveis
 
-| Consumidor | Operação |
-| --- | --- |
-| `next(it)` | Pede o próximo valor. |
-| `list(it)` | Consome todos os valores restantes e guarda-os numa lista. |
-| `sorted(it)` | Consome todos os valores restantes e cria uma lista ordenada. |
-| `sum(it)` | Soma todos os valores restantes. |
-| `min(it)` / `max(it)` | Determina o menor / maior valor. |
-| `any(it)` | Devolve `True` ao encontrar o primeiro valor verdadeiro. |
-| `all(it)` | Devolve `False` ao encontrar o primeiro valor falso. |
+| Consumidor            | Operação                                                      |
+| --------------------- | ------------------------------------------------------------- |
+| `next(it)`            | Pede o próximo valor.                                         |
+| `list(it)`            | Consome todos os valores restantes e guarda-os numa lista.    |
+| `sorted(it)`          | Consome todos os valores restantes e cria uma lista ordenada. |
+| `sum(it)`             | Soma todos os valores restantes.                              |
+| `min(it)` / `max(it)` | Determina o menor / maior valor.                              |
+| `any(it)`             | Devolve `True` ao encontrar o primeiro valor verdadeiro.      |
+| `all(it)`             | Devolve `False` ao encontrar o primeiro valor falso.          |
 
 ```python
 assert sum(x * x for x in range(5)) == 30
@@ -1402,12 +1407,12 @@ def produto(acumulador, elemento):
 assert reduce(produto, [2, 5, 3], 1) == 30
 ```
 
-| Passo | Acumulador anterior | Elemento | Novo acumulador |
-| --- | ---: | ---: | ---: |
-| Inicial | 1 | — | 1 |
-| 1 | 1 | 2 | 2 |
-| 2 | 2 | 5 | 10 |
-| 3 | 10 | 3 | 30 |
+| Passo   | Acumulador anterior | Elemento | Novo acumulador |
+| ------- | ------------------: | -------: | --------------: |
+| Inicial |                   1 |        — |               1 |
+| 1       |                   1 |        2 |               2 |
+| 2       |                   2 |        5 |              10 |
+| 3       |                  10 |        3 |              30 |
 
 Uma forma equivalente com um ciclo seria:
 
@@ -1511,21 +1516,21 @@ O programa combina três ideias: um pipeline para converter os dados, um ciclo p
 
 ### Escolher o estilo mais adequado
 
-| Construção | Quando é útil |
-| --- | --- |
-| `map` / `filter` | Encadear transformações e seleções sem listas intermédias. |
-| Compreensão de lista | Construir uma lista com transformação e filtro simples. |
-| Expressão geradora | Produzir dados a pedido e permitir consumo parcial. |
-| Função geradora (`yield`) | Produzir dados a pedido com lógica ou estado mais complexo. |
-| Ciclo explícito | Acumular vários resultados, atualizar estado ou tratar erros. |
-| `sum`, `min`, `max`, `any`, `all` | Agregar ou testar valores através de operações conhecidas. |
-| `reduce` | Acumular através de uma operação personalizada. |
+| Construção                        | Quando é útil                                                 |
+| --------------------------------- | ------------------------------------------------------------- |
+| `map` / `filter`                  | Encadear transformações e seleções sem listas intermédias.    |
+| Compreensão de lista              | Construir uma lista com transformação e filtro simples.       |
+| Expressão geradora                | Produzir dados a pedido e permitir consumo parcial.           |
+| Função geradora (`yield`)         | Produzir dados a pedido com lógica ou estado mais complexo.   |
+| Ciclo explícito                   | Acumular vários resultados, atualizar estado ou tratar erros. |
+| `sum`, `min`, `max`, `any`, `all` | Agregar ou testar valores através de operações conhecidas.    |
+| `reduce`                          | Acumular através de uma operação personalizada.               |
 
 Nem sempre a solução mais funcional é a mais clara. O objetivo é escrever código legível, com funções pequenas que tenham responsabilidades bem definidas.
 
 ## Âmbito e closures
 
-O **âmbito** (*scope*) determina em que parte do programa um nome pode ser utilizado e a que ligação esse nome se refere.
+O **âmbito** (_scope_) determina em que parte do programa um nome pode ser utilizado e a que ligação esse nome se refere.
 
 Uma função pode ser definida dentro de outra, acedendo às variáveis do seu ambiente envolvente.
 
@@ -1533,12 +1538,12 @@ Uma função pode ser definida dentro de outra, acedendo às variáveis do seu a
 
 Quando Python procura um nome, segue geralmente esta ordem:
 
-| Letra | Âmbito | Significado |
-| --- | --- | --- |
-| L | Local | Nomes locais da função atual, incluindo os parâmetros. |
-| E | Enclosing | Nomes das funções envolventes. |
-| G | Global | Nomes definidos no módulo. |
-| B | Built-in | Nomes predefinidos da linguagem, como `len` e `sum`. |
+| Letra | Âmbito    | Significado                                            |
+| ----- | --------- | ------------------------------------------------------ |
+| L     | Local     | Nomes locais da função atual, incluindo os parâmetros. |
+| E     | Enclosing | Nomes das funções envolventes.                         |
+| G     | Global    | Nomes definidos no módulo.                             |
+| B     | Built-in  | Nomes predefinidos da linguagem, como `len` e `sum`.   |
 
 ```python
 x = 50
@@ -1632,11 +1637,11 @@ assert a() == 8
 ```
 
 | Chamada | Estado de a antes | Estado de b antes | Resultado | Estado de a depois | Estado de b depois |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| `a()` | 2 | 20 | 3 | 3 | 20 |
-| `a(4)` | 3 | 20 | 7 | 7 | 20 |
-| `b()` | 7 | 20 | 21 | 7 | 21 |
-| `a()` | 7 | 21 | 8 | 8 | 21 |
+| ------- | ----------------: | ----------------: | --------: | -----------------: | -----------------: |
+| `a()`   |                 2 |                20 |         3 |                  3 |                 20 |
+| `a(4)`  |                 3 |                20 |         7 |                  7 |                 20 |
+| `b()`   |                 7 |                20 |        21 |                  7 |                 21 |
+| `a()`   |                 7 |                21 |         8 |                  8 |                 21 |
 
 A instrução `nonlocal n` indica que queremos atualizar a ligação do nome `n` na função envolvente, em vez de criar uma nova variável local.
 
@@ -1680,12 +1685,12 @@ except UnboundLocalError:
 
 `n += 1` equivale, neste caso, a ler o valor atual e atribuir-lhe um novo valor. Como a atribuição faz com que `n` seja tratado como local, a tentativa de leitura encontra uma variável ainda não inicializada.
 
-| Pretensão | Declaração necessária |
-| --- | --- |
-| Ler uma variável envolvente | Nenhuma |
-| Reassociar uma variável envolvente | `nonlocal nome` |
-| Reassociar uma variável do módulo | `global nome` |
-| Criar uma variável local | Atribuição normal |
+| Pretensão                          | Declaração necessária |
+| ---------------------------------- | --------------------- |
+| Ler uma variável envolvente        | Nenhuma               |
+| Reassociar uma variável envolvente | `nonlocal nome`       |
+| Reassociar uma variável do módulo  | `global nome`         |
+| Criar uma variável local           | Atribuição normal     |
 
 Se uma closure acede a uma lista envolvente e chama, por exemplo, `lista.append(x)`, está a alterar o objeto e não a reassociar o nome `lista`; nesse caso, não precisa de `nonlocal lista`.
 
@@ -2011,25 +2016,25 @@ assert fib_cached.cache_info().misses == antes.misses
 assert fib_cached.cache_info().hits == antes.hits + 1
 ```
 
-`maxsize=None` significa que não é imposto um limite ao número de entradas da cache. Com um limite finito, o mecanismo LRU (*Least Recently Used*) permite remover entradas usadas há mais tempo quando for necessário abrir espaço.
+`maxsize=None` significa que não é imposto um limite ao número de entradas da cache. Com um limite finito, o mecanismo LRU (_Least Recently Used_) permite remover entradas usadas há mais tempo quando for necessário abrir espaço.
 
 No nosso exemplo, após limpar a cache e calcular `fib_cached(12)`, são calculados os 13 subproblemas distintos de 0 a 12. A segunda chamada externa encontra imediatamente o resultado guardado.
 
-| Informação / método | Significado |
-| --- | --- |
-| `cache_info().hits` | Número de chamadas cujo resultado foi encontrado na cache. |
-| `cache_info().misses` | Número de chamadas sem um resultado disponível na cache. |
-| `cache_info().currsize` | Número atual de entradas. |
-| `cache_info().maxsize` | Capacidade máxima da cache (`None` se for ilimitada). |
-| `cache_clear()` | Limpa a cache e reinicia as estatísticas. |
+| Informação / método     | Significado                                                |
+| ----------------------- | ---------------------------------------------------------- |
+| `cache_info().hits`     | Número de chamadas cujo resultado foi encontrado na cache. |
+| `cache_info().misses`   | Número de chamadas sem um resultado disponível na cache.   |
+| `cache_info().currsize` | Número atual de entradas.                                  |
+| `cache_info().maxsize`  | Capacidade máxima da cache (`None` se for ilimitada).      |
+| `cache_clear()`         | Limpa a cache e reinicia as estatísticas.                  |
 
 ### Comparar as versões de Fibonacci
 
-| Versão | Trabalho para calcular F(n) | Espaço adicional |
-| --- | --- | --- |
-| Recursão sem cache | Exponencial, `O(2^n)` como limite superior | `O(n)` pilha |
-| Recursão com cache inicialmente vazia | `O(n)` subproblemas | `O(n)` entradas e pilha |
-| Iterativa | `O(n)` adições | `O(1)` variáveis |
+| Versão                                | Trabalho para calcular F(n)                | Espaço adicional        |
+| ------------------------------------- | ------------------------------------------ | ----------------------- |
+| Recursão sem cache                    | Exponencial, `O(2^n)` como limite superior | `O(n)` pilha            |
+| Recursão com cache inicialmente vazia | `O(n)` subproblemas                        | `O(n)` entradas e pilha |
+| Iterativa                             | `O(n)` adições                             | `O(1)` variáveis        |
 
 Com memoização, cada subproblema é calculado apenas quando ainda não existe na cache. A recursão continua presente e continua sujeita ao limite de profundidade de Python.
 
@@ -2143,13 +2148,13 @@ def soma_ate_acc(n, acc=0):
 assert soma_ate_acc(4) == 10
 ```
 
-| n | acc |
-| ---: | ---: |
-| 4 | 0 |
-| 3 | 4 |
-| 2 | 7 |
-| 1 | 9 |
-| 0 | 10 |
+|   n | acc |
+| --: | --: |
+|   4 |   0 |
+|   3 |   4 |
+|   2 |   7 |
+|   1 |   9 |
+|   0 |  10 |
 
 A soma é calculada antes de cada chamada. O caso base devolve o acumulador.
 

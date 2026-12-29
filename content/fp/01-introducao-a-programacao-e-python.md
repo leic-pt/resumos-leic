@@ -1,22 +1,27 @@
+---
+title: Introdução à Programação e Python
+description: >-
+  Programação e algoritmos.
+  Execução de programas em Python.
+  Valores e tipos de dados.
+  Variáveis e afetação.
+  Expressões e operadores aritméticos.
+  Comparações e operadores lógicos.
+  Entrada e saída de dados.
+  Estado e memória.
+  Composição de programas.
+  Condições e alternativas.
+  Erros e testes.
+  Exercícios de revisão.
+path: /fp/introducao-a-programacao-e-python
+type: content
+---
+
 # Introdução à Programação e Python
 
-> Fundamentos da Programação (FP) — Instituto Superior Técnico  
-> Resumo das aulas teóricas T01, T02 e T03.
+```toc
 
-## Índice
-
-- [Programação e algoritmos](#programação-e-algoritmos)
-- [Execução de programas em Python](#execução-de-programas-em-python)
-- [Valores e tipos de dados](#valores-e-tipos-de-dados)
-- [Variáveis e afetação](#variáveis-e-afetação)
-- [Expressões e operadores aritméticos](#expressões-e-operadores-aritméticos)
-- [Comparações e operadores lógicos](#comparações-e-operadores-lógicos)
-- [Entrada e saída de dados](#entrada-e-saída-de-dados)
-- [Estado e memória](#estado-e-memória)
-- [Composição de programas](#composição-de-programas)
-- [Condições e alternativas](#condições-e-alternativas)
-- [Erros e testes](#erros-e-testes)
-- [Exercícios de revisão](#exercícios-de-revisão)
+```
 
 ## Programação e algoritmos
 
@@ -99,11 +104,11 @@ Os símbolos `>>>` representam o prompt do interpretador; não devem ser escrito
 
 ### CPU, memória e armazenamento
 
-| Componente | Função |
-| --- | --- |
-| CPU | Executa as instruções do programa. |
-| RAM | Guarda temporariamente os dados necessários durante a execução. |
-| SSD/HDD | Guarda ficheiros e informação de forma persistente. |
+| Componente | Função                                                          |
+| ---------- | --------------------------------------------------------------- |
+| CPU        | Executa as instruções do programa.                              |
+| RAM        | Guarda temporariamente os dados necessários durante a execução. |
+| SSD/HDD    | Guarda ficheiros e informação de forma persistente.             |
 
 Os valores utilizados por um programa são mantidos em memória durante a execução. Para conservar informação entre execuções, podemos guardá-la em ficheiros (tema de um capítulo posterior).
 
@@ -136,13 +141,13 @@ Um **valor** é um dado que o programa pode manipular. Todos os valores em Pytho
 
 ### Tipos básicos
 
-| Tipo | Significado | Exemplos |
-| --- | --- | --- |
-| `int` | Número inteiro | `7`, `-24`, `0` |
-| `float` | Número de vírgula flutuante | `2.75`, `-1.0`, `3e-4` |
-| `str` | String (texto) | `"Python"`, `"42"` |
-| `bool` | Valor lógico | `True`, `False` |
-| `NoneType` | Tipo de `None` (ausência de valor) | `None` |
+| Tipo       | Significado                        | Exemplos               |
+| ---------- | ---------------------------------- | ---------------------- |
+| `int`      | Número inteiro                     | `7`, `-24`, `0`        |
+| `float`    | Número de vírgula flutuante        | `2.75`, `-1.0`, `3e-4` |
+| `str`      | String (texto)                     | `"Python"`, `"42"`     |
+| `bool`     | Valor lógico                       | `True`, `False`        |
+| `NoneType` | Tipo de `None` (ausência de valor) | `None`                 |
 
 Para descobrir o tipo de um valor podemos utilizar `type()`.
 
@@ -225,12 +230,12 @@ Em Python, `bool` é um subtipo de `int`: `int(True)` vale 1 e `int(False)` vale
 
 Ao longo da cadeira vamos conhecer também:
 
-| Tipo | Exemplo | Mutável? |
-| --- | --- | --- |
-| `list` | `[2, 4, 6]` | Sim |
-| `tuple` | `(2, 4, 6)` | Não |
-| `dict` | `{"nome": "Inês"}` | Sim |
-| `set` | `{2, 4, 6}` | Sim |
+| Tipo    | Exemplo            | Mutável? |
+| ------- | ------------------ | -------- |
+| `list`  | `[2, 4, 6]`        | Sim      |
+| `tuple` | `(2, 4, 6)`        | Não      |
+| `dict`  | `{"nome": "Inês"}` | Sim      |
+| `set`   | `{2, 4, 6}`        | Sim      |
 
 Os tipos básicos `int`, `float`, `bool` e `str` são imutáveis: não alteramos o próprio valor, mas podemos associar o nome a um valor diferente.
 
@@ -283,7 +288,7 @@ Um nome deve:
 
 Python distingue maiúsculas de minúsculas: `Nome` e `nome` são nomes diferentes.
 
-É aconselhável utilizar nomes descritivos na convenção *snake_case*:
+É aconselhável utilizar nomes descritivos na convenção _snake_case_:
 
 ```python
 preco_unitario = 2.5
@@ -310,14 +315,14 @@ O lado direito é avaliado antes de serem feitas as afetações, pelo que podemo
 Existem formas mais compactas de atualizar uma variável.
 
 | Forma compacta | Equivalente para números |
-| --- | --- |
-| `x += 2` | `x = x + 2` |
-| `x -= 2` | `x = x - 2` |
-| `x *= 2` | `x = x * 2` |
-| `x /= 2` | `x = x / 2` |
-| `x //= 2` | `x = x // 2` |
-| `x %= 2` | `x = x % 2` |
-| `x **= 2` | `x = x ** 2` |
+| -------------- | ------------------------ |
+| `x += 2`       | `x = x + 2`              |
+| `x -= 2`       | `x = x - 2`              |
+| `x *= 2`       | `x = x * 2`              |
+| `x /= 2`       | `x = x / 2`              |
+| `x //= 2`      | `x = x // 2`             |
+| `x %= 2`       | `x = x % 2`              |
+| `x **= 2`      | `x = x ** 2`             |
 
 **Exemplo**
 
@@ -339,15 +344,15 @@ Uma expressão como `x + 2` calcula um resultado; uma instrução como `x = x + 
 
 ### Operadores aritméticos
 
-| Operador | Operação | Exemplo | Resultado |
-| --- | --- | --- | --- |
-| `+` | Adição | `9 + 4` | `13` |
-| `-` | Subtração | `9 - 4` | `5` |
-| `*` | Multiplicação | `9 * 4` | `36` |
-| `/` | Divisão real | `9 / 4` | `2.25` |
-| `//` | Divisão por defeito | `9 // 4` | `2` |
-| `%` | Resto (módulo) | `9 % 4` | `1` |
-| `**` | Potência | `3 ** 4` | `81` |
+| Operador | Operação            | Exemplo  | Resultado |
+| -------- | ------------------- | -------- | --------- |
+| `+`      | Adição              | `9 + 4`  | `13`      |
+| `-`      | Subtração           | `9 - 4`  | `5`       |
+| `*`      | Multiplicação       | `9 * 4`  | `36`      |
+| `/`      | Divisão real        | `9 / 4`  | `2.25`    |
+| `//`     | Divisão por defeito | `9 // 4` | `2`       |
+| `%`      | Resto (módulo)      | `9 % 4`  | `1`       |
+| `**`     | Potência            | `3 ** 4` | `81`      |
 
 ### Divisão inteira e resto
 
@@ -396,17 +401,17 @@ print(n // 10)  # 58 (sem o último algarismo)
 
 Tal como na matemática, alguns operadores têm prioridade sobre outros. Para os operadores estudados neste capítulo, a ordem de precedência, da maior para a menor, é:
 
-| Prioridade | Operadores |
-| --- | --- |
-| 1 | Parênteses (agrupamento) |
-| 2 | `**` |
-| 3 | `+x`, `-x` (unários) |
-| 4 | `*`, `/`, `//`, `%` |
-| 5 | `+`, `-` |
-| 6 | `<`, `<=`, `>`, `>=`, `==`, `!=`, `in` |
-| 7 | `not` |
-| 8 | `and` |
-| 9 | `or` |
+| Prioridade | Operadores                             |
+| ---------- | -------------------------------------- |
+| 1          | Parênteses (agrupamento)               |
+| 2          | `**`                                   |
+| 3          | `+x`, `-x` (unários)                   |
+| 4          | `*`, `/`, `//`, `%`                    |
+| 5          | `+`, `-`                               |
+| 6          | `<`, `<=`, `>`, `>=`, `==`, `!=`, `in` |
+| 7          | `not`                                  |
+| 8          | `and`                                  |
+| 9          | `or`                                   |
 
 ```python
 4 + 2 * 5       # 14
@@ -428,13 +433,13 @@ resultado = (a + b) * 2 - c % 3 == 15
 print(resultado)  # True
 ```
 
-| Passo | Expressão | Resultado |
-| --- | --- | --- |
-| 1 | `(5 + 3)` | 8 |
-| 2 | `8 * 2` | 16 |
-| 3 | `7 % 3` | 1 |
-| 4 | `16 - 1` | 15 |
-| 5 | `15 == 15` | True |
+| Passo | Expressão  | Resultado |
+| ----- | ---------- | --------- |
+| 1     | `(5 + 3)`  | 8         |
+| 2     | `8 * 2`    | 16        |
+| 3     | `7 % 3`    | 1         |
+| 4     | `16 - 1`   | 15        |
+| 5     | `15 == 15` | True      |
 
 Quando uma expressão for difícil de interpretar, devemos utilizar parênteses para tornar a intenção clara.
 
@@ -444,14 +449,14 @@ Quando uma expressão for difícil de interpretar, devemos utilizar parênteses 
 
 Uma comparação entre valores produz um booleano.
 
-| Operador | Significado | Exemplo | Resultado |
-| --- | --- | --- | --- |
-| `==` | Igual a | `7 == 7` | True |
-| `!=` | Diferente de | `7 != 3` | True |
-| `>` | Maior que | `4 > 6` | False |
-| `>=` | Maior ou igual a | `4 >= 4` | True |
-| `<` | Menor que | `3 < 8` | True |
-| `<=` | Menor ou igual a | `9 <= 8` | False |
+| Operador | Significado      | Exemplo  | Resultado |
+| -------- | ---------------- | -------- | --------- |
+| `==`     | Igual a          | `7 == 7` | True      |
+| `!=`     | Diferente de     | `7 != 3` | True      |
+| `>`      | Maior que        | `4 > 6`  | False     |
+| `>=`     | Maior ou igual a | `4 >= 4` | True      |
+| `<`      | Menor que        | `3 < 8`  | True      |
+| `<=`     | Menor ou igual a | `9 <= 8` | False     |
 
 Não confundir `=` com `==`:
 
@@ -477,12 +482,12 @@ Os operadores lógicos permitem combinar ou negar condições.
 
 **Tabela de verdade**
 
-| A | B | A and B | A or B | not A |
-| --- | --- | --- | --- | --- |
-| True | True | True | True | False |
-| True | False | False | True | False |
-| False | True | False | True | True |
-| False | False | False | False | True |
+| A     | B     | A and B | A or B | not A |
+| ----- | ----- | ------- | ------ | ----- |
+| True  | True  | True    | True   | False |
+| True  | False | False   | True   | False |
+| False | True  | False   | True   | True  |
+| False | False | False   | False  | True  |
 
 **Exemplo**
 
@@ -563,7 +568,7 @@ print(nome, idade)  # Marta 20
 
 ### f-strings
 
-As *f-strings* permitem inserir valores ou expressões dentro de texto.
+As _f-strings_ permitem inserir valores ou expressões dentro de texto.
 
 ```python
 nome = "Marta"
@@ -610,7 +615,7 @@ As variáveis podem mudar ao longo da execução. Avaliar uma expressão aritmé
 
 ### Tabela de estado (trace)
 
-Um *trace* permite acompanhar a execução de um programa, registando os valores das variáveis depois de cada instrução.
+Um _trace_ permite acompanhar a execução de um programa, registando os valores das variáveis depois de cada instrução.
 
 ```python
 x = 4
@@ -619,12 +624,12 @@ x = x * 3
 y = x - y
 ```
 
-| Instrução executada | x | y |
-| --- | ---: | ---: |
-| `x = 4` | 4 | — |
-| `y = x + 3` | 4 | 7 |
-| `x = x * 3` | 12 | 7 |
-| `y = x - y` | 12 | 5 |
+| Instrução executada |   x |   y |
+| ------------------- | --: | --: |
+| `x = 4`             |   4 |   — |
+| `y = x + 3`         |   4 |   7 |
+| `x = x * 3`         |  12 |   7 |
+| `y = x - y`         |  12 |   5 |
 
 Repara que alterar `x` para 12 não altera automaticamente `y`. Quando foi calculado o valor de `y`, a expressão utilizou o valor de `x` naquele momento.
 
@@ -641,12 +646,12 @@ a = b
 b = auxiliar
 ```
 
-| Instrução | a | b | auxiliar |
-| --- | ---: | ---: | ---: |
-| Estado inicial | 3 | 8 | — |
-| `auxiliar = a` | 3 | 8 | 3 |
-| `a = b` | 8 | 8 | 3 |
-| `b = auxiliar` | 8 | 3 | 3 |
+| Instrução      |   a |   b | auxiliar |
+| -------------- | --: | --: | -------: |
+| Estado inicial |   3 |   8 |        — |
+| `auxiliar = a` |   3 |   8 |        3 |
+| `a = b`        |   8 |   8 |        3 |
+| `b = auxiliar` |   8 |   3 |        3 |
 
 Sem a variável auxiliar, uma sequência como `a = b; b = a` não realiza a troca: o valor original de a fica perdido para este cálculo.
 
@@ -744,13 +749,13 @@ else:
 ```
 
 | Resultado | Classificação |
-| ---: | --- |
-| -1 | Inválido |
-| 49 | Insuficiente |
-| 50 | Suficiente |
-| 75 | Bom |
-| 90 | Excelente |
-| 101 | Inválido |
+| --------: | ------------- |
+|        -1 | Inválido      |
+|        49 | Insuficiente  |
+|        50 | Suficiente    |
+|        75 | Bom           |
+|        90 | Excelente     |
+|       101 | Inválido      |
 
 Apenas é executado o primeiro ramo cuja condição for verdadeira. Quando chegamos ao teste `resultado < 75`, já sabemos que o resultado não era inválido nem inferior a 50.
 
@@ -869,19 +874,19 @@ z = x + y
 
 **Caso 1: x = 9 e y = 4**
 
-| Passo | x | y | z |
-| --- | ---: | ---: | ---: |
-| Estado inicial | 9 | 4 | — |
-| Ramo if | 5 | 4 | — |
-| Depois da alternativa | 5 | 4 | 9 |
+| Passo                 |   x |   y |   z |
+| --------------------- | --: | --: | --: |
+| Estado inicial        |   9 |   4 |   — |
+| Ramo if               |   5 |   4 |   — |
+| Depois da alternativa |   5 |   4 |   9 |
 
 **Caso 2: x = 3 e y = 4**
 
-| Passo | x | y | z |
-| --- | ---: | ---: | ---: |
-| Estado inicial | 3 | 4 | — |
-| Ramo else | 3 | 7 | — |
-| Depois da alternativa | 3 | 7 | 10 |
+| Passo                 |   x |   y |   z |
+| --------------------- | --: | --: | --: |
+| Estado inicial        |   3 |   4 |   — |
+| Ramo else             |   3 |   7 |   — |
+| Depois da alternativa |   3 |   7 |  10 |
 
 A última instrução é executada nos dois casos.
 
@@ -915,11 +920,11 @@ print(nivel)  # Inicial
 
 ### Tipos de erros
 
-| Tipo | Descrição | Exemplo |
-| --- | --- | --- |
-| Erro de sintaxe | O código não respeita a sintaxe de Python. | `print("Olá"` — SyntaxError |
-| Erro de execução | O código é sintaticamente válido, mas ocorre um problema ao executá-lo. | `8 / 0` — ZeroDivisionError |
-| Erro de lógica | O programa executa, mas o resultado não corresponde ao pretendido. | Calcular um total com `preco + quantidade` em vez de multiplicar. |
+| Tipo             | Descrição                                                               | Exemplo                                                           |
+| ---------------- | ----------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| Erro de sintaxe  | O código não respeita a sintaxe de Python.                              | `print("Olá"` — SyntaxError                                       |
+| Erro de execução | O código é sintaticamente válido, mas ocorre um problema ao executá-lo. | `8 / 0` — ZeroDivisionError                                       |
+| Erro de lógica   | O programa executa, mas o resultado não corresponde ao pretendido.      | Calcular um total com `preco + quantidade` em vez de multiplicar. |
 
 Algumas exceções comuns:
 
@@ -947,13 +952,13 @@ else:
     print(f"Total: {total:.2f} euros")
 ```
 
-| Entrada | Saída esperada | Caso |
-| ---: | --- | --- |
-| -1 | Valor inválido | Fora do domínio |
-| 0 | Total: 3.00 euros | Fronteira inferior |
-| 39.99 | Total: 42.99 euros | Imediatamente antes do limite |
-| 40 | Total: 40.00 euros | Limite incluído |
-| 40.01 | Total: 40.01 euros | Imediatamente depois do limite |
+| Entrada | Saída esperada     | Caso                           |
+| ------: | ------------------ | ------------------------------ |
+|      -1 | Valor inválido     | Fora do domínio                |
+|       0 | Total: 3.00 euros  | Fronteira inferior             |
+|   39.99 | Total: 42.99 euros | Imediatamente antes do limite  |
+|      40 | Total: 40.00 euros | Limite incluído                |
+|   40.01 | Total: 40.01 euros | Imediatamente depois do limite |
 
 A regra considera válidas as entradas numéricas finitas e não negativas. O tratamento de conversões inválidas por exceções será desenvolvido mais tarde.
 
@@ -988,14 +993,14 @@ int("7.5")
 <details>
 <summary>Ver resolução</summary>
 
-| Expressão | Resultado | Tipo |
-| --- | --- | --- |
-| `23 // 6` | 3 | int |
-| `23 % 6` | 5 | int |
-| `5 / 2` | 2.5 | float |
-| `"FP" * 3` | "FPFPFP" | str |
-| `int("7.5")` | ValueError | — |
-| `3 + 2 * 4 == 11` | True | bool |
+| Expressão         | Resultado  | Tipo  |
+| ----------------- | ---------- | ----- |
+| `23 // 6`         | 3          | int   |
+| `23 % 6`          | 5          | int   |
+| `5 / 2`           | 2.5        | float |
+| `"FP" * 3`        | "FPFPFP"   | str   |
+| `int("7.5")`      | ValueError | —     |
+| `3 + 2 * 4 == 11` | True       | bool  |
 
 </details>
 
@@ -1014,13 +1019,13 @@ c = a * b
 <details>
 <summary>Ver resolução</summary>
 
-| Instrução | a | b | c |
-| --- | ---: | ---: | ---: |
-| `a = 6` | 6 | — | — |
-| `b = a + 2` | 6 | 8 | — |
-| `a += 5` | 11 | 8 | — |
-| `b = a - b` | 11 | 3 | — |
-| `c = a * b` | 11 | 3 | 33 |
+| Instrução   |   a |   b |   c |
+| ----------- | --: | --: | --: |
+| `a = 6`     |   6 |   — |   — |
+| `b = a + 2` |   6 |   8 |   — |
+| `a += 5`    |  11 |   8 |   — |
+| `b = a - b` |  11 |   3 |   — |
+| `c = a * b` |  11 |   3 |  33 |
 
 **Resultado:** a = 11, b = 3, c = 33.
 

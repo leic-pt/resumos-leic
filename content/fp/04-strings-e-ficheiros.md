@@ -1,23 +1,28 @@
+---
+title: Strings e Ficheiros
+description: >-
+  Strings.
+  Slicing de sequências.
+  Métodos de strings.
+  Processamento de texto.
+  Validação de e-mail.
+  Palíndromos.
+  Pesquisa e substituição.
+  Expressões regulares.
+  Unicode e UTF-8.
+  Leitura e escrita de ficheiros.
+  Agenda de contactos persistente.
+  Aplicação completa.
+  Exercícios de revisão.
+path: /fp/strings-e-ficheiros
+type: content
+---
+
 # Strings e Ficheiros
 
-> Fundamentos da Programação (FP) — Instituto Superior Técnico  
-> Resumo das aulas teóricas T10 e T11.
+```toc
 
-## Índice
-
-- [Strings](#strings)
-- [Slicing de sequências](#slicing-de-sequências)
-- [Métodos de strings](#métodos-de-strings)
-- [Processamento de texto](#processamento-de-texto)
-- [Validação de e-mail](#validação-de-e-mail)
-- [Palíndromos](#palíndromos)
-- [Pesquisa e substituição](#pesquisa-e-substituição)
-- [Expressões regulares](#expressões-regulares)
-- [Unicode e UTF-8](#unicode-e-utf-8)
-- [Leitura e escrita de ficheiros](#leitura-e-escrita-de-ficheiros)
-- [Agenda de contactos persistente](#agenda-de-contactos-persistente)
-- [Aplicação completa](#aplicação-completa)
-- [Exercícios de revisão](#exercícios-de-revisão)
+```
 
 ## Strings
 
@@ -38,14 +43,14 @@ Cada posição da string contém um carácter (uma string de comprimento unitár
 
 ### Operações básicas
 
-| Operação | Exemplo | Resultado |
-| --- | --- | --- |
-| Concatenação | `"Bom" + " dia"` | `"Bom dia"` |
-| Repetição | `"ha" * 3` | `"hahaha"` |
-| Comprimento | `len("programa")` | 8 |
-| Pertença | `"gram" in "programa"` | True |
-| Igualdade | `"FP" == "fp"` | False |
-| Comparação | `"ave" < "bola"` | True |
+| Operação     | Exemplo                | Resultado   |
+| ------------ | ---------------------- | ----------- |
+| Concatenação | `"Bom" + " dia"`       | `"Bom dia"` |
+| Repetição    | `"ha" * 3`             | `"hahaha"`  |
+| Comprimento  | `len("programa")`      | 8           |
+| Pertença     | `"gram" in "programa"` | True        |
+| Igualdade    | `"FP" == "fp"`         | False       |
+| Comparação   | `"ave" < "bola"`       | True        |
 
 A comparação entre strings é lexicográfica: os caracteres são comparados da esquerda para a direita segundo os seus valores Unicode. Se uma string for prefixo de outra, a mais curta vem primeiro. Não corresponde necessariamente à ordenação alfabética de um idioma.
 
@@ -81,10 +86,10 @@ sequencia[inicio:fim:passo]
 
 Consideremos a string "caderno":
 
-| Índice | 0 | 1 | 2 | 3 | 4 | 5 | 6 |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| Carácter | c | a | d | e | r | n | o |
-| Índice negativo | -7 | -6 | -5 | -4 | -3 | -2 | -1 |
+| Índice          | 0   | 1   | 2   | 3   | 4   | 5   | 6   |
+| --------------- | --- | --- | --- | --- | --- | --- | --- |
+| Carácter        | c   | a   | d   | e   | r   | n   | o   |
+| Índice negativo | -7  | -6  | -5  | -4  | -3  | -2  | -1  |
 
 ```python
 s = "caderno"
@@ -133,16 +138,16 @@ O resultado preserva o tipo da sequência. Um slice de uma lista cria uma nova l
 
 ### Transformar texto
 
-| Método | Significado |
-| --- | --- |
-| s.upper() | Converter para maiúsculas. |
-| s.lower() | Converter para minúsculas. |
-| s.casefold() | Normalizar a capitalização de forma mais abrangente. |
-| s.strip() | Remover caracteres de espaço em branco nas extremidades. |
-| s.lstrip() | Remover espaços apenas do início. |
-| s.rstrip() | Remover espaços apenas do fim. |
-| s.replace(a, b) | Substituir todas as ocorrências literais não sobrepostas de a por b. |
-| s.replace(a, b, n) | Substituir até n ocorrências. |
+| Método             | Significado                                                          |
+| ------------------ | -------------------------------------------------------------------- |
+| s.upper()          | Converter para maiúsculas.                                           |
+| s.lower()          | Converter para minúsculas.                                           |
+| s.casefold()       | Normalizar a capitalização de forma mais abrangente.                 |
+| s.strip()          | Remover caracteres de espaço em branco nas extremidades.             |
+| s.lstrip()         | Remover espaços apenas do início.                                    |
+| s.rstrip()         | Remover espaços apenas do fim.                                       |
+| s.replace(a, b)    | Substituir todas as ocorrências literais não sobrepostas de a por b. |
+| s.replace(a, b, n) | Substituir até n ocorrências.                                        |
 
 ```python
 s = "  Olá, Python!  "
@@ -162,14 +167,14 @@ assert "a,b,c".strip(",") == "a,b,c"
 
 ### Procurar e contar
 
-| Método | Significado |
-| --- | --- |
-| s.find(x) | Índice da primeira ocorrência de x, ou -1. |
-| s.index(x) | Índice da primeira ocorrência de x, ou ValueError se não existir. |
-| s.count(x) | Número de ocorrências não sobrepostas. |
-| s.startswith(x) | Verificar se s começa por x. |
-| s.endswith(x) | Verificar se s termina em x. |
-| x in s | Verificar se x está contido em s. |
+| Método          | Significado                                                       |
+| --------------- | ----------------------------------------------------------------- |
+| s.find(x)       | Índice da primeira ocorrência de x, ou -1.                        |
+| s.index(x)      | Índice da primeira ocorrência de x, ou ValueError se não existir. |
+| s.count(x)      | Número de ocorrências não sobrepostas.                            |
+| s.startswith(x) | Verificar se s começa por x.                                      |
+| s.endswith(x)   | Verificar se s termina em x.                                      |
+| x in s          | Verificar se x está contido em s.                                 |
 
 ```python
 texto = "banana"
@@ -225,16 +230,16 @@ Se o separador não existir, as duas últimas componentes são strings vazias.
 
 ### Predicados de caracteres
 
-| Método | Condição |
-| --- | --- |
-| s.isalpha() | Só letras e pelo menos um carácter. |
-| s.isdigit() | Só dígitos Unicode e pelo menos um carácter. |
-| s.isdecimal() | Só caracteres decimais. |
-| s.isnumeric() | Só caracteres numéricos Unicode (categoria mais abrangente). |
-| s.isalnum() | Só caracteres alfanuméricos. |
-| s.isspace() | Só caracteres de espaço em branco. |
-| s.isupper() | Letras com capitalização todas em maiúsculas e pelo menos uma. |
-| s.islower() | Letras com capitalização todas em minúsculas e pelo menos uma. |
+| Método        | Condição                                                       |
+| ------------- | -------------------------------------------------------------- |
+| s.isalpha()   | Só letras e pelo menos um carácter.                            |
+| s.isdigit()   | Só dígitos Unicode e pelo menos um carácter.                   |
+| s.isdecimal() | Só caracteres decimais.                                        |
+| s.isnumeric() | Só caracteres numéricos Unicode (categoria mais abrangente).   |
+| s.isalnum()   | Só caracteres alfanuméricos.                                   |
+| s.isspace()   | Só caracteres de espaço em branco.                             |
+| s.isupper()   | Letras com capitalização todas em maiúsculas e pelo menos uma. |
+| s.islower()   | Letras com capitalização todas em minúsculas e pelo menos uma. |
 
 ```python
 assert "abc".isalpha()
@@ -273,7 +278,7 @@ assert normaliza_espacos("A\tB\nC") == "A B C"
 assert normaliza_espacos("   ") == ""
 ```
 
-Ao contrário de replace("  ", " "), esta combinação trata grupos com qualquer quantidade de espaços.
+Ao contrário de replace(" ", " "), esta combinação trata grupos com qualquer quantidade de espaços.
 
 ### Contagem de palavras
 
@@ -435,13 +440,13 @@ assert not email_valido("marta@")
 
 Um segundo @ é rejeitado pela função parte_valida. Nesta definição, não exigimos que o domínio tenha um ponto, pois essa restrição não faz parte do contrato simplificado.
 
-| Entrada | Resultado | Motivo |
-| --- | --- | --- |
-| marta.silva@exemplo.pt | True | As duas partes respeitam o formato. |
-| 2marta@exemplo.pt | False | Primeira parte começa por dígito. |
-| marta@2exemplo.pt | False | Segunda parte começa por dígito. |
-| marta@@exemplo.pt | False | Carácter @ adicional. |
-| marta@ | False | Segunda parte vazia. |
+| Entrada                | Resultado | Motivo                              |
+| ---------------------- | --------- | ----------------------------------- |
+| marta.silva@exemplo.pt | True      | As duas partes respeitam o formato. |
+| 2marta@exemplo.pt      | False     | Primeira parte começa por dígito.   |
+| marta@2exemplo.pt      | False     | Segunda parte começa por dígito.    |
+| marta@@exemplo.pt      | False     | Carácter @ adicional.               |
+| marta@                 | False     | Segunda parte vazia.                |
 
 ---
 
@@ -478,11 +483,11 @@ Se encontrarmos uma diferença, devolvemos False imediatamente. Se os índices s
 
 **Trace de palavra_palindroma("arara")**
 
-| esquerda | direita | Caracteres | Iguais? |
-| ---: | ---: | --- | --- |
-| 0 | 4 | a, a | Sim |
-| 1 | 3 | r, r | Sim |
-| 2 | 2 | — | Condição falsa |
+| esquerda | direita | Caracteres | Iguais?        |
+| -------: | ------: | ---------- | -------------- |
+|        0 |       4 | a, a       | Sim            |
+|        1 |       3 | r, r       | Sim            |
+|        2 |       2 | —          | Condição falsa |
 
 O carácter central não precisa de ser comparado porque é igual a si próprio.
 
@@ -585,37 +590,37 @@ Em Python, utilizamos o módulo re.
 
 ### Padrões básicos
 
-| Padrão | Significado |
-| --- | --- |
-| . | Qualquer carácter, exceto mudança de linha por defeito. |
-| \d | Um dígito decimal Unicode. |
-| \w | Carácter alfanumérico Unicode ou underscore. |
-| \s | Um carácter de espaço em branco. |
-| [A-Z] | Uma letra maiúscula ASCII de A a Z. |
-| [0-9] | Um dígito ASCII. |
-| + | Uma ou mais repetições. |
-| * | Zero ou mais repetições. |
-| ? | Zero ou uma repetição. |
-| {n} | Exatamente n repetições. |
-| {m,n} | Entre m e n repetições. |
-| ^ | Início da string, por defeito. |
-| $ | Fim da string ou antes da mudança de linha final, por defeito. |
-| \b | Fronteira de palavra. |
-| (...) | Grupo de captura. |
-| \. | Ponto literal. |
+| Padrão | Significado                                                    |
+| ------ | -------------------------------------------------------------- |
+| .      | Qualquer carácter, exceto mudança de linha por defeito.        |
+| \d     | Um dígito decimal Unicode.                                     |
+| \w     | Carácter alfanumérico Unicode ou underscore.                   |
+| \s     | Um carácter de espaço em branco.                               |
+| [A-Z]  | Uma letra maiúscula ASCII de A a Z.                            |
+| [0-9]  | Um dígito ASCII.                                               |
+| +      | Uma ou mais repetições.                                        |
+| *      | Zero ou mais repetições.                                       |
+| ?      | Zero ou uma repetição.                                         |
+| {n}    | Exatamente n repetições.                                       |
+| {m,n}  | Entre m e n repetições.                                        |
+| ^      | Início da string, por defeito.                                 |
+| $      | Fim da string ou antes da mudança de linha final, por defeito. |
+| \b     | Fronteira de palavra.                                          |
+| (...)  | Grupo de captura.                                              |
+| \.     | Ponto literal.                                                 |
 
 É habitual escrever padrões como raw strings, por exemplo, r"\d+", para não ter de escapar as barras invertidas para o interpretador Python.
 
 ### Operações do módulo re
 
-| Operação | Significado |
-| --- | --- |
-| re.match(padrao, texto) | Procurar uma correspondência no início. |
-| re.search(padrao, texto) | Procurar a primeira correspondência em qualquer posição. |
-| re.fullmatch(padrao, texto) | Verificar se toda a string corresponde ao padrão. |
-| re.findall(padrao, texto) | Obter todas as correspondências não sobrepostas. |
-| re.sub(padrao, novo, texto) | Substituir correspondências. |
-| re.compile(padrao) | Compilar e reutilizar um padrão. |
+| Operação                    | Significado                                              |
+| --------------------------- | -------------------------------------------------------- |
+| re.match(padrao, texto)     | Procurar uma correspondência no início.                  |
+| re.search(padrao, texto)    | Procurar a primeira correspondência em qualquer posição. |
+| re.fullmatch(padrao, texto) | Verificar se toda a string corresponde ao padrão.        |
+| re.findall(padrao, texto)   | Obter todas as correspondências não sobrepostas.         |
+| re.sub(padrao, novo, texto) | Substituir correspondências.                             |
+| re.compile(padrao)          | Compilar e reutilizar um padrão.                         |
 
 ```python
 import re
@@ -753,13 +758,13 @@ Ao abrir ficheiros de texto, é recomendável indicar encoding="utf-8" para obte
 
 ### Sequências de escape
 
-| Sequência | Significado |
-| --- | --- |
-| \n | Mudança de linha. |
-| \t | Tabulação. |
-| \\ | Barra invertida literal. |
-| \" | Aspa dupla literal. |
-| \' | Aspa simples literal. |
+| Sequência | Significado              |
+| --------- | ------------------------ |
+| \n        | Mudança de linha.        |
+| \t        | Tabulação.               |
+| \\        | Barra invertida literal. |
+| \"        | Aspa dupla literal.      |
+| \'        | Aspa simples literal.    |
 
 ```python
 texto = "Primeira linha\nSegunda linha"
@@ -813,12 +818,12 @@ with open("exemplo.txt", "w", encoding="utf-8") as ficheiro:
     ficheiro.write("Segunda linha.\n")
 ```
 
-| Modo | Efeito |
-| --- | --- |
-| "r" | Leitura. O ficheiro tem de existir. |
-| "w" | Escrita. Cria o ficheiro ou apaga o conteúdo anterior. |
-| "a" | Acrescentar ao fim. Cria o ficheiro se não existir. |
-| "x" | Criação exclusiva: falha se o ficheiro já existir. |
+| Modo | Efeito                                                 |
+| ---- | ------------------------------------------------------ |
+| "r"  | Leitura. O ficheiro tem de existir.                    |
+| "w"  | Escrita. Cria o ficheiro ou apaga o conteúdo anterior. |
+| "a"  | Acrescentar ao fim. Cria o ficheiro se não existir.    |
+| "x"  | Criação exclusiva: falha se o ficheiro já existir.     |
 
 Estes modos são de texto por omissão. O modo "b" indica acesso binário, como "rb", e trabalha com bytes em vez de strings.
 
@@ -857,12 +862,12 @@ O método repr apresenta a representação do texto, tornando visíveis os carac
 
 ### Métodos de leitura
 
-| Método | Resultado |
-| --- | --- |
-| ficheiro.read() | String com o conteúdo restante. |
-| ficheiro.readline() | Próxima linha, ou string vazia no fim. |
-| ficheiro.readlines() | Lista com as linhas restantes. |
-| for linha in ficheiro | Percurso linha a linha. |
+| Método                | Resultado                              |
+| --------------------- | -------------------------------------- |
+| ficheiro.read()       | String com o conteúdo restante.        |
+| ficheiro.readline()   | Próxima linha, ou string vazia no fim. |
+| ficheiro.readlines()  | Lista com as linhas restantes.         |
+| for linha in ficheiro | Percurso linha a linha.                |
 
 ### Remover a mudança de linha
 
@@ -1214,16 +1219,16 @@ Para executar a aplicação, os quatro ficheiros devem estar na mesma pasta. No 
 
 A interface aceita os seguintes comandos:
 
-| Comando | Comportamento |
-| --- | --- |
-| ADD nome | Criar contacto. |
-| PHONE nome etiqueta numero | Adicionar ou atualizar telefone. |
-| GET nome etiqueta | Consultar telefone. |
-| REMOVE nome etiqueta | Remover telefone. |
-| LIST | Listar os contactos. |
-| SAVE ficheiro | Guardar a agenda atual. |
-| LOAD ficheiro | Substituir a agenda pela carregada. |
-| QUIT | Terminar o programa. |
+| Comando                    | Comportamento                       |
+| -------------------------- | ----------------------------------- |
+| ADD nome                   | Criar contacto.                     |
+| PHONE nome etiqueta numero | Adicionar ou atualizar telefone.    |
+| GET nome etiqueta          | Consultar telefone.                 |
+| REMOVE nome etiqueta       | Remover telefone.                   |
+| LIST                       | Listar os contactos.                |
+| SAVE ficheiro              | Guardar a agenda atual.             |
+| LOAD ficheiro              | Substituir a agenda pela carregada. |
+| QUIT                       | Terminar o programa.                |
 
 Para simplificar a interpretação dos comandos, cada argumento introduzido neste programa é uma única palavra sem espaços. O formato dos ficheiros continua a permitir espaços nos campos não vazios.
 
@@ -1404,12 +1409,12 @@ s[::-1]
 <details>
 <summary>Ver resolução</summary>
 
-| Expressão | Resultado |
-| --- | --- |
-| s[:4] | "comp" |
-| s[-3:] | "dor" |
-| s[1:7:2] | "opt" |
-| s[::-1] | "rodatupmoc" |
+| Expressão | Resultado    |
+| --------- | ------------ |
+| s[:4]     | "comp"       |
+| s[-3:]    | "dor"        |
+| s[1:7:2]  | "opt"        |
+| s[::-1]   | "rodatupmoc" |
 
 O limite final de cada slice é excluído.
 
