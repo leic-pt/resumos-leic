@@ -111,10 +111,11 @@ Num espaço euclidiano definem-se os seguintes conceitos:
 :::info[Norma]
 
 $$
-\parallel x\parallel = \langle x,x \rang
+\parallel x\parallel = \sqrt{\langle x,x \rang}
 $$
 
 :::
+
 :::info[Distância]
 
 $$
@@ -209,10 +210,10 @@ Um conjunto ortogonal $S=\{v_1,v_2,...,v_n\}$ que não contenha o vetor nulo é 
 
 :::info[Projeção ortogonal]
 Num espaço linear $W$ munido de um produto interno, a _projeção ortogonal_ do vetor
-$u \isin W$ sobre o vetor não nulo $v \isin W$ é definida por
+$v \isin W$ sobre o vetor não nulo $u \isin W$ é definida por
 
 $$
-\op{proj}_u v =\dfrac{ \langle u,v\rang }{\| u \|^2}
+\op{proj}_u v =\dfrac{ \langle u,v\rang }{\| u \|^2}\, u
 $$
 
 :::
@@ -228,7 +229,7 @@ $$
 ### Complemento ortogonal
 
 Dois subespaços $U$ e $V$ dizem-se _subespaços complementares_ se qualquer vetor
-de $W$ se escreve na forma $w=u+v$ e se a interseção dos subespaços é nula ($U\cap V=\{\empty \}$).
+de $W$ se escreve na forma $w=u+v$ e se a interseção dos subespaços é nula ($U\cap V=\{0\}$).
 
 Tendo em conta esta definição,
 
@@ -251,20 +252,20 @@ O complemento ortogonal $S^\perp$ do subespaço $S$ é um subespaço.
 Seja $S$ um subespaço e $S^\perp$ o seu complemento ortogonal. Verifica-se que:
 
 $$
-S \cap S^\perp=\{\empty\}
+S \cap S^\perp=\{0\}
 $$
 
 :::
 
 Tendo em conta que a interseção de um subespaço com o seu complemento ortogonal
-é o vazio, e tendo em conta que a sua união é o espaço, fica a questão de se
+é $\{0\}$, e que as suas dimensões somam a do espaço, fica a questão de se
 qualquer vetor do espaço pode ser decomposto em vetores dos dois espaços. (Sim, e faz-se da seguinte forma)
 
 :::info[Teorema da decomposição ortogonal]
 Seja $W$ um espaço euclidiano e $S$ um subespaço de $W$.
 Qualquer vector $x\in W$ escreve-se de forma única como a soma de
 um vetor $x_S$ de $S$ com um vetor $x_{S^\perp}$ do complemento ortogonal de $S$.
-Isto é, $x=x_S+x_{S^\perp}$ com $x_S \in S$ e $x_{S^\perp}$.
+Isto é, $x=x_S+x_{S^\perp}$ com $x_S \in S$ e $x_{S^\perp} \in S^\perp$.
 
 Define-se a projeção ortogonal de $x$ sobre o subespaço $S^\perp$ como $\op{proj}_{S^\perp}x=x_{S^\perp}$
 :::
@@ -315,7 +316,7 @@ O conjunto $U=\{u_1,u_2,...,u_k\}$ formado pelos vetores
 $$
 \begin{aligned}
 u_1 &= v_1 \\
-u_2 &= v_2-\frac{\langle u_1,v_2\rang}{\|u_1\|^2} \\
+u_2 &= v_2-\frac{\langle u_1,v_2\rang}{\|u_1\|^2}\, u_1 \\
     &= \dots \\
 u_k &= v_k-\op{proj}_{u_1}v_k-\op{proj}_{u_2}v_k-\dots-\op{proj}_{u_{k-1}}v_k
 \end{aligned}
@@ -324,4 +325,100 @@ $$
 é ortogonal.
 
 Os conjuntos $U$ e $V$ geram o mesmo espaço.
+:::
+
+### Decomposição ortogonal: exemplo
+
+Para uma matriz $A$ $m \times n$:
+
+$$
+\mathbb{R}^n = \mathrm{Nul}(A) \oplus \mathrm{Row}(A), \qquad \text{porque } \mathrm{Nul}(A) = \mathrm{Row}(A)^{\perp}
+$$
+
+Logo, podes escrever qualquer $\mathbf{x} \in \mathbb{R}^n$ como $\mathbf{x} = \mathbf{u} + \mathbf{v}$, com uma parcela em cada subespaço.
+
+$$
+A = \begin{bmatrix} 2 & 5 & -1 \\ -2 & 1 & 1 \end{bmatrix}, \qquad \mathrm{Row}(A) = \mathrm{span}\lbrace \mathbf{u}_1, \mathbf{u}_2 \rbrace
+$$
+
+$$
+\mathbf{u}_1 = \begin{bmatrix} 2 \\ 5 \\ -1 \end{bmatrix}, \qquad \mathbf{u}_2 = \begin{bmatrix} -2 \\ 1 \\ 1 \end{bmatrix}
+$$
+
+$\mathrm{car}(A) = 2$: as linhas não são colineares (são até ortogonais).
+
+$$
+\mathrm{Nul}(A) = \mathrm{Row}(A)^{\perp} = \mathrm{span}\left\lbrace \begin{bmatrix} 7/5 \\ 0 \\ 14/5 \end{bmatrix} \right\rbrace = \mathrm{span}\left\lbrace \begin{bmatrix} 1 \\ 0 \\ 2 \end{bmatrix} \right\rbrace
+$$
+
+## Problema dos mínimos quadrados
+
+**Definição:** temos $A$ $m \times n$ e $\mathbf{b} \in \mathbb{R}^m$ com $\mathbf{b} \notin \mathrm{Col}(A)$, pelo que o SEL $A\mathbf{x} = \mathbf{b}$ é impossível. Procuramos $\hat{\mathbf{b}} \in \mathrm{Col}(A)$ que minimize $\lVert \mathbf{b} - \hat{\mathbf{b}} \rVert$.
+
+$\hat{\mathbf{b}}$ é a projeção ortogonal de $\mathbf{b}$ sobre $\mathrm{Col}(A)$, e existe $\hat{\mathbf{x}}$ tal que $A\hat{\mathbf{x}} = \hat{\mathbf{b}}$. Como
+
+$$
+\mathbf{b} - \hat{\mathbf{b}} \in \mathrm{Col}(A)^{\perp} = \mathrm{Nul}(A^T),
+$$
+
+temos $A^T(\mathbf{b} - \hat{\mathbf{b}}) = \mathbf{0}$, o que dá as **equações normais**:
+
+$$
+\boxed{A^T A \hat{\mathbf{x}} = A^T \mathbf{b}}
+$$
+
+Se as colunas de $A$ são linearmente independentes, então $A^TA$ é invertível e a solução é única:
+
+$$
+\hat{\mathbf{x}} = (A^TA)^{-1} A^T \mathbf{b}
+$$
+
+:::info[Exemplo (solução não única)]
+
+$$
+A = \begin{bmatrix} 1&1&0&0 \\ 1&1&0&0 \\ 1&0&1&0 \\ 1&0&1&0 \\ 1&0&0&1 \\ 1&0&0&1 \end{bmatrix}, \qquad \mathbf{b} = \begin{bmatrix} -3 \\ -1 \\ 0 \\ 2 \\ 5 \\ 1 \end{bmatrix}
+$$
+
+$$
+A^TA = \begin{bmatrix} 6&2&2&2 \\ 2&2&0&0 \\ 2&0&2&0 \\ 2&0&0&2 \end{bmatrix}, \qquad A^T\mathbf{b} = \begin{bmatrix} 4 \\ -4 \\ 2 \\ 6 \end{bmatrix}
+$$
+
+$$
+\hat{\mathbf{x}} = \begin{bmatrix} 3 \\ -5 \\ -2 \\ 0 \end{bmatrix} + x_4 \begin{bmatrix} -1 \\ 1 \\ 1 \\ 1 \end{bmatrix}, \qquad x_4 \in \mathbb{R}
+$$
+
+:::
+
+## Regressão linear
+
+Dados os pontos experimentais $(x_1, y_1), \dots, (x_n, y_n)$, qual é a reta $y = \beta_0 + \beta_1 x$ que "melhor" se adapta aos dados?
+
+Impor $y_i = \beta_0 + \beta_1 x_i$ a todos os pontos equivale a $A\mathbf{x} = \mathbf{b}$:
+
+$$
+\underbrace{\begin{bmatrix} 1 & x_1 \\ 1 & x_2 \\ \vdots & \vdots \\ 1 & x_n \end{bmatrix}}_{A} \underbrace{\begin{bmatrix} \beta_0 \\ \beta_1 \end{bmatrix}}_{\mathbf{x}} = \underbrace{\begin{bmatrix} y_1 \\ y_2 \\ \vdots \\ y_n \end{bmatrix}}_{\mathbf{b}}
+$$
+
+:::info[Exemplo]
+
+Dados: $(2,1),\ (5,2),\ (7,3),\ (8,3)$.
+
+$$
+A = \begin{bmatrix} 1&2 \\ 1&5 \\ 1&7 \\ 1&8 \end{bmatrix}, \qquad \mathbf{b} = \begin{bmatrix} 1\\2\\3\\3 \end{bmatrix}
+$$
+
+$$
+A^TA = \begin{bmatrix} 4 & 22 \\ 22 & 142 \end{bmatrix}, \qquad \det(A^TA) = 84, \qquad A^T\mathbf{b} = \begin{bmatrix} 9 \\ 57 \end{bmatrix}
+$$
+
+$$
+\hat{\mathbf{x}} = \frac{1}{84} \begin{bmatrix} 142 & -22 \\ -22 & 4 \end{bmatrix} \begin{bmatrix} 9 \\ 57 \end{bmatrix} = \begin{bmatrix} 2/7 \\ 5/14 \end{bmatrix}
+$$
+
+**Reta de mínimos quadrados:**
+
+$$
+y = \frac{2}{7} + \frac{5}{14}\,x
+$$
+
 :::
